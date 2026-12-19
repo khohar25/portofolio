@@ -384,26 +384,83 @@
     });
   }
 
-  // 6. Direct Email Copy & In-Page AJAX Contact Form
+  // 6. Direct Email Copy & Anti-Spam AJAX Contact Form
   const contactForm = document.getElementById('contact-form');
   const contactSubmit = document.getElementById('contact-submit');
   const contactStatus = document.getElementById('contact-status');
   const mailtoFallback = document.getElementById('contact-mailto-fallback');
+  const pageLoadedAt = Date.now();
+  const COOLDOWN_MS = 120000; // 2-minute cooldown per sender
+  const COOLDOWN_KEY = 'khohar_contact_last_sent';
+  const SPAM_PATTERNS = /\b(slot\s*gacor|judi\s*online|maxwin|togel|casino|viagra|cialis|crypto\s*airdrop)\b|<a\s+href=|\[url=/i;
+  let humanInteracted = false;
 
   if (contactForm && contactSubmit && contactStatus) {
+    contactForm.addEventListener('focusin', () => { humanInteracted = true; }, { once: true });
+
+    const showStatus = (text, isOk = false) => {
+      contactStatus.className = isOk ? 'form-status is-ok' : 'form-status';
+      contactStatus.textContent = text;
+      contactStatus.hidden = false;
+    };
+
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const en = getLang() === 'en';
       const honey = contactForm.querySelector('input[name="_honey"]');
-      if (honey && honey.value) {
+
+      // Layer 1: Honeypot & anti-bot speed/interaction trap
+      if ((honey && honey.value) || !humanInteracted || (Date.now() - pageLoadedAt < 3500)) {
         contactForm.reset();
         return;
       }
 
+      // Layer 2: 2-minute per-browser rate-limit cooldown
+      try {
+        const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+        const remaining = COOLDOWN_MS - (Date.now() - lastSent);
+        if (remaining > 0) {
+          const secs = Math.ceil(remaining / 1000);
+          showStatus(
+            en
+              ? `Please wait ${secs}s before sending another message.`
+              : `Mohon tunggu ${secs} detik sebelum mengirim pesan berikutnya.`
+          );
+          return;
+        }
+      } catch { /* Storage unavailable */ }
+
       const name = (document.getElementById('f-name')?.value || '').trim();
       const email = (document.getElementById('f-email')?.value || '').trim();
       const message = (document.getElementById('f-msg')?.value || '').trim();
-      if (!name || !email || !message) return;
+
+      // Layer 3: Input length, email format, link-flood & spam-keyword check
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (name.length < 2) {
+        showStatus(en ? 'Please enter your name or organization.' : 'Mohon isi nama atau instansi Anda.');
+        return;
+      }
+      if (!emailValid) {
+        showStatus(en ? 'Please enter a valid email address.' : 'Mohon masukkan alamat surel yang valid.');
+        return;
+      }
+      if (message.length < 12) {
+        showStatus(
+          en
+            ? 'Your message is too short (minimum 12 characters).'
+            : 'Pesan terlalu singkat (minimal 12 karakter).'
+        );
+        return;
+      }
+      const urlMatches = message.match(/https?:\/\/|www\./gi) || [];
+      if (urlMatches.length > 2 || SPAM_PATTERNS.test(`${name} ${message}`)) {
+        showStatus(
+          en
+            ? 'Message rejected by spam filter (avoid promotional links).'
+            : 'Pesan ditolak oleh filter anti-spam (hindari tautan promosi berlebih).'
+        );
+        return;
+      }
 
       const subject = `Pesan dari ${name} (khoharrohman.my.id)`;
       const mailtoBody = `Nama / Instansi: ${name}\nEmail: ${email}\n\n${message}`;
@@ -416,10 +473,10 @@
       contactSubmit.disabled = true;
       contactSubmit.textContent = en ? 'Sending…' : 'Mengirim…';
       contactStatus.hidden = true;
-      contactStatus.className = 'form-status';
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/khoharrohman@gmail.com', {
+        const endpoint = ['https://formsubmit.co/ajax', 'khoharrohman@gmail.com'].join('/');
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -438,32 +495,38 @@
         const data = await res.json().catch(() => ({}));
         const ok = res.ok && (data.success === true || data.success === 'true');
         if (ok) {
-          contactStatus.classList.add('is-ok');
-          contactStatus.textContent = en
-            ? 'Your message has been sent directly to Khohar’s inbox. Thank you.'
-            : 'Pesan berhasil dikirim langsung ke surel Khohar. Terima kasih.';
-          contactStatus.hidden = false;
+          try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch { /* Optional */ }
+          showStatus(
+            en
+              ? 'Your message has been sent directly to Khohar’s inbox. Thank you.'
+              : 'Pesan berhasil dikirim langsung ke surel Khohar. Terima kasih.',
+            true
+          );
           contactForm.reset();
         } else {
           const msg = String(data.message || '').toLowerCase();
           if (mailtoFallback) mailtoFallback.hidden = false;
           if (msg.includes('activation') || msg.includes('activate')) {
-            contactStatus.textContent = en
-              ? 'One-time form activation email has just been sent to khoharrohman@gmail.com (check Inbox/Spam and click Activate Form). Meanwhile, you can send immediately via the Email App button above.'
-              : 'Email aktivasi sekali-klik baru saja dikirim ke khoharrohman@gmail.com (cek Inbox atau folder Spam lalu klik Activate Form). Untuk saat ini, Anda juga bisa klik "Kirim via Aplikasi Email" di atas.';
+            showStatus(
+              en
+                ? 'One-time form activation email has just been sent to khoharrohman@gmail.com (check Inbox/Spam and click Activate Form). Meanwhile, you can send immediately via the Email App button above.'
+                : 'Email aktivasi sekali-klik baru saja dikirim ke khoharrohman@gmail.com (cek Inbox atau folder Spam lalu klik Activate Form). Untuk saat ini, Anda juga bisa klik "Kirim via Aplikasi Email" di atas.'
+            );
           } else {
-            contactStatus.textContent = en
-              ? 'Could not reach the mail relay. Click "Send via Email App" above so your message sends directly.'
-              : 'Gagal terhubung ke peladen formulir. Klik tombol "Kirim via Aplikasi Email" di atas agar pesan langsung terkirim.';
+            showStatus(
+              en
+                ? 'Could not reach the mail relay. Click "Send via Email App" above so your message sends directly.'
+                : 'Gagal terhubung ke peladen formulir. Klik tombol "Kirim via Aplikasi Email" di atas agar pesan langsung terkirim.'
+            );
           }
-          contactStatus.hidden = false;
         }
       } catch {
         if (mailtoFallback) mailtoFallback.hidden = false;
-        contactStatus.textContent = en
-          ? 'Network blocked the form relay. Click "Send via Email App" above to send your message directly.'
-          : 'Koneksi ke peladen formulir terhalang. Klik "Kirim via Aplikasi Email" di atas untuk mengirim langsung.';
-        contactStatus.hidden = false;
+        showStatus(
+          en
+            ? 'Network blocked the form relay. Click "Send via Email App" above to send your message directly.'
+            : 'Koneksi ke peladen formulir terhalang. Klik "Kirim via Aplikasi Email" di atas untuk mengirim langsung.'
+        );
       } finally {
         contactSubmit.disabled = false;
         contactSubmit.textContent = en ? 'Send Message' : 'Kirim Pesan';

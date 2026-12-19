@@ -77,7 +77,7 @@
     </script>
     <meta name="google-site-verification" content="SwcE3TTZFYd4dfmGZBV1dExvxYFx4vt1ywkYazgbvTM">
     <script defer src="language.js?v=1"></script>
-    <script defer src="home.js?v=9"></script>
+    <script defer src="home.js?v=10"></script>
 </head>
 <body>
     <a class="skip-link" href="#main" data-id="Langsung ke isi utama" data-en="Skip to main content">Langsung ke isi utama</a>
@@ -367,27 +367,23 @@
                     </dl>
                 </div>
 
-                <form class="modern-form" id="contact-form" action="https://formsubmit.co/khoharrohman@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="Pesan dari khoharrohman.my.id">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://www.khoharrohman.my.id/#kontak">
+                <form class="modern-form" id="contact-form" novalidate>
                     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <div class="field-pair">
                         <div class="field">
                             <label for="f-name" data-id="Nama / Instansi" data-en="Name / Organization">Nama / Instansi</label>
-                            <input id="f-name" type="text" name="name" required autocomplete="name" placeholder="Nama lengkap" data-placeholder-id="Nama lengkap" data-placeholder-en="Full name">
+                            <input id="f-name" type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Nama lengkap" data-placeholder-id="Nama lengkap" data-placeholder-en="Full name">
                         </div>
                         <div class="field">
                             <label for="f-email" data-id="Alamat Surel" data-en="Email Address">Alamat Surel</label>
-                            <input id="f-email" type="email" name="email" required autocomplete="email" placeholder="nama@email.com" data-placeholder-id="nama@email.com" data-placeholder-en="name@email.com">
+                            <input id="f-email" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="nama@email.com" data-placeholder-id="nama@email.com" data-placeholder-en="name@email.com">
                         </div>
                     </div>
 
                     <div class="field">
                         <label for="f-msg" data-id="Pesan" data-en="Message">Pesan</label>
-                        <textarea id="f-msg" name="message" rows="4" required placeholder="Tulis pesan Anda…" data-placeholder-id="Tulis pesan Anda…" data-placeholder-en="Write your message…"></textarea>
+                        <textarea id="f-msg" name="message" rows="4" required minlength="12" maxlength="2500" placeholder="Tulis pesan Anda (minimal beberapa kata)…" data-placeholder-id="Tulis pesan Anda (minimal beberapa kata)…" data-placeholder-en="Write your message…"></textarea>
                     </div>
 
                     <div class="form-actions">
