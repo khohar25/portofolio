@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIKEL_DIR = ROOT / 'artikel'
 SITE_URL = 'https://khoharrohman.my.id'
 AUTHOR_NAME = 'Khohar Muhamad Fatahurrohman'
-HOME_CSS_VERSION = '9'
+HOME_CSS_VERSION = '10'
 CSS_VERSION = '5'
 
 months = [

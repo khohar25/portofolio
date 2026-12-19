@@ -65,7 +65,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="home.css?v=9">
+    <link rel="stylesheet" href="home.css?v=10">
     <link rel="stylesheet" href="artikel.css?v=5">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ4V1JTBT0"></script>
@@ -77,7 +77,7 @@
     </script>
     <meta name="google-site-verification" content="SwcE3TTZFYd4dfmGZBV1dExvxYFx4vt1ywkYazgbvTM">
     <script defer src="language.js?v=1"></script>
-    <script defer src="home.js?v=8"></script>
+    <script defer src="home.js?v=9"></script>
 </head>
 <body>
     <a class="skip-link" href="#main" data-id="Langsung ke isi utama" data-en="Skip to main content">Langsung ke isi utama</a>
@@ -367,10 +367,11 @@
                     </dl>
                 </div>
 
-                <form class="modern-form" action="https://formsubmit.co/khoharrohman@gmail.com" method="POST">
+                <form class="modern-form" id="contact-form" action="https://formsubmit.co/khoharrohman@gmail.com" method="POST">
                     <input type="hidden" name="_subject" value="Pesan dari khoharrohman.my.id">
+                    <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://khoharrohman.my.id/#kontak">
+                    <input type="hidden" name="_next" value="https://www.khoharrohman.my.id/#kontak">
                     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <div class="field-pair">
@@ -389,7 +390,11 @@
                         <textarea id="f-msg" name="message" rows="4" required placeholder="Tulis pesan Anda…" data-placeholder-id="Tulis pesan Anda…" data-placeholder-en="Write your message…"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-solid" data-id="Kirim Pesan" data-en="Send Message">Kirim Pesan</button>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-solid" id="contact-submit" data-id="Kirim Pesan" data-en="Send Message">Kirim Pesan</button>
+                        <a id="contact-mailto-fallback" class="btn-line" href="mailto:khoharrohman@gmail.com" hidden data-id="Kirim via Aplikasi Email &#8599;" data-en="Send via Email App &#8599;">Kirim via Aplikasi Email &#8599;</a>
+                    </div>
+                    <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
                 </form>
             </div>
         </section>

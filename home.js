@@ -384,7 +384,93 @@
     });
   }
 
-  // 6. Direct Email Copy
+  // 6. Direct Email Copy & In-Page AJAX Contact Form
+  const contactForm = document.getElementById('contact-form');
+  const contactSubmit = document.getElementById('contact-submit');
+  const contactStatus = document.getElementById('contact-status');
+  const mailtoFallback = document.getElementById('contact-mailto-fallback');
+
+  if (contactForm && contactSubmit && contactStatus) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const en = getLang() === 'en';
+      const honey = contactForm.querySelector('input[name="_honey"]');
+      if (honey && honey.value) {
+        contactForm.reset();
+        return;
+      }
+
+      const name = (document.getElementById('f-name')?.value || '').trim();
+      const email = (document.getElementById('f-email')?.value || '').trim();
+      const message = (document.getElementById('f-msg')?.value || '').trim();
+      if (!name || !email || !message) return;
+
+      const subject = `Pesan dari ${name} (khoharrohman.my.id)`;
+      const mailtoBody = `Nama / Instansi: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailtoHref = `mailto:khoharrohman@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+      if (mailtoFallback) {
+        mailtoFallback.href = mailtoHref;
+        mailtoFallback.hidden = true;
+      }
+
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = en ? 'Sending…' : 'Mengirim…';
+      contactStatus.hidden = true;
+      contactStatus.className = 'form-status';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/khoharrohman@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            message,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        const ok = res.ok && (data.success === true || data.success === 'true');
+        if (ok) {
+          contactStatus.classList.add('is-ok');
+          contactStatus.textContent = en
+            ? 'Your message has been sent directly to Khohar’s inbox. Thank you.'
+            : 'Pesan berhasil dikirim langsung ke surel Khohar. Terima kasih.';
+          contactStatus.hidden = false;
+          contactForm.reset();
+        } else {
+          const msg = String(data.message || '').toLowerCase();
+          if (mailtoFallback) mailtoFallback.hidden = false;
+          if (msg.includes('activation') || msg.includes('activate')) {
+            contactStatus.textContent = en
+              ? 'One-time form activation email has just been sent to khoharrohman@gmail.com (check Inbox/Spam and click Activate Form). Meanwhile, you can send immediately via the Email App button above.'
+              : 'Email aktivasi sekali-klik baru saja dikirim ke khoharrohman@gmail.com (cek Inbox atau folder Spam lalu klik Activate Form). Untuk saat ini, Anda juga bisa klik "Kirim via Aplikasi Email" di atas.';
+          } else {
+            contactStatus.textContent = en
+              ? 'Could not reach the mail relay. Click "Send via Email App" above so your message sends directly.'
+              : 'Gagal terhubung ke peladen formulir. Klik tombol "Kirim via Aplikasi Email" di atas agar pesan langsung terkirim.';
+          }
+          contactStatus.hidden = false;
+        }
+      } catch {
+        if (mailtoFallback) mailtoFallback.hidden = false;
+        contactStatus.textContent = en
+          ? 'Network blocked the form relay. Click "Send via Email App" above to send your message directly.'
+          : 'Koneksi ke peladen formulir terhalang. Klik "Kirim via Aplikasi Email" di atas untuk mengirim langsung.';
+        contactStatus.hidden = false;
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = en ? 'Send Message' : 'Kirim Pesan';
+      }
+    });
+  }
+
   const copyBtn = document.getElementById('copy-email');
   const copyToast = document.getElementById('copy-toast');
   let toastTimer = null;
