@@ -463,6 +463,20 @@
         target: '#jejak'
       },
       {
+        title: 'MTsN 2 Ngawi',
+        sub: en ? 'Junior Secondary Education (2019–2022)' : 'Madrasah Tsanawiyah (2019–2022)',
+        kind: en ? 'Education' : 'Pendidikan',
+        keywords: 'mtsn 2 ngawi madrasah tsanawiyah smp sekolah pendidikan',
+        target: '#jejak'
+      },
+      {
+        title: 'SDN Beberan 1',
+        sub: en ? 'Elementary School (2013–2019)' : 'Sekolah Dasar (2013–2019)',
+        kind: en ? 'Education' : 'Pendidikan',
+        keywords: 'sdn beberan 1 sd sekolah dasar ngawi pendidikan',
+        target: '#jejak'
+      },
+      {
         title: en ? 'Correspondence & Direct Email' : 'Korespondensi & Surel Langsung',
         sub: 'khoharrohman@gmail.com',
         kind: en ? 'Contact' : 'Kontak',
