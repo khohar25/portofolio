@@ -2,15 +2,17 @@
 
 Personal website: https://khoharrohman.my.id/
 
-Khohar is a writer and Director at PT Aigarn Akademi Artificial. His stated interests include constitutional law, technological developments, and social and cultural affairs. The site contains a personal profile, fiction, education, and organizational experience. No articles or legal study notes are currently published in this local version.
+Khohar Muhamad Fatahurrohman writes articles and books across two rubrics—Fiction (rooted in Javanese and Bantenese traditions) and Nonfiction (Indonesian constitutional law and Javanese cultural history)—while studying D4 Informatics Engineering at Politeknik Negeri Malang.
 
-## Fiction
-- Rajah Kolocokro
-- Ilmu Ajian Brajamusti
-- Ilmu Debus
-- Pelet Pandangan Pertama
+## Books (Fiction & Nonfiction)
+- Rajah Kolocokro (Fiction)
+- Ilmu Ajian Brajamusti (Fiction)
+- Ilmu Debus (Fiction)
+- Pelet Pandangan Pertama (Fiction)
 
-These serialized works are linked from the site's fiction section.
+## Education
+- Politeknik Negeri Malang — D4 Teknik Informatika (2025–present)
+- SMKS Trisakti Ngawi — Teknik Komputer dan Jaringan (2022–2025)
 
 ## Contact and code
 - Email: khoharrohman@gmail.com

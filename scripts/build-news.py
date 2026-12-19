@@ -1,4 +1,4 @@
-"""Build personal news & writing pages from berita.json; no external dependencies.
+"""Build standalone /artikel/ page and article detail pages (Nonfiksi & Fiksi) from berita.json.
 
 Schema for berita.json:
 {
@@ -6,27 +6,27 @@ Schema for berita.json:
   "items": [
     {
       "slug": "judul-tulisan",
-      "category": "Kabar Pribadi",
-      "title": "Judul Berita atau Tulisan Pribadi",
+      "kind": "nonfiksi",                       # "nonfiksi" (HTN, sejarah Jawa, berita) or "fiksi" (cerita rekaan)
+      "category": "Hukum Tata Negara",          # e.g. "Hukum Tata Negara", "Sejarah & Budaya Jawa", "Cerita Fiksi"
+      "title": "Judul Berita, Kajian, atau Cerita",
       "publishedAt": "YYYY-MM-DD",
       "updatedAt": "YYYY-MM-DD",                # optional
       "excerpt": "Ringkasan singkat 1-2 kalimat.",
       "image": "artikel/images/sampul.webp",    # optional local image
       "imageAlt": "Deskripsi singkat gambar",   # required when "image" is set
       "imageCaption": "Keterangan foto",        # optional
+      "sources": [                              # optional (recommended for nonfiksi)
+        { "label": "Putusan MK / Arsip Sejarah", "url": "https://..." }
+      ],
       "paragraphs": [
         "Paragraf teks biasa...",
-        {
-          "type": "heading",
-          "text": "Subjudul Opsional"
-        },
+        { "type": "heading", "text": "Subjudul Opsional" },
         {
           "type": "image",
           "src": "artikel/images/ilustrasi-1.webp",
           "alt": "Deskripsi ilustrasi",
           "caption": "Keterangan ilustrasi (opsional)"
-        },
-        "Paragraf berikutnya..."
+        }
       ]
     }
   ]
@@ -42,7 +42,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIKEL_DIR = ROOT / 'artikel'
 SITE_URL = 'https://khoharrohman.my.id'
 AUTHOR_NAME = 'Khohar Muhamad Fatahurrohman'
-CSS_VERSION = '3'
+HOME_CSS_VERSION = '9'
+CSS_VERSION = '5'
 
 months = [
     'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -57,6 +58,16 @@ def esc(value):
 def formatted(value):
     day = date.fromisoformat(value)
     return f'{day.day} {months[day.month - 1]} {day.year}'
+
+
+def infer_kind(item):
+    raw_kind = str(item.get('kind', '')).strip().lower()
+    if raw_kind in ('nonfiksi', 'fiksi'):
+        return raw_kind
+    cat = str(item.get('category', '')).strip().lower()
+    if 'fiksi' in cat and 'nonfiksi' not in cat:
+        return 'fiksi'
+    return 'nonfiksi'
 
 
 def validate_local_image(root, rel_path):
@@ -80,9 +91,16 @@ def image_href(rel_path, in_artikel_dir=False):
     return '../' + rel_path
 
 
+def render_kind_label(kind):
+    if kind == 'fiksi':
+        return '<span class="rubric-tag is-fiksi" data-id="Fiksi" data-en="Fiction">Fiksi</span>'
+    return '<span class="rubric-tag is-nonfiksi" data-id="Nonfiksi" data-en="Nonfiction">Nonfiksi</span>'
+
+
 def render_entries(entry_items, prefix, in_artikel_dir=False):
     cards = []
     for item in entry_items:
+        kind = item['kind']
         has_img = bool(item.get('image'))
         cls = 'news-item has-thumb' if has_img else 'news-item'
         href = f'{prefix}{esc(item["slug"])}.html'
@@ -93,9 +111,11 @@ def render_entries(entry_items, prefix, in_artikel_dir=False):
                 f'\n  <a class="news-thumb" href="{href}">'
                 f'<img src="{esc(src)}" alt="{esc(item["imageAlt"])}" loading="lazy" decoding="async"></a>'
             )
+        tag = render_kind_label(kind)
+        search_blob = esc(f"{item['title']} {item['category']} {item['excerpt']} {kind}".lower())
         cards.append(
-            f'''<article class="{cls}" lang="id">
-  <div class="news-date"><time datetime="{esc(item['publishedAt'])}">{formatted(item['publishedAt'])}</time><span class="news-category">{esc(item['category'])}</span></div>
+            f'''<article class="{cls}" data-kind="{esc(kind)}" data-search="{search_blob}" lang="id">
+  <div class="news-date"><div class="news-badges">{tag}</div><time datetime="{esc(item['publishedAt'])}">{formatted(item['publishedAt'])}</time><span class="news-category">{esc(item['category'])}</span></div>
   <div><h3 class="news-title"><a href="{href}">{esc(item['title'])}</a></h3>
     <p class="news-excerpt">{esc(item['excerpt'])}</p>
   </div>{thumb}
@@ -126,9 +146,49 @@ def render_body_blocks(blocks):
     return ''.join(rendered)
 
 
+def render_sources(sources):
+    if not sources:
+        return ''
+    lis = []
+    for src in sources:
+        label = esc(src['label'])
+        url = src.get('url')
+        if url:
+            lis.append(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{label} &#8599;</a></li>')
+        else:
+            lis.append(f'<li>{label}</li>')
+    return (
+        '<aside class="article-sources" aria-label="Rujukan">'
+        '<h2 data-id="Rujukan &amp; Sumber" data-en="References &amp; Sources">Rujukan &amp; Sumber</h2>'
+        f'<ul>{"".join(lis)}</ul></aside>'
+    )
 
-ARCHIVE_TRANSLATIONS = {'Berita & Tulisan Pribadi': 'Personal News & Writing', 'Kabar pribadi, catatan kegiatan, dan tulisan asli Khohar Muhamad Fatahurrohman.': 'Personal updates, activity notes, and original writing by Khohar Muhamad Fatahurrohman.', 'Kabar kegiatan, pembaruan karya, dan tulisan asli yang diterbitkan langsung oleh Khohar Muhamad Fatahurrohman.': 'Updates on activities, new work, and original writing by Khohar Muhamad Fatahurrohman.', 'Arsip Pribadi': 'Personal Archive', 'Belum ada berita atau tulisan yang diterbitkan.': 'No personal news or writing has been published yet.', 'Kabar kegiatan, pembaruan karya, serta tulisan pribadi akan dimuat pada halaman ini setelah tersedia.': 'Activity updates, new work, and personal writing will appear here once published.', 'Laman resmi · Berita & tulisan pribadi': 'Official website · Personal news & writing', 'Kembali ke beranda': 'Back to home', 'Lewati ke isi': 'Skip to content', 'Malang, Jawa Timur': 'Malang, East Java', 'Kembali ke arsip berita & tulisan': 'Back to the news & writing archive', 'Daftar berita dan tulisan': 'News & writing archive', 'Ruang Baca | Khohar Muhamad Fatahurrohman': 'Reading Room | Khohar Muhamad Fatahurrohman', 'Halaman buku dan ruang baca karya Khohar Muhamad Fatahurrohman.': 'Book details and online reading room for works by Khohar Muhamad Fatahurrohman.', 'Lewati ke buku': 'Skip to book details', 'Laman resmi · Karya tulis': 'Official website · Published works', 'Kembali ke karya tulis': 'Back to published works', 'Ruang baca': 'Reading room', 'Memuat buku…': 'Loading book…', 'Menyiapkan halaman buku': 'Preparing book details', 'Mohon tunggu sebentar.': 'Please wait a moment.', 'Baca di Fizzo Novel': 'Read on Fizzo Novel', '(tab baru)': '(opens in a new tab)', 'Mulai membaca': 'Start reading', 'Buka PDF': 'Open PDF', 'Baca buku': 'Read the book', 'Posisi baca tersimpan di peramban ini.': 'Your reading position is saved in this browser.', 'Sebelumnya': 'Previous', 'Berikutnya': 'Next', 'Halaman': 'Page', 'Buka': 'Go', 'Ukuran': 'Zoom', 'Sesuai layar': 'Fit to screen', 'Tampilan teks': 'Text view', 'Layar penuh': 'Full screen', 'Gunakan tombol Sebelumnya/Berikutnya atau panah kiri/kanan pada keyboard.': 'Use Previous/Next or the left and right arrow keys to turn pages.', 'Karya lainnya': 'Other works', 'Lihat daftar karya dan tautan Fizzo.': 'View published works and Fizzo links.', 'Forum Remaja Palang Merah Indonesia (FORPIS) PMI Kab. Ngawi': 'Indonesian Red Cross Youth Forum (FORPIS), Ngawi Regency', 'Dewan Kerja Cabang (DKC) Gerakan Pramuka Kab. Ngawi': 'Scout Rover Council (DKC), Ngawi Regency', 'Pimpinan Daerah Ikatan Pelajar Muhammadiyah (PD IPM) Kab. Ngawi': 'Muhammadiyah Student Association (PD IPM), Ngawi Regency'}
-ARCHIVE_TRANSLATIONS['Berita & Tulisan Pribadi | Khohar Rohman'] = 'Personal News & Writing | Khohar Rohman'
+
+ARCHIVE_TRANSLATIONS = {
+    'Artikel': 'Articles',
+    'Artikel | Khohar Rohman': 'Articles | Khohar Rohman',
+    'Halaman khusus artikel Khohar Muhamad Fatahurrohman: kajian nonfiksi hukum tata negara dan sejarah budaya Jawa, serta tulisan fiksi.': 'Dedicated articles page by Khohar Muhamad Fatahurrohman: nonfiction on constitutional law and Javanese cultural history, alongside fiction.',
+    'Seluruh tulisan dikelompokkan ke dalam dua rubrik—Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan)—agar konteks setiap tulisan jelas bagi pembaca.': 'All entries are organized into two rubrics—Nonfiction (constitutional law, current affairs, and Javanese cultural history) and Fiction (imaginative stories)—so readers immediately know the context of every piece.',
+    'Nonfiksi · Hukum & Sejarah': 'Nonfiction · Law & History',
+    'Berita terkini dan kajian faktual seputar Hukum Tata Negara Indonesia serta sejarah sosial-budaya Pulau Jawa (termasuk tinjauan historis tradisi lokal, mitos santet, pelet, dan folklor masyarakat).': 'Current affairs and factual studies on Indonesian Constitutional Law and the social-cultural history of Java (including historical perspectives on local traditions, santet, pelet, and folk beliefs).',
+    'Fiksi · Cerita & Folklor': 'Fiction · Stories & Folklore',
+    'Cerita pendek, fragmen naratif, dan karya rekaan imajinatif yang mengangkat latar budaya lokal serta dipisahkan dari laporan faktual.': 'Short stories, narrative fragments, and imaginative fiction inspired by local culture, clearly distinguished from factual reporting.',
+    'Daftar Artikel': 'Article Index',
+    'Belum ada artikel yang diterbitkan.': 'No articles have been published yet.',
+    'Artikel harian pada rubrik Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.': 'Daily articles across Nonfiction and Fiction rubrics will appear on this dedicated page once published.',
+    'Beranda': 'Home',
+    'Buku': 'Books',
+    'Profil': 'Profile',
+    'Kontak': 'Contact',
+    'Langsung ke isi': 'Skip to content',
+    '← Semua artikel': '← All articles',
+    'Copyright © 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi.': 'Copyright © 2026 Khohar Muhamad Fatahurrohman. All rights reserved.',
+    'Semua': 'All',
+    'Nonfiksi': 'Nonfiction',
+    'Fiksi': 'Fiction',
+    'Tidak ada artikel yang cocok dengan filter ini.': 'No articles match this filter.',
+}
+
 
 def translate_archive_markup(source):
     def leaf(match):
@@ -137,7 +197,9 @@ def translate_archive_markup(source):
         if value in ARCHIVE_TRANSLATIONS and 'data-id=' not in opening:
             opening = opening[:-1] + f' data-id="{esc(value)}" data-en="{esc(ARCHIVE_TRANSLATIONS[value])}">'
         return opening + text + closing
-    source = re.sub(r'(<(?:h1|h2|h3|p|span|a|title)\b[^>]*>)([^<>]+)(</(?:h1|h2|h3|p|span|a|title)>)', leaf, source)
+
+    source = re.sub(r'(<(?:h1|h2|h3|p|span|a|button|title)\b[^>]*>)([^<>]+)(</(?:h1|h2|h3|p|span|a|button|title)>)', leaf, source)
+
     def meta(match):
         tag = match.group(0)
         content = re.search(r'(?<![\w-])content="([^"]*)"', tag)
@@ -146,13 +208,16 @@ def translate_archive_markup(source):
             en = ARCHIVE_TRANSLATIONS.get(value)
             if not en and value.endswith(' | Khohar Rohman'):
                 title = value.removesuffix(' | Khohar Rohman')
-                if title in ARCHIVE_TRANSLATIONS: en = ARCHIVE_TRANSLATIONS[title] + ' | Khohar Rohman'
-            if en: tag = tag[:-1] + f' data-content-id="{esc(value)}" data-content-en="{esc(en)}">'
+                if title in ARCHIVE_TRANSLATIONS:
+                    en = ARCHIVE_TRANSLATIONS[title] + ' | Khohar Rohman'
+            if en:
+                tag = tag[:-1] + f' data-content-id="{esc(value)}" data-content-en="{esc(en)}">'
         return tag
+
     return re.sub(r'<meta\b[^>]*>', meta, source)
 
 
-def shell(title, description, canonical, content, robots='index,follow', schema=None, og_image=None, og_type='website'):
+def shell(title, description, canonical, content, robots='index,follow', schema=None, og_image=None, og_type='website', extra_script=''):
     structured = (
         '<script type="application/ld+json">'
         + json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
@@ -177,22 +242,164 @@ def shell(title, description, canonical, content, robots='index,follow', schema=
     else:
         social_meta += '<meta name="twitter:card" content="summary">'
 
+    header_html = (
+        '<header class="site-header">'
+        '<div class="shell header-inner">'
+        '<a href="../" class="wordmark">'
+        '<span class="wordmark-name notranslate">Khohar Rohman</span>'
+        '<span class="wordmark-loc">Ngawi, ID</span>'
+        '</a>'
+        '<nav class="primary-nav" aria-label="Navigasi Utama">'
+        '<a href="../" class="nav-link">Beranda</a>'
+        '<a href="../#literary" class="nav-link">Buku</a>'
+        '<a href="./" class="nav-link is-active">Artikel</a>'
+        '<a href="../#profil" class="nav-link">Profil</a>'
+        '<a href="../#kontak" class="nav-link">Kontak</a>'
+        '</nav>'
+        '<div class="header-tools">'
+        '<button type="button" class="icon-tool" aria-label="Ganti tema tampilan" '
+        'onclick="(function(){var d=document.documentElement,n=d.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\';'
+        'd.setAttribute(\'data-theme\',n);try{localStorage.setItem(\'siteTheme\',n)}catch(e){}})()">'
+        '<svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/>'
+        '<path d="M10 2.5V4.3M10 15.7V17.5M17.5 10H15.7M4.3 10H2.5M15.3 4.7L14 6M6 14L4.7 15.3M15.3 15.3L14 14M6 6L4.7 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        '<svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 12.4A6.5 6.5 0 0 1 7.6 4.2a6.5 6.5 0 1 0 8.2 8.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+        '</button>'
+        '<button id="lang-toggle" class="text-tool" type="button"><span id="lang-text">ID / EN</span></button>'
+        '<button type="button" class="icon-tool menu-btn" id="art-menu-btn" aria-expanded="false" aria-controls="art-mobile-nav" aria-label="Buka menu">'
+        '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        '</button>'
+        '</div>'
+        '</div>'
+        '<nav class="mobile-drawer" id="art-mobile-nav" hidden>'
+        '<a href="../">Beranda</a>'
+        '<a href="../#literary">Buku</a>'
+        '<a href="./">Artikel</a>'
+        '<a href="../#profil">Profil</a>'
+        '<a href="../#kontak">Kontak</a>'
+        '</nav>'
+        '</header>'
+    )
+
+    footer_html = (
+        '<footer class="site-footer">'
+        '<div class="shell footer-inner">'
+        '<div class="footer-left">'
+        f'<span class="footer-copy">Copyright &copy; 2026 {AUTHOR_NAME}. Hak cipta dilindungi.</span>'
+        '</div>'
+        '<div class="footer-right">'
+        '<a href="../">Beranda</a>'
+        '<a href="../#literary">Buku</a>'
+        '<a href="../#kontak">Kontak</a>'
+        '</div>'
+        '</div>'
+        '</footer>'
+    )
+
+    menu_js = (
+        '<script>'
+        '(() => {'
+        'const b = document.getElementById("art-menu-btn");'
+        'const m = document.getElementById("art-mobile-nav");'
+        'if (b && m) b.addEventListener("click", () => { const o = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!o)); m.hidden = o; });'
+        '})();'
+        '</script>'
+    )
+
     return translate_archive_markup(
         '<!DOCTYPE html>\n'
-        '<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<html lang="id" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{esc(title)} | Khohar Rohman</title>'
         f'<meta name="description" content="{esc(description)}">'
         f'<meta name="robots" content="{esc(robots)}">\n'
+        '<script>(function(){try{var s=localStorage.getItem("siteTheme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s);else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()</script>\n'
         f'<link rel="canonical" href="{esc(canonical_url)}">'
         f'{social_meta}\n'
         '<link rel="icon" href="../favicon.png" type="image/png">\n'
-        f'<link rel="stylesheet" href="../reader.css?v=1"><link rel="stylesheet" href="../artikel.css?v={CSS_VERSION}">{structured}\n'
-        '<script defer src="../language.js?v=1"></script></head><body class="news-page"><a class="skip-link" href="#content">Lewati ke isi</a>\n'
-        f'<header class="masthead"><a class="author" href="../">{AUTHOR_NAME}<span>Laman resmi · Berita &amp; tulisan pribadi</span></a>'
-        '<a class="back-link" href="../#articles">Kembali ke beranda</a><button class="button" type="button" data-language-toggle aria-label="Ganti ke bahasa Inggris"><span data-language-label>ID / EN</span></button></header>\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
+        f'<link rel="stylesheet" href="../home.css?v={HOME_CSS_VERSION}"><link rel="stylesheet" href="../artikel.css?v={CSS_VERSION}">{structured}\n'
+        '<script defer src="../language.js?v=1"></script></head><body class="news-page"><a class="skip-link" href="#content">Langsung ke isi</a>\n'
+        f'{header_html}\n'
         f'{content}\n'
-        f'<footer>{AUTHOR_NAME}<span>Malang, Jawa Timur</span></footer></body></html>\n'
+        f'{footer_html}{menu_js}{extra_script}</body></html>\n'
     )
+
+
+RUBRIC_CARDS_HTML = (
+    '<div class="rubric-grid">'
+    '<div class="rubric-card" data-pick-rubrik="nonfiksi">'
+    '<span class="portal-kicker" data-id="Rubrik Nonfiksi" data-en="Nonfiction Rubric">Rubrik Nonfiksi</span>'
+    '<h2>Nonfiksi &middot; Hukum &amp; Sejarah</h2>'
+    '<p>Berita terkini dan kajian faktual seputar Hukum Tata Negara Indonesia serta sejarah sosial-budaya Pulau Jawa (termasuk tinjauan historis tradisi lokal, mitos santet, pelet, dan folklor masyarakat).</p>'
+    '</div>'
+    '<div class="rubric-card" data-pick-rubrik="fiksi">'
+    '<span class="portal-kicker" data-id="Rubrik Fiksi" data-en="Fiction Rubric">Rubrik Fiksi</span>'
+    '<h2>Fiksi &middot; Cerita &amp; Folklor</h2>'
+    '<p>Cerita pendek, fragmen naratif, dan karya rekaan imajinatif yang mengangkat latar budaya lokal serta dipisahkan dari laporan faktual.</p>'
+    '</div>'
+    '</div>'
+)
+
+ARCHIVE_FILTER_SCRIPT = (
+    '<script>'
+    '(() => {'
+    'const btns = Array.from(document.querySelectorAll("[data-desk-filter]"));'
+    'const cards = Array.from(document.querySelectorAll(".news-item[data-kind]"));'
+    'const input = document.getElementById("article-search-input");'
+    'const empty = document.getElementById("archive-filter-empty");'
+    'let activeKind = new URLSearchParams(location.search).get("rubrik") || "all";'
+    'if (!["all", "nonfiksi", "fiksi"].includes(activeKind)) activeKind = "all";'
+    'function apply() {'
+    'const q = (input ? input.value : "").trim().toLowerCase();'
+    'btns.forEach((b) => { const on = b.dataset.deskFilter === activeKind; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });'
+    'if (!cards.length) return;'
+    'let n = 0;'
+    'cards.forEach((c) => {'
+    'const kindOk = activeKind === "all" || c.dataset.kind === activeKind;'
+    'const textOk = !q || (c.dataset.search || "").includes(q);'
+    'const show = kindOk && textOk;'
+    'c.hidden = !show;'
+    'if (show) n++;'
+    '});'
+    'if (empty) empty.hidden = n > 0;'
+    '}'
+    'btns.forEach((btn) => btn.addEventListener("click", () => { activeKind = btn.dataset.deskFilter; apply(); }));'
+    'document.querySelectorAll("[data-pick-rubrik]").forEach((card) => {'
+    'card.style.cursor = "pointer";'
+    'card.addEventListener("click", () => { activeKind = card.dataset.pickRubrik; apply(); });'
+    '});'
+    'if (input) input.addEventListener("input", apply);'
+    'apply();'
+    '})();'
+    '</script>'
+)
+
+
+HOMEPAGE_PORTAL_SECTION = '''<!-- NEWS-SECTION:START -->
+        <section id="artikel-portal" class="section-block" aria-labelledby="artikel-portal-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <h2 id="artikel-portal-heading" class="section-title" data-id="Artikel" data-en="Articles">Artikel</h2>
+                        <p class="section-sub" data-id="Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel." data-en="Regular writing across two separate rubrics—Nonfiction and Fiction—published on the dedicated articles page.">Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel.</p>
+                    </div>
+                    <a href="artikel/" class="btn-solid" data-id="Buka Halaman Artikel &rarr;" data-en="Open Articles Page &rarr;">Buka Halaman Artikel &rarr;</a>
+                </div>
+                <div class="portal-cards">
+                    <a href="artikel/?rubrik=nonfiksi" class="portal-card">
+                        <span class="portal-kicker" data-id="Rubrik Nonfiksi" data-en="Nonfiction Rubric">Rubrik Nonfiksi</span>
+                        <h3 data-id="Hukum Tata Negara &amp; Sejarah Budaya Jawa" data-en="Constitutional Law &amp; Javanese Cultural History">Hukum Tata Negara &amp; Sejarah Budaya Jawa</h3>
+                        <p data-id="Catatan faktual perkembangan ketatanegaraan Indonesia serta kajian sejarah sosial-budaya Pulau Jawa." data-en="Factual notes on Indonesian constitutional developments and historical studies of Javanese society and culture.">Catatan faktual perkembangan ketatanegaraan Indonesia serta kajian sejarah sosial-budaya Pulau Jawa.</p>
+                    </a>
+                    <a href="artikel/?rubrik=fiksi" class="portal-card">
+                        <span class="portal-kicker" data-id="Rubrik Fiksi" data-en="Fiction Rubric">Rubrik Fiksi</span>
+                        <h3 data-id="Cerita Pendek &amp; Folklor Lokal" data-en="Short Stories &amp; Local Folklore">Cerita Pendek &amp; Folklor Lokal</h3>
+                        <p data-id="Cerita rekaan dan fragmen naratif berlatar tradisi lokal yang dipisahkan secara jelas dari tulisan nonfiksi." data-en="Imaginative short stories and folklore narratives clearly separated from nonfiction reporting.">Cerita rekaan dan fragmen naratif berlatar tradisi lokal yang dipisahkan secara jelas dari tulisan nonfiksi.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- NEWS-SECTION:END -->'''
 
 
 def build(root=ROOT):
@@ -211,6 +418,11 @@ def build(root=ROOT):
     for raw in items:
         item = dict(raw)
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', item['slug']), f"Invalid slug: {item['slug']}"
+        if 'kind' in item and item['kind'] is not None:
+            assert item['kind'] in ('nonfiksi', 'fiksi'), (
+                f"Item '{item['slug']}' kind must be 'nonfiksi' or 'fiksi'"
+            )
+        item['kind'] = infer_kind(item)
         assert isinstance(item.get('category'), str) and item['category'].strip()
         assert isinstance(item.get('title'), str) and item['title'].strip()
         assert isinstance(item.get('excerpt'), str) and item['excerpt'].strip()
@@ -225,6 +437,17 @@ def build(root=ROOT):
             )
             if item.get('imageCaption') is not None:
                 assert isinstance(item['imageCaption'], str)
+
+        clean_sources = []
+        if item.get('sources') is not None:
+            assert isinstance(item['sources'], list), f"Item '{item['slug']}' sources must be a list"
+            for s in item['sources']:
+                assert isinstance(s, dict) and isinstance(s.get('label'), str) and s['label'].strip()
+                url = s.get('url')
+                if url is not None:
+                    assert isinstance(url, str) and url.startswith(('https://', 'http://'))
+                clean_sources.append({'label': s['label'].strip(), 'url': url})
+        item['sources'] = clean_sources
 
         raw_blocks = item.get('paragraphs')
         assert isinstance(raw_blocks, list) and raw_blocks, f"Item '{item['slug']}' needs non-empty paragraphs"
@@ -254,29 +477,13 @@ def build(root=ROOT):
 
     items = normalized_items
 
-    # The homepage only shows a news block when there is something to show.
-    if items:
-        home_body = (
-            f'                <div class="news-list">{render_entries(items[:5], "artikel/", in_artikel_dir=False)}</div>\n'
-            '                <div class="news-bottom"><a href="artikel/" data-id="Semua tulisan" data-en="All posts">Semua tulisan</a></div>'
-        )
-        section = f'''<!-- NEWS-SECTION:START -->
-        <section id="articles" class="block wrap" aria-labelledby="news-heading">
-            <h2 id="news-heading" data-id="Tulisan" data-en="Writing">Tulisan</h2>
-            <div class="block-body">
-{home_body}
-            </div>
-        </section>
-        <!-- NEWS-SECTION:END -->'''
-    else:
-        section = '<!-- NEWS-SECTION:START -->\n        <!-- NEWS-SECTION:END -->'
-
+    # Homepage keeps a clean portal gateway pointing to the dedicated standalone /artikel/ page
     index_path = root / 'index.html'
     index_html = index_path.read_text(encoding='utf-8')
     assert '<!-- NEWS-SECTION:START -->' in index_html and '<!-- NEWS-SECTION:END -->' in index_html
     index_html = re.sub(
         r'<!-- NEWS-SECTION:START -->.*?<!-- NEWS-SECTION:END -->',
-        lambda _: section,
+        lambda _: HOMEPAGE_PORTAL_SECTION,
         index_html,
         flags=re.S,
     )
@@ -291,44 +498,64 @@ def build(root=ROOT):
             existing.unlink()
             removed.append(existing.name)
 
+    toolbar_html = (
+        '<div class="desk-filter-bar">'
+        '<div class="seg-control" role="tablist" aria-label="Filter rubrik artikel">'
+        '<button type="button" class="seg-btn is-active" data-desk-filter="all" role="tab" aria-selected="true">Semua</button>'
+        '<button type="button" class="seg-btn" data-desk-filter="nonfiksi" role="tab" aria-selected="false">Nonfiksi</button>'
+        '<button type="button" class="seg-btn" data-desk-filter="fiksi" role="tab" aria-selected="false">Fiksi</button>'
+        '</div>'
+        '<input type="search" id="article-search-input" class="article-filter-input" placeholder="Cari judul atau topik artikel…" '
+        'data-placeholder-id="Cari judul atau topik artikel…" data-placeholder-en="Filter articles by title or topic…">'
+        '</div>'
+    )
+
+    intro_html = (
+        '<div class="page-intro">'
+        '<h1>Artikel</h1>'
+        '<p>Seluruh tulisan dikelompokkan ke dalam dua rubrik—Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan)—agar konteks setiap tulisan jelas bagi pembaca.</p>'
+        '</div>\n'
+        + RUBRIC_CARDS_HTML
+        + toolbar_html
+    )
+
     if items:
         archive_content = (
-            '<main id="content">'
-            '<div class="page-intro"><p class="eyebrow">Khohar Muhamad Fatahurrohman</p>'
-            '<h1>Berita &amp; Tulisan Pribadi</h1>'
-            '<p>Kabar kegiatan, pembaruan karya, dan tulisan asli yang diterbitkan langsung oleh Khohar Muhamad Fatahurrohman.</p></div>\n'
-            f'<section aria-labelledby="archive-list-title"><h2 id="archive-list-title" class="sr-only">Daftar berita dan tulisan</h2>'
-            f'<div class="news-list">{render_entries(items, "", in_artikel_dir=True)}</div></section>'
-            '</main>'
+            '<main id="content" class="shell article-page-main">'
+            + intro_html
+            + '<section aria-labelledby="archive-list-title"><h2 id="archive-list-title" class="sr-only">Daftar Artikel</h2>'
+            f'<div class="news-list">{render_entries(items, "", in_artikel_dir=True)}</div>'
+            '<p id="archive-filter-empty" class="news-empty-state" hidden>Tidak ada artikel yang cocok dengan filter ini.</p>'
+            '</section></main>'
         )
         archive_robots = 'index,follow'
     else:
         archive_content = (
-            '<main id="content">'
-            '<div class="page-intro"><p class="eyebrow">Khohar Muhamad Fatahurrohman</p>'
-            '<h1>Berita &amp; Tulisan Pribadi</h1>'
-            '<p>Kabar kegiatan, pembaruan karya, dan tulisan asli yang diterbitkan langsung oleh Khohar Muhamad Fatahurrohman.</p></div>\n'
-            '<section class="news-empty-state" aria-labelledby="empty-title">'
-            '<p class="news-empty-label">Arsip Pribadi</p>'
-            '<h2 id="empty-title">Belum ada berita atau tulisan yang diterbitkan.</h2>'
-            '<p>Kabar kegiatan, pembaruan karya, serta tulisan pribadi akan dimuat pada halaman ini setelah tersedia.</p>'
+            '<main id="content" class="shell article-page-main">'
+            + intro_html
+            + '<section class="news-empty-state" aria-labelledby="empty-title">'
+            '<h2 id="empty-title">Belum ada artikel yang diterbitkan.</h2>'
+            '<p>Artikel harian pada rubrik Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.</p>'
             '</section></main>'
         )
-        archive_robots = 'noindex,follow'
+        archive_robots = 'index,follow'
 
     (artikel_dir / 'index.html').write_text(
         shell(
-            'Berita & Tulisan Pribadi',
-            'Kabar pribadi, catatan kegiatan, dan tulisan asli Khohar Muhamad Fatahurrohman.',
+            'Artikel',
+            'Halaman khusus artikel Khohar Muhamad Fatahurrohman: kajian nonfiksi hukum tata negara dan sejarah budaya Jawa, serta tulisan fiksi.',
             'artikel/',
             archive_content,
             robots=archive_robots,
+            extra_script=ARCHIVE_FILTER_SCRIPT,
         ),
         encoding='utf-8',
     )
 
     for item in items:
+        kind = item['kind']
         body = render_body_blocks(item['paragraphs'])
+        sources_html = render_sources(item['sources'])
         modified = item.get('updatedAt') or item['publishedAt']
         meta_updated = (
             f'<span>Diperbarui: <time datetime="{esc(modified)}">{formatted(modified)}</time></span>'
@@ -349,25 +576,49 @@ def build(root=ROOT):
                 f'{cover_caption}</figure>'
             )
 
+        if kind == 'fiksi':
+            banner_html = (
+                '<div class="classification-banner" role="note">'
+                '<strong data-id="Rubrik: Fiksi (Cerita Rekaan)" data-en="Rubric: Fiction">Rubrik: Fiksi (Cerita Rekaan)</strong>'
+                '<span data-id="Tulisan ini merupakan karya fiksi imajinatif berlatar tradisi atau folklor lokal, bukan laporan peristiwa faktual maupun kajian sejarah." '
+                'data-en="This entry is a work of imaginative fiction inspired by local folklore, not factual reporting or historical scholarship.">'
+                'Tulisan ini merupakan karya fiksi imajinatif berlatar tradisi atau folklor lokal, bukan laporan peristiwa faktual maupun kajian sejarah.</span>'
+                '</div>'
+            )
+        else:
+            banner_html = (
+                '<div class="classification-banner" role="note">'
+                '<strong data-id="Rubrik: Nonfiksi (Kajian &amp; Fakta)" data-en="Rubric: Nonfiction">Rubrik: Nonfiksi (Kajian &amp; Fakta)</strong>'
+                '<span data-id="Tulisan ini merupakan catatan nonfiksi yang disusun berdasarkan perkembangan hukum tata negara, literatur sejarah kebudayaan, atau informasi faktual." '
+                'data-en="This entry is a nonfiction article based on constitutional law developments, cultural history literature, or factual reporting.">'
+                'Tulisan ini merupakan catatan nonfiksi yang disusun berdasarkan perkembangan hukum tata negara, literatur sejarah kebudayaan, atau informasi faktual.</span>'
+                '</div>'
+            )
+
+        tag = render_kind_label(kind)
         content = (
-            f'<main id="content" class="news-detail"><article aria-labelledby="article-title">'
-            f'<p class="eyebrow">{esc(item["category"])}</p>'
+            f'<main id="content" class="shell article-page-main"><article class="news-detail" aria-labelledby="article-title">'
+            f'<nav class="article-back-top"><a href="./">&larr; Semua artikel</a></nav>'
+            f'{banner_html}'
+            f'<div class="news-badges">{tag}<span class="article-cat-inline">&middot; {esc(item["category"])}</span></div>'
             f'<h1 id="article-title">{esc(item["title"])}</h1>\n'
-            f'<div class="article-meta"><span>Oleh {AUTHOR_NAME}</span>'
-            f'<span>Terbit: <time datetime="{esc(item["publishedAt"])}">{formatted(item["publishedAt"])}</time></span>'
+            f'<div class="article-meta"><span>{AUTHOR_NAME}</span>'
+            f'<span><time datetime="{esc(item["publishedAt"])}">{formatted(item["publishedAt"])}</time></span>'
             f'{meta_updated}</div>\n'
             f'<p class="article-lead">{esc(item["excerpt"])}</p>'
             f'{cover_html}\n'
             f'<div class="article-body">{body}</div>\n'
-            '<nav class="article-end" aria-label="Navigasi artikel"><a href="./">Kembali ke arsip berita &amp; tulisan</a></nav>'
+            f'{sources_html}\n'
+            '<nav class="article-end" aria-label="Navigasi artikel"><a href="./">&larr; Semua artikel</a></nav>'
             '</article></main>'
         )
         canonical = f"artikel/{item['slug']}.html"
         schema = {
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'CreativeWork' if kind == 'fiksi' else 'NewsArticle',
             'headline': item['title'],
             'description': item['excerpt'],
+            'genre': 'Fiction' if kind == 'fiksi' else item['category'],
             'url': f'{SITE_URL}/{canonical}',
             'inLanguage': 'id',
             'datePublished': item['publishedAt'],
@@ -399,9 +650,8 @@ def build(root=ROOT):
             encoding='utf-8',
         )
 
-    sitemap_urls = ['']
+    sitemap_urls = ['', 'artikel/']
     if items:
-        sitemap_urls.append('artikel/')
         sitemap_urls.extend(f"artikel/{item['slug']}.html" for item in items)
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -410,7 +660,7 @@ def build(root=ROOT):
     (root / 'sitemap.xml').write_text(sitemap + '</urlset>\n', encoding='utf-8')
 
     print(
-        f'Built personal news section ({len(items)} published items), archive, sitemap'
+        f'Built standalone /artikel/ page ({len(items)} published items) & sitemap'
         + (f'; removed {len(removed)} stale file(s): {", ".join(sorted(removed))}' if removed else '.')
     )
 

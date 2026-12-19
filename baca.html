@@ -1,24 +1,40 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-id="Ruang Baca | Khohar Muhamad Fatahurrohman" data-en="Reading Room | Khohar Muhamad Fatahurrohman">Ruang Baca | Khohar Muhamad Fatahurrohman</title>
   <meta name="description" content="Halaman buku dan ruang baca karya Khohar Muhamad Fatahurrohman." data-content-id="Halaman buku dan ruang baca karya Khohar Muhamad Fatahurrohman." data-content-en="Book details and online reading room for works by Khohar Muhamad Fatahurrohman.">
   <meta name="robots" content="noindex, follow">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('siteTheme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="reader.css?v=1">
+  <link rel="stylesheet" href="reader.css?v=4">
   <script defer src="language.js?v=1"></script>
-  <script type="module" src="reader.js?v=2"></script>
+  <script type="module" src="reader.js?v=6"></script>
 </head>
 <body>
   <a class="skip-link" href="#book" data-id="Lewati ke buku" data-en="Skip to book details">Lewati ke buku</a>
   <header class="masthead">
-    <a class="author" href="index.html">Khohar Muhamad Fatahurrohman<span data-id="Laman resmi · Karya tulis" data-en="Official website · Published works">Laman resmi · Karya tulis</span></a>
-    <a class="back-link" href="index.html#literary" data-id="Kembali ke karya tulis" data-en="Back to published works">Kembali ke karya tulis</a>
+    <a class="author" href="index.html">Khohar Muhamad Fatahurrohman<span data-id="Buku &amp; ruang baca" data-en="Books &amp; reading room">Buku &amp; ruang baca</span></a>
+    <div class="masthead-actions">
+      <a class="back-link" href="index.html#literary" data-id="&larr; Daftar buku" data-en="&larr; All books">&larr; Daftar buku</a>
+      <button class="button icon-btn" type="button" id="reader-theme-toggle" aria-label="Ganti tema tampilan" data-aria-id="Ganti tema tampilan" data-aria-en="Toggle color theme" onclick="(function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('siteTheme',n)}catch(e){}})()">
+        <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5V4.3M10 15.7V17.5M17.5 10H15.7M4.3 10H2.5M15.3 4.7L14 6M6 14L4.7 15.3M15.3 15.3L14 14M6 6L4.7 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 12.4A6.5 6.5 0 0 1 7.6 4.2a6.5 6.5 0 1 0 8.2 8.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
       <button class="button" type="button" data-language-toggle aria-label="Ganti ke bahasa Inggris"><span data-language-label>ID / EN</span></button>
+    </div>
   </header>
-  <main>
+
+  <main id="reader-view">
     <section id="book" class="book-intro" aria-labelledby="book-title">
       <div class="cover-frame"><img id="book-cover" hidden alt=""></div>
       <div class="book-details">
@@ -32,13 +48,42 @@
           <p id="availability-message" data-id="Mohon tunggu sebentar." data-en="Please wait a moment.">Mohon tunggu sebentar.</p>
         </div>
         <div class="book-actions">
-          <a id="fizzo-link" class="button primary" hidden target="_blank" rel="noopener noreferrer"><span data-id="Baca di Fizzo Novel" data-en="Read on Fizzo Novel">Baca di Fizzo Novel</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
+          <a id="start-chapter-reading" class="button primary" href="#chapter-reader" hidden data-id="Mulai Baca di Web &darr;" data-en="Start Reading on Site &darr;">Mulai Baca di Web &darr;</a>
           <a id="start-reading" class="button primary" href="#reader" hidden data-id="Mulai membaca" data-en="Start reading">Mulai membaca</a>
+          <a id="fizzo-link" class="button primary" hidden target="_blank" rel="noopener noreferrer"><span data-id="Baca Naskah &#8599;" data-en="Read Book &#8599;">Baca Naskah &#8599;</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
           <a id="pdf-link" class="text-link" hidden target="_blank" rel="noopener"><span data-id="Buka PDF" data-en="Open PDF">Buka PDF</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
         </div>
       </div>
     </section>
 
+    <!-- NATIVE WEB CHAPTER READER (FOR WEB-ONLY / DIRECT WEB EDITIONS) -->
+    <section id="chapter-reader" class="chapter-reader" aria-label="Ruang baca bab" hidden data-aria-id="Ruang baca bab" data-aria-en="Chapter reader">
+      <div class="chapter-toolbar">
+        <div class="chapter-picker">
+          <label for="chapter-select" class="sr-only" data-id="Pilih Bab" data-en="Select Chapter">Pilih Bab</label>
+          <select id="chapter-select"></select>
+        </div>
+        <div class="font-controls" aria-label="Ukuran teks" data-aria-id="Ukuran teks" data-aria-en="Text size">
+          <button type="button" id="font-smaller" aria-label="Perkecil huruf">A&minus;</button>
+          <button type="button" id="font-reset" aria-label="Ukuran standar">A</button>
+          <button type="button" id="font-larger" aria-label="Perbesar huruf">A+</button>
+        </div>
+      </div>
+
+      <article class="chapter-paper" id="chapter-paper">
+        <p class="chapter-kicker" id="chapter-kicker"></p>
+        <h2 class="chapter-heading" id="chapter-heading"></h2>
+        <div class="chapter-prose" id="chapter-prose"></div>
+      </article>
+
+      <div class="chapter-footer-nav">
+        <button type="button" class="button" id="chapter-prev" data-id="&larr; Bab Sebelumnya" data-en="&larr; Previous Chapter">&larr; Bab Sebelumnya</button>
+        <span class="chapter-progress" id="chapter-progress"></span>
+        <button type="button" class="button primary" id="chapter-next" data-id="Bab Berikutnya &rarr;" data-en="Next Chapter &rarr;">Bab Berikutnya &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PDF MANUSCRIPT READER (OPTIONAL FOR PDF BOOKS) -->
     <section id="reader" class="reader" aria-label="Pembaca buku" hidden data-aria-id="Pembaca buku" data-aria-en="Book reader">
       <div class="reader-heading"><h2 id="reader-title" data-id="Baca buku" data-en="Read the book">Baca buku</h2><p data-id="Posisi baca tersimpan di peramban ini." data-en="Your reading position is saved in this browser.">Posisi baca tersimpan di peramban ini.</p></div>
       <div class="toolbar" aria-label="Pengaturan membaca" data-aria-id="Pengaturan membaca" data-aria-en="Reading controls">
@@ -68,8 +113,8 @@
     </section>
 
     <nav class="other-books" aria-label="Karya lainnya" data-aria-id="Karya lainnya" data-aria-en="Other works"><h2 data-id="Karya lainnya" data-en="Other works">Karya lainnya</h2><div id="other-books"></div></nav>
-    <noscript><p class="noscript-message">Aktifkan JavaScript untuk membuka pembaca. <a href="index.html#literary" data-id="Lihat daftar karya dan tautan Fizzo." data-en="View published works and Fizzo links.">Lihat daftar karya dan tautan Fizzo.</a></p></noscript>
+    <noscript><p class="noscript-message">Aktifkan JavaScript untuk membuka pembaca. <a href="index.html#literary" data-id="Lihat daftar karya." data-en="View published works.">Lihat daftar karya.</a></p></noscript>
   </main>
-  <footer>Khohar Muhamad Fatahurrohman <span data-id="Malang, Jawa Timur" data-en="Malang, East Java">Malang, Jawa Timur</span></footer>
+  <footer><span data-id="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi." data-en="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. All rights reserved.">Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi.</span></footer>
 </body>
 </html>

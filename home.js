@@ -1,0 +1,607 @@
+/* Interactive system for khoharrohman.my.id: theme switcher, Fiksi/Nonfiksi book showcase (Web & Fizzo), article filters, command search. */
+(() => {
+  'use strict';
+
+  const DEFAULT_BOOKS = [
+    {
+      slug: 'rajah-kolocokro',
+      num: '01',
+      kind: 'fiksi',
+      edition: 'fizzo',
+      title: 'Rajah Kolocokro',
+      cover: 'cover_rajah_kolocokro.webp',
+      genre: 'Tradisi Jawa',
+      genreEn: 'Javanese Tradition',
+      description: 'Tentang simbolisme rajah di tanah Jawa, warisan leluhur, dan beban moral yang harus ditanggung oleh orang yang mewarisinya.',
+      descriptionEn: 'Examines the symbolism of a Javanese rajah talisman, ancestral inheritance, and the moral weight borne by those who inherit it.',
+      fizzoUrl: 'https://www.fizzo.org/page/share/?bid=7305462020474666186&isNew=1&from=copy_link&group=2&d=7594464234611144441&u=7368819250702169327&language=id&region=ID',
+      pdfUrl: null,
+      chapters: []
+    },
+    {
+      slug: 'ilmu-ajian-brajamusti',
+      num: '02',
+      kind: 'fiksi',
+      edition: 'fizzo',
+      title: 'Ilmu Ajian Brajamusti',
+      cover: 'cover_ilmu_ajian_brajamusti.webp',
+      genre: 'Dunia Persilatan',
+      genreEn: 'Martial Lore',
+      description: 'Kisah disiplin perguruan silat, murid yang diuji kesetiaannya kepada guru, dan pertanyaan lama soal untuk apa kekuatan dipakai.',
+      descriptionEn: 'Follows the discipline of a traditional silat school, a student whose loyalty to his teacher is tested, and the ethics of strength.',
+      fizzoUrl: 'https://www.fizzo.org/page/share/?bid=7313071067822554314&isNew=1&from=copy_link&group=2&d=7594464234611144441&u=7368819250702169327&language=id&region=ID',
+      pdfUrl: null,
+      chapters: []
+    },
+    {
+      slug: 'ilmu-debus',
+      num: '03',
+      kind: 'fiksi',
+      edition: 'fizzo',
+      title: 'Ilmu Debus',
+      cover: 'cover_ilmu_debus.webp',
+      genre: 'Budaya Banten',
+      genreEn: 'Banten Heritage',
+      description: 'Berlatar kesenian debus di Banten. Menyoroti laku tirakat, keteguhan batin pelaku tradisi, dan upaya bertahan di tengah perubahan zaman.',
+      descriptionEn: 'Set around Banten’s debus martial tradition, portraying ascetic discipline, inner endurance, and a community craft surviving social change.',
+      fizzoUrl: 'https://www.fizzo.org/page/share/?bid=7284278721647738058&isNew=1&from=copy_link&group=2&d=7594464234611144441&u=7368819250702169327&language=id&region=ID',
+      pdfUrl: null,
+      chapters: []
+    },
+    {
+      slug: 'pelet-pandangan-pertama',
+      num: '04',
+      kind: 'fiksi',
+      edition: 'fizzo',
+      title: 'Pelet Pandangan Pertama',
+      cover: 'cover_pelet_pandangan_pertama.webp',
+      genre: 'Romansa & Folklor',
+      genreEn: 'Romance & Folklore',
+      description: 'Romansa keseharian masyarakat kampung Jawa yang berbenturan dengan mitos pelet serta relasi sosial di sekitarnya.',
+      descriptionEn: 'An everyday romance in a Javanese community where personal relationships collide with local folklore surrounding love charms.',
+      fizzoUrl: 'https://www.fizzo.org/page/share/?bid=7305258678230187258&isNew=1&from=copy_link&group=2&d=7594464234611144441&u=7368819250702169327&language=id&region=ID',
+      pdfUrl: null,
+      chapters: []
+    }
+  ];
+
+  let books = DEFAULT_BOOKS;
+  const getLang = () => (window.SiteLanguage?.current === 'en' ? 'en' : 'id');
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function getBookKind(book) {
+    return String(book.kind || 'fiksi').toLowerCase() === 'nonfiksi' ? 'nonfiksi' : 'fiksi';
+  }
+
+  function getBookEdition(book) {
+    if (book.edition === 'web' || book.edition === 'fizzo' || book.edition === 'hybrid') return book.edition;
+    const hasWeb = Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+    if (hasWeb && !book.fizzoUrl) return 'web';
+    if (hasWeb && book.fizzoUrl) return 'hybrid';
+    return 'fizzo';
+  }
+
+  function hasLocalReader(book) {
+    return Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+  }
+
+  // Keep "Artikel" links pointing to the dedicated standalone /artikel/ page
+  const extReadEl = document.getElementById('inspector-ext-read');
+
+  // 1. Light / Dark Theme Switcher
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('siteTheme', next); } catch { /* Optional storage */ }
+  });
+
+  // 2. Mobile navigation drawer
+  const menuBtn = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    const closeMenu = () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    };
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      mobileNav.hidden = open;
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  }
+
+  // 3. Scroll progress meter & ordered scroll-spy
+  const meter = document.getElementById('scroll-meter');
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
+
+  const updateScrollState = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (meter) {
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      meter.style.width = `${pct}%`;
+    }
+    const probe = window.scrollY + 160;
+    const watched = navLinks
+      .filter((link) => (link.getAttribute('href') || '').startsWith('#'))
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean)
+      .sort((a, b) => a.offsetTop - b.offsetTop);
+
+    let activeId = '';
+    for (const sec of watched) {
+      if (sec.offsetTop <= probe) activeId = `#${sec.id}`;
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+    });
+  };
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
+
+  // 4. Interactive Book Showcase (Rubrik: Fiksi & Nonfiksi; Edisi: Web & Fizzo)
+  let currentBookKind = 'all';
+  let activeBookIndex = 0;
+
+  const coverGrid = document.getElementById('cover-grid');
+  const showcaseLayout = document.getElementById('showcase-layout');
+  const editionEmpty = document.getElementById('edition-empty');
+  const editionEmptyText = document.getElementById('edition-empty-text');
+  const kindEl = document.getElementById('inspector-kind');
+  const editionEl = document.getElementById('inspector-edition');
+  const metaEl = document.getElementById('inspector-meta');
+  const titleEl = document.getElementById('inspector-title');
+  const descEl = document.getElementById('inspector-desc');
+  const webReadEl = document.getElementById('inspector-web-read');
+  const readerEl = document.getElementById('inspector-reader');
+  const counterEl = document.getElementById('book-counter');
+  const prevBtn = document.getElementById('book-prev');
+  const nextBtn = document.getElementById('book-next');
+  const kindFilterBtns = Array.from(document.querySelectorAll('#book-kind-filter .seg-btn[data-book-kind]'));
+
+  function visibleIndices() {
+    const out = [];
+    books.forEach((b, idx) => {
+      const k = getBookKind(b);
+      if (currentBookKind === 'all' || currentBookKind === k) out.push(idx);
+    });
+    return out;
+  }
+
+  function renderShelfTiles() {
+    if (!coverGrid) return;
+    const en = getLang() === 'en';
+    coverGrid.innerHTML = '';
+    books.forEach((book, idx) => {
+      const k = getBookKind(book);
+      const ed = getBookEdition(book);
+      const num = book.num || pad2(idx + 1);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'book-tile';
+      btn.setAttribute('role', 'option');
+      btn.dataset.book = String(idx);
+      btn.dataset.kind = k;
+      btn.dataset.edition = ed;
+
+      const frame = document.createElement('span');
+      frame.className = 'book-3d';
+      const img = document.createElement('img');
+      img.src = book.cover;
+      img.width = 700;
+      img.height = 993;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = en ? `Cover of ${book.title}` : `Sampul ${book.title}`;
+      frame.appendChild(img);
+
+      const indexSpan = document.createElement('span');
+      indexSpan.className = 'tile-index';
+      indexSpan.textContent = num;
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'tile-title notranslate';
+      titleSpan.textContent = book.title;
+
+      btn.append(frame, indexSpan, titleSpan);
+      btn.addEventListener('click', () => selectBook(idx));
+      btn.addEventListener('keydown', (e) => {
+        const vis = visibleIndices();
+        if (!vis.length) return;
+        const pos = Math.max(0, vis.indexOf(activeBookIndex));
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const nextIdx = vis[(pos + 1) % vis.length];
+          selectBook(nextIdx);
+          coverGrid.querySelector(`.book-tile[data-book="${nextIdx}"]`)?.focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prevIdx = vis[(pos - 1 + vis.length) % vis.length];
+          selectBook(prevIdx);
+          coverGrid.querySelector(`.book-tile[data-book="${prevIdx}"]`)?.focus();
+        }
+      });
+      coverGrid.appendChild(btn);
+    });
+  }
+
+  function syncShelfVisibility() {
+    const vis = visibleIndices();
+    const en = getLang() === 'en';
+    const tiles = Array.from(document.querySelectorAll('#cover-grid .book-tile'));
+    tiles.forEach((tile) => {
+      const idx = Number(tile.dataset.book);
+      tile.hidden = !vis.includes(idx);
+    });
+
+    const isEmpty = vis.length === 0;
+    if (editionEmpty) editionEmpty.hidden = !isEmpty;
+    if (editionEmptyText && isEmpty) {
+      if (currentBookKind === 'nonfiksi') {
+        editionEmptyText.textContent = en
+          ? 'Nonfiction books are currently in preparation.'
+          : 'Buku untuk rubrik Nonfiksi sedang disiapkan.';
+      } else {
+        editionEmptyText.textContent = en
+          ? 'No books in this rubric yet.'
+          : 'Belum ada buku pada rubrik ini.';
+      }
+    }
+    if (showcaseLayout) showcaseLayout.hidden = isEmpty;
+    if (prevBtn) prevBtn.disabled = vis.length <= 1;
+    if (nextBtn) nextBtn.disabled = vis.length <= 1;
+
+    if (!isEmpty) {
+      if (!vis.includes(activeBookIndex)) activeBookIndex = vis[0];
+      selectBook(activeBookIndex);
+    } else if (counterEl) {
+      counterEl.textContent = '00 / 00';
+    }
+  }
+
+  function selectBook(index) {
+    const vis = visibleIndices();
+    if (!vis.length) return;
+    activeBookIndex = vis.includes(index) ? index : vis[0];
+    const book = books[activeBookIndex];
+    const en = getLang() === 'en';
+    const kind = getBookKind(book);
+    const ed = getBookEdition(book);
+    const localReadable = hasLocalReader(book);
+    const hasExt = Boolean(book.externalUrl || book.fizzoUrl);
+    const extHref = book.externalUrl || book.fizzoUrl || '';
+    const posInVis = vis.indexOf(activeBookIndex) + 1;
+
+    const tiles = Array.from(document.querySelectorAll('#cover-grid .book-tile'));
+    tiles.forEach((btn) => {
+      const selected = Number(btn.dataset.book) === activeBookIndex;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
+
+    if (counterEl) counterEl.textContent = `${pad2(posInVis)} / ${pad2(vis.length)}`;
+
+    const num = book.num || pad2(activeBookIndex + 1);
+    const genre = en ? (book.genreEn || book.themeEn || book.genre || book.theme) : (book.genre || book.theme);
+    if (metaEl) metaEl.textContent = `${en ? 'Book' : 'Buku'} ${num} · ${genre}`;
+    if (titleEl) titleEl.textContent = book.title;
+    if (descEl) descEl.textContent = en ? (book.descriptionEn || book.description) : book.description;
+
+    const baseReaderUrl = new URL(`baca.html?buku=${encodeURIComponent(book.slug)}`, location.href);
+    baseReaderUrl.searchParams.set('lang', getLang());
+
+    if (webReadEl) {
+      if (localReadable || ed === 'web') {
+        webReadEl.hidden = false;
+        webReadEl.href = `${baseReaderUrl.pathname}${baseReaderUrl.search}#reader-view`;
+      } else {
+        webReadEl.hidden = true;
+      }
+    }
+
+    if (extReadEl) {
+      if (hasExt && ed !== 'web') {
+        extReadEl.hidden = false;
+        extReadEl.href = extHref;
+        extReadEl.className = localReadable ? 'btn-line' : 'btn-solid';
+      } else {
+        extReadEl.hidden = true;
+      }
+    }
+
+    if (readerEl) {
+      if (localReadable || ed === 'web') {
+        readerEl.hidden = true;
+      } else {
+        readerEl.hidden = false;
+        readerEl.href = `${baseReaderUrl.pathname}${baseReaderUrl.search}`;
+      }
+    }
+  }
+
+  kindFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentBookKind = btn.dataset.bookKind || 'all';
+      kindFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      syncShelfVisibility();
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    const vis = visibleIndices();
+    if (vis.length <= 1) return;
+    const pos = Math.max(0, vis.indexOf(activeBookIndex));
+    selectBook(vis[(pos - 1 + vis.length) % vis.length]);
+  });
+  nextBtn?.addEventListener('click', () => {
+    const vis = visibleIndices();
+    if (vis.length <= 1) return;
+    const pos = Math.max(0, vis.indexOf(activeBookIndex));
+    selectBook(vis[(pos + 1) % vis.length]);
+  });
+
+  renderShelfTiles();
+  syncShelfVisibility();
+
+  fetch('./buku.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        books = data;
+        renderShelfTiles();
+        syncShelfVisibility();
+      }
+    })
+    .catch(() => { /* Keep fallback books if offline */ });
+
+  // 5. Homepage Articles Filter (Semua | Nonfiksi | Fiksi)
+  const newsFilterBtns = Array.from(document.querySelectorAll('[data-news-filter]'));
+  const newsItems = Array.from(document.querySelectorAll('#articles .news-item[data-kind]'));
+  const newsFilterEmpty = document.getElementById('news-filter-empty');
+  if (newsFilterBtns.length && newsItems.length) {
+    newsFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.newsFilter || 'all';
+        newsFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        let shown = 0;
+        newsItems.forEach((card) => {
+          const match = kind === 'all' || card.dataset.kind === kind;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (newsFilterEmpty) newsFilterEmpty.hidden = shown > 0;
+      });
+    });
+  }
+
+  // 6. Direct Email Copy
+  const copyBtn = document.getElementById('copy-email');
+  const copyToast = document.getElementById('copy-toast');
+  let toastTimer = null;
+  if (copyBtn && copyToast) {
+    copyBtn.addEventListener('click', async () => {
+      const addr = copyBtn.dataset.email || 'khoharrohman@gmail.com';
+      try {
+        await navigator.clipboard.writeText(addr);
+        copyToast.textContent = getLang() === 'en' ? 'Email copied to clipboard.' : 'Alamat surel tersalin.';
+        copyToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { copyToast.hidden = true; }, 2600);
+      } catch {
+        location.href = `mailto:${addr}`;
+      }
+    });
+  }
+
+  // 7. Quick Search / Command Palette (Ctrl+K or /)
+  const dialog = document.getElementById('search-dialog');
+  const openBtn = document.getElementById('search-open');
+  const closeBtn = document.getElementById('search-close');
+  const searchInput = document.getElementById('search-input');
+  const resultsEl = document.getElementById('search-results');
+
+  const buildSearchIndex = () => {
+    const en = getLang() === 'en';
+    const items = books.map((b, idx) => {
+      const k = getBookKind(b);
+      const kindBadge = k === 'nonfiksi'
+        ? (en ? 'Book · Nonfiction' : 'Buku · Nonfiksi')
+        : (en ? 'Book · Fiction' : 'Buku · Fiksi');
+      const genre = en ? (b.genreEn || b.genre || b.theme) : (b.genre || b.theme);
+      return {
+        title: b.title,
+        sub: genre,
+        kind: kindBadge,
+        keywords: `${b.title} ${b.genre || ''} ${b.genreEn || ''} ${b.description} ${b.descriptionEn || ''} buku ${k}`,
+        action: () => {
+          currentBookKind = 'all';
+          kindFilterBtns.forEach((btn) => {
+            const isAll = btn.dataset.bookKind === 'all';
+            btn.classList.toggle('is-active', isAll);
+            btn.setAttribute('aria-selected', String(isAll));
+          });
+          syncShelfVisibility();
+          selectBook(idx);
+          document.getElementById('literary')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+    });
+
+    items.push({
+      title: en ? 'Articles Page (Fiction & Nonfiction)' : 'Halaman Artikel (Fiksi & Nonfiksi)',
+      sub: en ? 'Constitutional Law, Javanese Cultural History & Stories' : 'Hukum Tata Negara, Sejarah Budaya Jawa & Cerita',
+      kind: en ? 'Page' : 'Halaman',
+      keywords: 'artikel berita harian hukum tata negara htn sejarah jawa santet pelet folklor fiksi nonfiksi kajian tulisan',
+      action: () => {
+        location.href = `artikel/?lang=${getLang()}`;
+      }
+    });
+
+    const education = [
+      {
+        title: 'Politeknik Negeri Malang',
+        sub: en ? 'D4 Informatics Engineering (2025–present)' : 'D4 Teknik Informatika (2025–sekarang)',
+        kind: en ? 'Education' : 'Pendidikan',
+        keywords: 'politeknik negeri malang polinema d4 teknik informatika kuliah pendidikan',
+        target: '#jejak'
+      },
+      {
+        title: 'SMKS Trisakti Ngawi',
+        sub: en ? 'Computer and Network Engineering (2022–2025)' : 'Teknik Komputer dan Jaringan (2022–2025)',
+        kind: en ? 'Education' : 'Pendidikan',
+        keywords: 'smks trisakti ngawi tkj komputer jaringan sekolah pendidikan',
+        target: '#jejak'
+      },
+      {
+        title: en ? 'Correspondence & Direct Email' : 'Korespondensi & Surel Langsung',
+        sub: 'khoharrohman@gmail.com',
+        kind: en ? 'Contact' : 'Kontak',
+        keywords: 'kontak email surel pesan formulir hubungi ngawi',
+        target: '#kontak'
+      }
+    ];
+
+    education.forEach((r) => {
+      items.push({
+        title: r.title,
+        sub: r.sub,
+        kind: r.kind,
+        keywords: `${r.title} ${r.sub} ${r.keywords}`,
+        action: () => {
+          document.querySelector(r.target)?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    return items;
+  };
+
+  let currentMatches = [];
+  let focusIdx = 0;
+
+  function renderSearch(query = '') {
+    if (!resultsEl) return;
+    const q = query.trim().toLowerCase();
+    const all = buildSearchIndex();
+    currentMatches = q
+      ? all.filter((item) => item.keywords.toLowerCase().includes(q))
+      : all;
+    focusIdx = 0;
+    resultsEl.innerHTML = '';
+
+    if (!currentMatches.length) {
+      const li = document.createElement('li');
+      li.className = 'search-empty';
+      li.textContent = getLang() === 'en' ? 'No matching entries found.' : 'Tidak ada hasil yang cocok.';
+      resultsEl.appendChild(li);
+      return;
+    }
+
+    currentMatches.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      const a = document.createElement('a');
+      a.href = '#';
+      a.className = `search-result-link${idx === 0 ? ' is-focused' : ''}`;
+      const left = document.createElement('div');
+      const t = document.createElement('span');
+      t.className = 'search-result-title';
+      t.textContent = item.title;
+      const s = document.createElement('span');
+      s.className = 'search-result-sub';
+      s.textContent = item.sub;
+      left.append(t, s);
+
+      const badge = document.createElement('span');
+      badge.className = 'search-result-kind';
+      badge.textContent = item.kind;
+      a.append(left, badge);
+
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        dialog?.close();
+        item.action();
+      });
+      li.appendChild(a);
+      resultsEl.appendChild(li);
+    });
+  }
+
+  function updateFocusedOption() {
+    if (!resultsEl) return;
+    const links = Array.from(resultsEl.querySelectorAll('.search-result-link'));
+    links.forEach((el, idx) => {
+      const active = idx === focusIdx;
+      el.classList.toggle('is-focused', active);
+      if (active) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function openSearch() {
+    if (!dialog) return;
+    renderSearch('');
+    if (!dialog.open) dialog.showModal();
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+  }
+
+  openBtn?.addEventListener('click', openSearch);
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  searchInput?.addEventListener('input', () => renderSearch(searchInput.value));
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog?.close();
+      return;
+    }
+    if (!currentMatches.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      focusIdx = (focusIdx + 1) % currentMatches.length;
+      updateFocusedOption();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusIdx = (focusIdx - 1 + currentMatches.length) % currentMatches.length;
+      updateFocusedOption();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const chosen = currentMatches[focusIdx];
+      if (chosen) {
+        dialog?.close();
+        chosen.action();
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    const editable = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === '/' && !editable && !dialog?.open) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  document.addEventListener('site:languagechange', () => {
+    renderShelfTiles();
+    syncShelfVisibility();
+    if (dialog?.open) renderSearch(searchInput?.value || '');
+  });
+})();

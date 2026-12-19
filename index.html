@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-id="Khohar Muhamad Fatahurrohman" data-en="Khohar Muhamad Fatahurrohman">Khohar Muhamad Fatahurrohman</title>
-    <meta name="description" content="Laman pribadi Khohar Muhamad Fatahurrohman, penulis fiksi dan Direktur PT Aigarn Akademi Artificial di Malang. Memuat daftar karya tulis serta riwayat pendidikan dan organisasi." data-content-id="Laman pribadi Khohar Muhamad Fatahurrohman, penulis fiksi dan Direktur PT Aigarn Akademi Artificial di Malang. Memuat daftar karya tulis serta riwayat pendidikan dan organisasi." data-content-en="Personal website of Khohar Muhamad Fatahurrohman, fiction writer and Director of PT Aigarn Akademi Artificial in Malang. Published works, education, and organizational record.">
+    <title data-id="Khohar Muhamad Fatahurrohman — Laman Resmi &amp; Karya Tulis" data-en="Khohar Muhamad Fatahurrohman — Official Website &amp; Published Works">Khohar Muhamad Fatahurrohman — Laman Resmi &amp; Karya Tulis</title>
+    <meta name="description" content="Laman pribadi Khohar Muhamad Fatahurrohman. Memuat publikasi artikel dan buku (fiksi maupun nonfiksi) serta riwayat pendidikan." data-content-id="Laman pribadi Khohar Muhamad Fatahurrohman. Memuat publikasi artikel dan buku (fiksi maupun nonfiksi) serta riwayat pendidikan." data-content-en="Personal website of Khohar Muhamad Fatahurrohman. Articles and books across fiction and nonfiction, alongside academic background.">
     <meta name="author" content="Khohar Muhamad Fatahurrohman">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://khoharrohman.my.id/">
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Khohar Muhamad Fatahurrohman">
-    <meta property="og:title" content="Khohar Muhamad Fatahurrohman">
-    <meta property="og:description" content="Penulis fiksi dan Direktur PT Aigarn Akademi Artificial. Daftar karya tulis, riwayat pendidikan, dan organisasi." data-content-id="Penulis fiksi dan Direktur PT Aigarn Akademi Artificial. Daftar karya tulis, riwayat pendidikan, dan organisasi." data-content-en="Fiction writer and Director of PT Aigarn Akademi Artificial. Published works, education, and organizational record.">
+    <meta property="og:title" content="Khohar Muhamad Fatahurrohman" data-content-id="Khohar Muhamad Fatahurrohman — Laman Resmi &amp; Karya Tulis" data-content-en="Khohar Muhamad Fatahurrohman — Official Website &amp; Published Works">
+    <meta property="og:description" content="Publikasi artikel dan buku (fiksi &amp; nonfiksi), profil, serta riwayat pendidikan Khohar Muhamad Fatahurrohman." data-content-id="Publikasi artikel dan buku (fiksi &amp; nonfiksi), profil, serta riwayat pendidikan Khohar Muhamad Fatahurrohman." data-content-en="Articles and books (fiction &amp; nonfiction), profile, and education of Khohar Muhamad Fatahurrohman.">
     <meta property="og:url" content="https://khoharrohman.my.id/">
     <meta property="og:image" content="https://khoharrohman.my.id/khohar_statesman_portrait.jpg">
     <meta property="og:locale" content="id_ID">
@@ -20,7 +20,7 @@
     <meta property="profile:first_name" content="Khohar">
     <meta property="profile:last_name" content="Muhamad Fatahurrohman">
     <meta property="profile:username" content="khohar25">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Khohar Muhamad Fatahurrohman">
     <meta name="twitter:image" content="https://khoharrohman.my.id/khohar_statesman_portrait.jpg">
 
@@ -31,9 +31,7 @@
   "@id": "https://khoharrohman.my.id/#person",
   "name": "Khohar Muhamad Fatahurrohman",
   "alternateName": ["Khohar Rohman", "Khohar M.F."],
-  "jobTitle": "Direktur PT Aigarn Akademi Artificial",
-  "worksFor": { "@type": "Organization", "name": "PT Aigarn Akademi Artificial" },
-  "description": "Penulis fiksi dan Direktur PT Aigarn Akademi Artificial.",
+  "description": "Laman resmi dan dokumentasi karya Khohar Muhamad Fatahurrohman.",
   "url": "https://khoharrohman.my.id/",
   "image": "https://khoharrohman.my.id/khohar_statesman_portrait.jpg",
   "sameAs": [
@@ -46,15 +44,29 @@
 }
     </script>
 
+    <!-- Zero-FOUC Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('siteTheme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="home.css?v=2">
-    <link rel="stylesheet" href="artikel.css?v=3">
+    <link rel="stylesheet" href="home.css?v=9">
+    <link rel="stylesheet" href="artikel.css?v=5">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ4V1JTBT0"></script>
     <script>
@@ -65,159 +77,339 @@
     </script>
     <meta name="google-site-verification" content="SwcE3TTZFYd4dfmGZBV1dExvxYFx4vt1ywkYazgbvTM">
     <script defer src="language.js?v=1"></script>
+    <script defer src="home.js?v=7"></script>
 </head>
 <body>
-    <a class="skip" href="#main" data-id="Langsung ke isi" data-en="Skip to content">Langsung ke isi</a>
+    <a class="skip-link" href="#main" data-id="Langsung ke isi utama" data-en="Skip to main content">Langsung ke isi utama</a>
 
-    <header class="top">
-        <div class="wrap top-inner">
-            <a href="#main" class="top-name notranslate">Khohar Rohman</a>
-            <nav class="top-nav" aria-label="Navigasi" data-aria-id="Navigasi" data-aria-en="Navigation">
-                <a href="#karya" data-id="Karya Tulis" data-en="Works">Karya Tulis</a>
-                <a href="#riwayat" data-id="Riwayat" data-en="Background">Riwayat</a>
-                <a href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
-                <button id="lang-toggle" class="lang" type="button"><span id="lang-text">ID / EN</span></button>
+    <!-- HEADER -->
+    <header class="site-header" id="topbar">
+        <div class="progress-line" id="scroll-meter" aria-hidden="true"></div>
+        <div class="shell header-inner">
+            <a href="#beranda" class="wordmark" aria-label="Beranda Khohar Muhamad Fatahurrohman" data-aria-id="Beranda Khohar Muhamad Fatahurrohman" data-aria-en="Khohar Muhamad Fatahurrohman home">
+                <span class="wordmark-name notranslate">Khohar Rohman</span>
+                <span class="wordmark-loc" data-id="Ngawi, ID" data-en="Ngawi, ID">Ngawi, ID</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Navigasi Utama" data-aria-id="Navigasi Utama" data-aria-en="Primary Navigation">
+                <a href="#literary" class="nav-link" data-id="Buku" data-en="Books">Buku</a>
+                <a href="artikel/" class="nav-link" id="nav-tulisan" data-id="Artikel" data-en="Articles">Artikel</a>
+                <a href="#profil" class="nav-link" data-id="Profil" data-en="Profile">Profil</a>
+                <a href="#jejak" class="nav-link" data-id="Rekam Jejak" data-en="Education">Rekam Jejak</a>
+                <a href="#kontak" class="nav-link" data-id="Kontak" data-en="Contact">Kontak</a>
             </nav>
+
+            <div class="header-tools">
+                <button type="button" class="cmd-trigger" id="search-open" aria-label="Pencarian cepat (Ctrl+K)" data-aria-id="Pencarian cepat (Ctrl+K)" data-aria-en="Quick search (Ctrl+K)">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.25" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L16.8 16.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span class="cmd-label" data-id="Cari…" data-en="Search…">Cari…</span>
+                    <kbd class="cmd-kbd" aria-hidden="true">Ctrl K</kbd>
+                </button>
+
+                <button type="button" class="icon-tool" id="theme-toggle" aria-label="Ganti tema tampilan" data-aria-id="Ganti tema tampilan" data-aria-en="Toggle color theme" title="Terang / Gelap">
+                    <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5V4.3M10 15.7V17.5M17.5 10H15.7M4.3 10H2.5M15.3 4.7L14 6M6 14L4.7 15.3M15.3 15.3L14 14M6 6L4.7 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 12.4A6.5 6.5 0 0 1 7.6 4.2a6.5 6.5 0 1 0 8.2 8.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </button>
+
+                <button id="lang-toggle" class="text-tool" type="button"><span id="lang-text">ID / EN</span></button>
+
+                <button type="button" class="icon-tool menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu" data-aria-id="Buka menu" data-aria-en="Open menu">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+            </div>
         </div>
+
+        <nav class="mobile-drawer" id="mobile-nav" hidden aria-label="Menu Seluler" data-aria-id="Menu Seluler" data-aria-en="Mobile Menu">
+            <a href="#literary" data-id="Buku" data-en="Books">Buku</a>
+            <a href="artikel/" id="mobile-nav-tulisan" data-id="Artikel" data-en="Articles">Artikel</a>
+            <a href="#profil" data-id="Profil" data-en="Profile">Profil</a>
+            <a href="#jejak" data-id="Rekam Jejak" data-en="Education">Rekam Jejak</a>
+            <a href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+        </nav>
     </header>
 
     <main id="main">
 
-        <section class="intro wrap">
-            <div class="intro-text">
-                <h1 class="notranslate">Khohar Muhamad Fatahurrohman</h1>
-                <p class="role" data-id="Penulis &amp; Direktur PT Aigarn Akademi Artificial" data-en="Writer &amp; Director of PT Aigarn Akademi Artificial">Penulis &amp; Direktur PT Aigarn Akademi Artificial</p>
-                <p class="lead" data-id="Saya menulis cerita fiksi bersambung di Fizzo Novel dan memimpin PT Aigarn Akademi Artificial di Malang. Di luar pekerjaan teknologi, waktu baca saya banyak habis pada sejarah ketatanegaraan Indonesia dan cerita-cerita tradisi lokal." data-en="I write serialized fiction on Fizzo Novel and serve as Director of PT Aigarn Akademi Artificial in Malang. Outside of technology work, most of my reading goes to Indonesian constitutional history and local traditions.">Saya menulis cerita fiksi bersambung di Fizzo Novel dan memimpin PT Aigarn Akademi Artificial di Malang. Di luar pekerjaan teknologi, waktu baca saya banyak habis pada sejarah ketatanegaraan Indonesia dan cerita-cerita tradisi lokal.</p>
-                <p data-id="Sebagian besar fiksi yang saya tulis berangkat dari tradisi yang akrab di Jawa dan Banten, mulai dari perguruan silat, rajah, hingga kesenian debus. Laman ini menghimpun naskah yang sudah terbit beserta catatan singkat riwayat pendidikan dan organisasi saya." data-en="Much of my fiction grows out of traditions familiar across Java and Banten, from silat schools and rajah talismans to debus performance. This website collects my published stories alongside a brief record of my education and organizational experience.">Sebagian besar fiksi yang saya tulis berangkat dari tradisi yang akrab di Jawa dan Banten, mulai dari perguruan silat, rajah, hingga kesenian debus. Laman ini menghimpun naskah yang sudah terbit beserta catatan singkat riwayat pendidikan dan organisasi saya.</p>
-                <p class="links">
-                    <a href="mailto:khoharrohman@gmail.com">khoharrohman@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/khoharrohman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/khohar25" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.instagram.com/officialkhoharrohman" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="https://www.youtube.com/@khoharmuhamadfatahurrohman" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="https://www.tiktok.com/@officialkhoharrohman" target="_blank" rel="noopener noreferrer">TikTok</a>
-                </p>
+        <!-- 1. EDITORIAL MASTHEAD -->
+        <section id="beranda" class="masthead-section">
+            <div class="shell">
+                <div class="masthead-grid">
+                    <div class="masthead-copy">
+                        <p class="masthead-role" data-id="Ngawi, Jawa Timur" data-en="Ngawi, East Java">Ngawi, Jawa Timur</p>
+
+                        <h1 class="masthead-title notranslate">Khohar Muhamad Fatahurrohman</h1>
+
+                        <p class="masthead-lead" data-id="Menulis buku dan artikel dalam dua rubrik—fiksi berlatar tradisi Jawa dan Banten, serta nonfiksi seputar hukum tata negara dan sejarah budaya Jawa." data-en="Writing books and articles across two rubrics—fiction rooted in Javanese and Bantenese traditions, and nonfiction on Indonesian constitutional law and Javanese cultural history.">Menulis buku dan artikel dalam dua rubrik—fiksi berlatar tradisi Jawa dan Banten, serta nonfiksi seputar hukum tata negara dan sejarah budaya Jawa.</p>
+
+                        <div class="masthead-cta">
+                            <a href="#literary" class="btn-solid" data-id="Lihat Buku" data-en="Browse Books">Lihat Buku</a>
+                            <a href="artikel/" id="hero-tulisan-btn" class="btn-line" data-id="Baca Artikel" data-en="Read Articles">Baca Artikel</a>
+                        </div>
+
+                        <ul class="inline-channels" aria-label="Kanal Resmi" data-aria-id="Kanal Resmi" data-aria-en="Official Channels">
+                            <li><a href="https://www.linkedin.com/in/khoharrohman" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
+                            <li><a href="https://github.com/khohar25" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+                            <li><a href="https://www.instagram.com/officialkhoharrohman" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a></li>
+                            <li><a href="https://www.youtube.com/@khoharmuhamadfatahurrohman" target="_blank" rel="noopener noreferrer">YouTube &#8599;</a></li>
+                            <li><a href="https://www.tiktok.com/@officialkhoharrohman" target="_blank" rel="noopener noreferrer">TikTok &#8599;</a></li>
+                        </ul>
+                    </div>
+
+                    <figure class="portrait-stage">
+                        <img src="khohar_portrait_half_body.webp" width="720" height="900" alt="Potret Khohar Muhamad Fatahurrohman" data-alt-id="Potret Khohar Muhamad Fatahurrohman" data-alt-en="Portrait of Khohar Muhamad Fatahurrohman" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='khohar_portrait_half_body.png'">
+                    </figure>
+                </div>
+
+                <!-- ARCHITECTURAL INDEX STRIP -->
+                <dl class="facts-strip">
+                    <div class="fact-cell">
+                        <dt data-id="Karya Tulis" data-en="Publications">Karya Tulis</dt>
+                        <dd data-id="Artikel &amp; Buku" data-en="Articles &amp; Books">Artikel &amp; Buku</dd>
+                    </div>
+                    <div class="fact-cell">
+                        <dt data-id="Rubrik" data-en="Rubrics">Rubrik</dt>
+                        <dd data-id="Fiksi &amp; Nonfiksi" data-en="Fiction &amp; Nonfiction">Fiksi &amp; Nonfiksi</dd>
+                    </div>
+                    <div class="fact-cell">
+                        <dt data-id="Bidang Studi" data-en="Field of Study">Bidang Studi</dt>
+                        <dd data-id="D4 Teknik Informatika Politeknik Negeri Malang" data-en="D4 Informatics Engineering, Politeknik Negeri Malang">D4 Teknik Informatika Politeknik Negeri Malang</dd>
+                    </div>
+                </dl>
             </div>
-            <figure class="intro-portrait">
-                <img src="khohar_portrait_half_body.webp" width="720" height="900" alt="Potret Khohar Muhamad Fatahurrohman" data-alt-id="Potret Khohar Muhamad Fatahurrohman" data-alt-en="Portrait of Khohar Muhamad Fatahurrohman" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='khohar_portrait_half_body.png'">
-            </figure>
         </section>
 
-        <section id="karya" class="block wrap" aria-labelledby="karya-h">
-            <h2 id="karya-h" data-id="Karya Tulis" data-en="Published Works">Karya Tulis</h2>
-            <div class="block-body">
-                <p class="note" data-id="Empat cerita fiksi bersambung yang terbit daring di Fizzo Novel." data-en="Four serialized fiction works published online on Fizzo Novel (in Indonesian).">Empat cerita fiksi bersambung yang terbit daring di Fizzo Novel.</p>
+        <!-- 2. INTERACTIVE MASTER-DETAIL PUBLICATIONS SHOWCASE -->
+        <section id="literary" class="section-block surface-alt" aria-labelledby="karya-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <h2 id="karya-heading" class="section-title" data-id="Buku" data-en="Books">Buku</h2>
+                        <p class="section-sub" data-id="Daftar buku dalam rubrik Fiksi dan Nonfiksi. Pilih sampul untuk melihat ringkasan atau mulai membaca." data-en="Books across Fiction and Nonfiction rubrics. Select a cover to read its synopsis or open the book.">Daftar buku dalam rubrik Fiksi dan Nonfiksi. Pilih sampul untuk melihat ringkasan atau mulai membaca.</p>
+                    </div>
+                    <div class="shelf-toolbar">
+                        <div class="seg-control" id="book-kind-filter" role="tablist" aria-label="Filter rubrik buku" data-aria-id="Filter rubrik buku" data-aria-en="Filter book rubric">
+                            <button type="button" class="seg-btn is-active" data-book-kind="all" role="tab" aria-selected="true" data-id="Semua" data-en="All">Semua</button>
+                            <button type="button" class="seg-btn" data-book-kind="fiksi" role="tab" aria-selected="false" data-id="Fiksi" data-en="Fiction">Fiksi</button>
+                            <button type="button" class="seg-btn" data-book-kind="nonfiksi" role="tab" aria-selected="false" data-id="Nonfiksi" data-en="Nonfiction">Nonfiksi</button>
+                        </div>
+                        <div class="stepper-controls" aria-label="Navigasi buku" data-aria-id="Navigasi buku" data-aria-en="Book navigation">
+                            <button type="button" class="step-btn" id="book-prev" aria-label="Buku sebelumnya" data-aria-id="Buku sebelumnya" data-aria-en="Previous book">&larr;</button>
+                            <span class="step-count" id="book-counter">01 / 04</span>
+                            <button type="button" class="step-btn" id="book-next" aria-label="Buku berikutnya" data-aria-id="Buku berikutnya" data-aria-en="Next book">&rarr;</button>
+                        </div>
+                    </div>
+                </div>
 
-                <ol class="books">
-                    <li class="book">
-                        <img src="cover_rajah_kolocokro.webp" width="700" height="993" alt="Sampul Rajah Kolocokro" data-alt-id="Sampul Rajah Kolocokro" data-alt-en="Cover of Rajah Kolocokro" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_rajah_kolocokro.jpg'">
-                        <div>
-                            <h3 class="notranslate">Rajah Kolocokro</h3>
-                            <p class="book-tag" data-id="Fiksi Tradisi Jawa &middot; Fizzo Novel" data-en="Javanese Tradition &middot; Fizzo Novel">Fiksi Tradisi Jawa &middot; Fizzo Novel</p>
-                            <p data-id="Tentang rajah, warisan leluhur, dan beban moral yang harus ditanggung oleh orang yang mewarisinya." data-en="About a rajah talisman, ancestral inheritance, and the moral weight borne by those who inherit it.">Tentang rajah, warisan leluhur, dan beban moral yang harus ditanggung oleh orang yang mewarisinya.</p>
-                            <p class="book-links"><a href="https://www.fizzo.org/page/share/?bid=7305462020474666186&amp;isNew=1&amp;from=copy_link&amp;group=2&amp;d=7594464234611144441&amp;u=7368819250702169327&amp;language=id&amp;region=ID" target="_blank" rel="noopener noreferrer" data-id="Baca di Fizzo &#8599;" data-en="Read on Fizzo &#8599;">Baca di Fizzo &#8599;</a> <a href="baca.html?buku=rajah-kolocokro" data-id="Halaman buku" data-en="Book page">Halaman buku</a></p>
+                <div class="edition-empty" id="edition-empty" hidden>
+                    <p id="edition-empty-text" data-id="Buku untuk rubrik Nonfiksi sedang disiapkan. Saat ini empat judul tersedia pada rubrik Fiksi." data-en="Nonfiction books are currently in preparation. Four titles are available in the Fiction rubric.">Buku untuk rubrik Nonfiksi sedang disiapkan. Saat ini empat judul tersedia pada rubrik Fiksi.</p>
+                </div>
+
+                <div class="showcase-layout" id="showcase-layout">
+                    <!-- Tactile Book Selector Shelf -->
+                    <div class="cover-grid" id="cover-grid" role="listbox" aria-label="Daftar Buku" data-aria-id="Daftar Buku" data-aria-en="Book List">
+                        <button type="button" class="book-tile is-selected" role="option" aria-selected="true" data-book="0" data-edition="fizzo">
+                            <span class="book-3d">
+                                <img src="cover_rajah_kolocokro.webp" width="700" height="993" alt="Sampul Rajah Kolocokro" data-alt-id="Sampul Rajah Kolocokro" data-alt-en="Cover of Rajah Kolocokro" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_rajah_kolocokro.jpg'">
+                            </span>
+                            <span class="tile-index">01</span>
+                            <span class="tile-title notranslate">Rajah Kolocokro</span>
+                        </button>
+
+                        <button type="button" class="book-tile" role="option" aria-selected="false" data-book="1" data-edition="fizzo">
+                            <span class="book-3d">
+                                <img src="cover_ilmu_ajian_brajamusti.webp" width="700" height="993" alt="Sampul Ilmu Ajian Brajamusti" data-alt-id="Sampul Ilmu Ajian Brajamusti" data-alt-en="Cover of Ilmu Ajian Brajamusti" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_ilmu_ajian_brajamusti.jpg'">
+                            </span>
+                            <span class="tile-index">02</span>
+                            <span class="tile-title notranslate">Ilmu Ajian Brajamusti</span>
+                        </button>
+
+                        <button type="button" class="book-tile" role="option" aria-selected="false" data-book="2" data-edition="fizzo">
+                            <span class="book-3d">
+                                <img src="cover_ilmu_debus.webp" width="700" height="993" alt="Sampul Ilmu Debus" data-alt-id="Sampul Ilmu Debus" data-alt-en="Cover of Ilmu Debus" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_ilmu_debus.jpg'">
+                            </span>
+                            <span class="tile-index">03</span>
+                            <span class="tile-title notranslate">Ilmu Debus</span>
+                        </button>
+
+                        <button type="button" class="book-tile" role="option" aria-selected="false" data-book="3" data-edition="fizzo">
+                            <span class="book-3d">
+                                <img src="cover_pelet_pandangan_pertama.webp" width="700" height="993" alt="Sampul Pelet Pandangan Pertama" data-alt-id="Sampul Pelet Pandangan Pertama" data-alt-en="Cover of Pelet Pandangan Pertama" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_pelet_pandangan_pertama.jpg'">
+                            </span>
+                            <span class="tile-index">04</span>
+                            <span class="tile-title notranslate">Pelet Pandangan Pertama</span>
+                        </button>
+                    </div>
+
+                    <!-- Live Active Book Detail Panel -->
+                    <article class="active-book-panel" id="book-inspector" aria-live="polite">
+                        <div class="active-book-top">
+                            <p class="active-book-tag" id="inspector-meta">Buku 01 &middot; Tradisi Jawa</p>
+                            <h3 class="active-book-title notranslate" id="inspector-title">Rajah Kolocokro</h3>
+                            <p class="active-book-desc" id="inspector-desc">Tentang simbolisme rajah di tanah Jawa, warisan leluhur, dan beban moral yang harus ditanggung oleh orang yang mewarisinya.</p>
                         </div>
-                    </li>
-                    <li class="book">
-                        <img src="cover_ilmu_ajian_brajamusti.webp" width="700" height="993" alt="Sampul Ilmu Ajian Brajamusti" data-alt-id="Sampul Ilmu Ajian Brajamusti" data-alt-en="Cover of Ilmu Ajian Brajamusti" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_ilmu_ajian_brajamusti.jpg'">
-                        <div>
-                            <h3 class="notranslate">Ilmu Ajian Brajamusti</h3>
-                            <p class="book-tag" data-id="Fiksi Silat &middot; Fizzo Novel" data-en="Martial Fiction &middot; Fizzo Novel">Fiksi Silat &middot; Fizzo Novel</p>
-                            <p data-id="Kisah perguruan silat, murid yang diuji kesetiaannya kepada guru, dan pertanyaan lama soal untuk apa kekuatan dipakai." data-en="A martial arts school, a student whose loyalty to his teacher is put to the test, and the old question of what strength is meant for.">Kisah perguruan silat, murid yang diuji kesetiaannya kepada guru, dan pertanyaan lama soal untuk apa kekuatan dipakai.</p>
-                            <p class="book-links"><a href="https://www.fizzo.org/page/share/?bid=7313071067822554314&amp;isNew=1&amp;from=copy_link&amp;group=2&amp;d=7594464234611144441&amp;u=7368819250702169327&amp;language=id&amp;region=ID" target="_blank" rel="noopener noreferrer" data-id="Baca di Fizzo &#8599;" data-en="Read on Fizzo &#8599;">Baca di Fizzo &#8599;</a> <a href="baca.html?buku=ilmu-ajian-brajamusti" data-id="Halaman buku" data-en="Book page">Halaman buku</a></p>
+                        <div class="active-book-links">
+                            <a id="inspector-web-read" href="baca.html?buku=rajah-kolocokro#reader-view" class="btn-solid" hidden data-id="Baca Buku &rarr;" data-en="Read Book &rarr;">Baca Buku &rarr;</a>
+                            <a id="inspector-ext-read" href="https://www.fizzo.org/page/share/?bid=7305462020474666186&amp;isNew=1&amp;from=copy_link&amp;group=2&amp;d=7594464234611144441&amp;u=7368819250702169327&amp;language=id&amp;region=ID" target="_blank" rel="noopener noreferrer" class="btn-solid" data-id="Baca Buku &#8599;" data-en="Read Book &#8599;">Baca Buku &#8599;</a>
+                            <a id="inspector-reader" href="baca.html?buku=rajah-kolocokro" class="btn-line" data-id="Detail Buku" data-en="Book Details">Detail Buku</a>
                         </div>
-                    </li>
-                    <li class="book">
-                        <img src="cover_ilmu_debus.webp" width="700" height="993" alt="Sampul Ilmu Debus" data-alt-id="Sampul Ilmu Debus" data-alt-en="Cover of Ilmu Debus" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_ilmu_debus.jpg'">
-                        <div>
-                            <h3 class="notranslate">Ilmu Debus</h3>
-                            <p class="book-tag" data-id="Budaya Banten &middot; Fizzo Novel" data-en="Banten Heritage &middot; Fizzo Novel">Budaya Banten &middot; Fizzo Novel</p>
-                            <p data-id="Berlatar kesenian debus di Banten. Bercerita soal laku tirakat, keteguhan batin, dan tradisi yang bertahan di tengah perubahan zaman." data-en="Set around Banten's debus tradition, following ascetic discipline, endurance, and a community craft holding on through changing times.">Berlatar kesenian debus di Banten. Bercerita soal laku tirakat, keteguhan batin, dan tradisi yang bertahan di tengah perubahan zaman.</p>
-                            <p class="book-links"><a href="https://www.fizzo.org/page/share/?bid=7284278721647738058&amp;isNew=1&amp;from=copy_link&amp;group=2&amp;d=7594464234611144441&amp;u=7368819250702169327&amp;language=id&amp;region=ID" target="_blank" rel="noopener noreferrer" data-id="Baca di Fizzo &#8599;" data-en="Read on Fizzo &#8599;">Baca di Fizzo &#8599;</a> <a href="baca.html?buku=ilmu-debus" data-id="Halaman buku" data-en="Book page">Halaman buku</a></p>
-                        </div>
-                    </li>
-                    <li class="book">
-                        <img src="cover_pelet_pandangan_pertama.webp" width="700" height="993" alt="Sampul Pelet Pandangan Pertama" data-alt-id="Sampul Pelet Pandangan Pertama" data-alt-en="Cover of Pelet Pandangan Pertama" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='cover_pelet_pandangan_pertama.jpg'">
-                        <div>
-                            <h3 class="notranslate">Pelet Pandangan Pertama</h3>
-                            <p class="book-tag" data-id="Romansa &amp; Folklor &middot; Fizzo Novel" data-en="Romance &amp; Folklore &middot; Fizzo Novel">Romansa &amp; Folklor &middot; Fizzo Novel</p>
-                            <p data-id="Romansa keseharian masyarakat kampung Jawa yang berbenturan dengan mitos pelet di sekitarnya." data-en="An everyday romance in a Javanese community where relationships collide with local beliefs about love charms.">Romansa keseharian masyarakat kampung Jawa yang berbenturan dengan mitos pelet di sekitarnya.</p>
-                            <p class="book-links"><a href="https://www.fizzo.org/page/share/?bid=7305258678230187258&amp;isNew=1&amp;from=copy_link&amp;group=2&amp;d=7594464234611144441&amp;u=7368819250702169327&amp;language=id&amp;region=ID" target="_blank" rel="noopener noreferrer" data-id="Baca di Fizzo &#8599;" data-en="Read on Fizzo &#8599;">Baca di Fizzo &#8599;</a> <a href="baca.html?buku=pelet-pandangan-pertama" data-id="Halaman buku" data-en="Book page">Halaman buku</a></p>
-                        </div>
-                    </li>
-                </ol>
+                    </article>
+                </div>
             </div>
         </section>
 
 <!-- NEWS-SECTION:START -->
+        <section id="artikel-portal" class="section-block" aria-labelledby="artikel-portal-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <h2 id="artikel-portal-heading" class="section-title" data-id="Artikel" data-en="Articles">Artikel</h2>
+                        <p class="section-sub" data-id="Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel." data-en="Regular writing across two separate rubrics—Nonfiction and Fiction—published on the dedicated articles page.">Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel.</p>
+                    </div>
+                    <a href="artikel/" class="btn-solid" data-id="Buka Halaman Artikel &rarr;" data-en="Open Articles Page &rarr;">Buka Halaman Artikel &rarr;</a>
+                </div>
+                <div class="portal-cards">
+                    <a href="artikel/?rubrik=nonfiksi" class="portal-card">
+                        <span class="portal-kicker" data-id="Rubrik Nonfiksi" data-en="Nonfiction Rubric">Rubrik Nonfiksi</span>
+                        <h3 data-id="Hukum Tata Negara &amp; Sejarah Budaya Jawa" data-en="Constitutional Law &amp; Javanese Cultural History">Hukum Tata Negara &amp; Sejarah Budaya Jawa</h3>
+                        <p data-id="Catatan faktual perkembangan ketatanegaraan Indonesia serta kajian sejarah sosial-budaya Pulau Jawa." data-en="Factual notes on Indonesian constitutional developments and historical studies of Javanese society and culture.">Catatan faktual perkembangan ketatanegaraan Indonesia serta kajian sejarah sosial-budaya Pulau Jawa.</p>
+                    </a>
+                    <a href="artikel/?rubrik=fiksi" class="portal-card">
+                        <span class="portal-kicker" data-id="Rubrik Fiksi" data-en="Fiction Rubric">Rubrik Fiksi</span>
+                        <h3 data-id="Cerita Pendek &amp; Folklor Lokal" data-en="Short Stories &amp; Local Folklore">Cerita Pendek &amp; Folklor Lokal</h3>
+                        <p data-id="Cerita rekaan dan fragmen naratif berlatar tradisi lokal yang dipisahkan secara jelas dari tulisan nonfiksi." data-en="Imaginative short stories and folklore narratives clearly separated from nonfiction reporting.">Cerita rekaan dan fragmen naratif berlatar tradisi lokal yang dipisahkan secara jelas dari tulisan nonfiksi.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
         <!-- NEWS-SECTION:END -->
 
-        <section id="riwayat" class="block wrap" aria-labelledby="riwayat-h">
-            <h2 id="riwayat-h" data-id="Riwayat" data-en="Background">Riwayat</h2>
-            <div class="block-body">
-                <h3 class="subhead" data-id="Kelembagaan &amp; Pendidikan" data-en="Professional &amp; Education">Kelembagaan &amp; Pendidikan</h3>
-                <dl class="timeline">
-                    <div>
-                        <dt data-id="Sekarang" data-en="Present">Sekarang</dt>
-                        <dd><strong class="notranslate">PT Aigarn Akademi Artificial</strong><span data-id="Direktur &middot; Malang, Jawa Timur" data-en="Director &middot; Malang, East Java">Direktur &middot; Malang, Jawa Timur</span></dd>
+        <!-- 3. PROFILE & EDUCATION RECORD -->
+        <section id="profil" class="section-block surface-alt" aria-labelledby="profil-heading">
+            <div class="shell split-editorial">
+                <div class="editorial-col-left">
+                    <h2 id="profil-heading" class="section-title" data-id="Profil" data-en="Profile">Profil</h2>
+                    <div class="editorial-prose">
+                        <p data-id="Saya menempuh pendidikan menengah kejuruan Teknik Komputer dan Jaringan di SMKS Trisakti Ngawi, lalu melanjutkan studi pada program D4 Teknik Informatika di Politeknik Negeri Malang." data-en="I completed vocational secondary education in Computer and Network Engineering at SMKS Trisakti Ngawi before continuing into the D4 Informatics Engineering program at Politeknik Negeri Malang.">Saya menempuh pendidikan menengah kejuruan Teknik Komputer dan Jaringan di SMKS Trisakti Ngawi, lalu melanjutkan studi pada program D4 Teknik Informatika di Politeknik Negeri Malang.</p>
+                        <p data-id="Di sela perkuliahan, saya menulis buku dan artikel yang terbagi ke dalam dua rubrik: karya fiksi yang mengangkat tradisi Jawa, dunia persilatan, debus Banten, dan folklor masyarakat; serta tulisan nonfiksi seputar hukum tata negara Indonesia dan sejarah budaya Pulau Jawa." data-en="Alongside my studies, I write books and articles divided into two rubrics: fiction exploring Javanese traditions, silat lore, Banten's debus, and local folklore; and nonfiction covering Indonesian constitutional law and the cultural history of Java.">Di sela perkuliahan, saya menulis buku dan artikel yang terbagi ke dalam dua rubrik: karya fiksi yang mengangkat tradisi Jawa, dunia persilatan, debus Banten, dan folklor masyarakat; serta tulisan nonfiksi seputar hukum tata negara Indonesia dan sejarah budaya Pulau Jawa.</p>
                     </div>
-                    <div>
-                        <dt data-id="2025&ndash;sekarang" data-en="2025&ndash;present">2025&ndash;sekarang</dt>
-                        <dd><strong class="notranslate">Politeknik Negeri Malang</strong><span data-id="Sarjana Terapan (D-IV) Teknik Informatika" data-en="Bachelor of Applied Science (D-IV) in Informatics Engineering">Sarjana Terapan (D-IV) Teknik Informatika</span></dd>
-                    </div>
-                    <div>
-                        <dt>2022&ndash;2025</dt>
-                        <dd><strong class="notranslate">SMKS Trisakti Ngawi</strong><span data-id="Teknik Komputer dan Jaringan" data-en="Computer and Network Engineering">Teknik Komputer dan Jaringan</span></dd>
-                    </div>
-                </dl>
 
-                <h3 class="subhead" data-id="Organisasi" data-en="Organizations">Organisasi</h3>
-                <dl class="timeline">
-                    <div>
-                        <dt>2024&ndash;2026</dt>
-                        <dd><strong data-id="Forum Remaja Palang Merah Indonesia (FORPIS) PMI Kab. Ngawi" data-en="Indonesian Red Cross Youth Forum (FORPIS), Ngawi">Forum Remaja Palang Merah Indonesia (FORPIS) PMI Kab. Ngawi</strong><span data-id="Hubungan Masyarakat (Humas I)" data-en="Public Relations (Humas I)">Hubungan Masyarakat (Humas I)</span></dd>
+                    <div class="quick-card">
+                        <div class="quick-card-row">
+                            <div>
+                                <span class="quick-label" data-id="Surel Langsung" data-en="Direct Email">Surel Langsung</span>
+                                <a href="mailto:khoharrohman@gmail.com" class="quick-email">khoharrohman@gmail.com</a>
+                            </div>
+                            <button type="button" class="chip-btn" id="copy-email" data-email="khoharrohman@gmail.com" data-id="Salin" data-en="Copy">Salin</button>
+                        </div>
+                        <p class="copy-status" id="copy-toast" role="status" aria-live="polite" hidden></p>
                     </div>
-                    <div>
-                        <dt>2020&ndash;2025</dt>
-                        <dd><strong data-id="Dewan Kerja Cabang (DKC) Gerakan Pramuka Kab. Ngawi" data-en="Scout Rover Council (DKC), Ngawi">Dewan Kerja Cabang (DKC) Gerakan Pramuka Kab. Ngawi</strong><span data-id="Ketua Panitia MUSPPANITRA 2025 &amp; Anggota Bidang Kajian Kepramukaan" data-en="Chair of MUSPPANITRA 2025 Committee &amp; Scouting Studies Division">Ketua Panitia MUSPPANITRA 2025 &amp; Anggota Bidang Kajian Kepramukaan</span></dd>
-                    </div>
-                    <div>
-                        <dt data-id="Aktif" data-en="Active">Aktif</dt>
-                        <dd><strong data-id="PD Ikatan Pelajar Muhammadiyah Kab. Ngawi" data-en="Muhammadiyah Student Association (PD IPM), Ngawi">PD Ikatan Pelajar Muhammadiyah Kab. Ngawi</strong><span data-id="Anggota Bidang Kajian Dakwah Islam" data-en="Member, Islamic Studies &amp; Da'wah Division">Anggota Bidang Kajian Dakwah Islam</span></dd>
-                    </div>
-                </dl>
+                </div>
 
-                <p class="note" data-id="Riwayat selengkapnya dapat dilihat di &lt;a href=&quot;https://www.linkedin.com/in/khoharrohman&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;LinkedIn&lt;/a&gt;." data-en="Full record available on &lt;a href=&quot;https://www.linkedin.com/in/khoharrohman&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;LinkedIn&lt;/a&gt;.">Riwayat selengkapnya dapat dilihat di <a href="https://www.linkedin.com/in/khoharrohman" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+                <div id="jejak" class="editorial-col-right">
+                    <div class="record-bar">
+                        <h2 class="section-title" data-id="Rekam Jejak Pendidikan" data-en="Education">Rekam Jejak Pendidikan</h2>
+                    </div>
+
+                    <ol class="record-table" id="chronicle-list">
+                        <li class="record-item">
+                            <div class="record-time" data-id="2025&ndash;sekarang" data-en="2025&ndash;present">2025&ndash;sekarang</div>
+                            <div class="record-body">
+                                <h3 class="notranslate">Politeknik Negeri Malang</h3>
+                                <p class="record-role" data-id="D4 Teknik Informatika" data-en="D4 Informatics Engineering">D4 Teknik Informatika</p>
+                            </div>
+                        </li>
+                        <li class="record-item">
+                            <div class="record-time">2022&ndash;2025</div>
+                            <div class="record-body">
+                                <h3 class="notranslate">SMKS Trisakti Ngawi</h3>
+                                <p class="record-role" data-id="Teknik Komputer dan Jaringan" data-en="Computer and Network Engineering">Teknik Komputer dan Jaringan</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
             </div>
         </section>
 
-        <section id="kontak" class="block wrap" aria-labelledby="kontak-h">
-            <h2 id="kontak-h" data-id="Kontak" data-en="Contact">Kontak</h2>
-            <div class="block-body">
-                <p data-id="Untuk keperluan diskusi, kerja sama kelembagaan, atau tanggapan atas karya tulis, silakan kirim surel ke &lt;a href=&quot;mailto:khoharrohman@gmail.com&quot;&gt;khoharrohman@gmail.com&lt;/a&gt; atau isi formulir di bawah ini." data-en="For discussions, institutional inquiries, or comments on my writing, please email &lt;a href=&quot;mailto:khoharrohman@gmail.com&quot;&gt;khoharrohman@gmail.com&lt;/a&gt; or use the form below.">Untuk keperluan diskusi, kerja sama kelembagaan, atau tanggapan atas karya tulis, silakan kirim surel ke <a href="mailto:khoharrohman@gmail.com">khoharrohman@gmail.com</a> atau isi formulir di bawah ini.</p>
-                <p class="note" data-id="Domisili: Malang, Jawa Timur &middot; WIB (UTC+7)" data-en="Location: Malang, East Java &middot; UTC+7">Domisili: Malang, Jawa Timur &middot; WIB (UTC+7)</p>
+        <!-- 4. CORRESPONDENCE -->
+        <section id="kontak" class="section-block" aria-labelledby="kontak-heading">
+            <div class="shell contact-split">
+                <div class="contact-left">
+                    <h2 id="kontak-heading" class="section-title" data-id="Korespondensi" data-en="Correspondence">Korespondensi</h2>
+                    <p class="contact-copy" data-id="Untuk undangan diskusi, kolaborasi, maupun tanggapan pembaca atas buku dan artikel yang saya tulis, silakan kirim pesan lewat formulir ini atau langsung melalui surel." data-en="For discussion invitations, collaboration, or reader feedback on my books and articles, send a message here or email directly.">Untuk undangan diskusi, kolaborasi, maupun tanggapan pembaca atas buku dan artikel yang saya tulis, silakan kirim pesan lewat formulir ini atau langsung melalui surel.</p>
 
-                <form class="form" action="https://formsubmit.co/khoharrohman@gmail.com" method="POST">
+                    <dl class="contact-specs">
+                        <div>
+                            <dt data-id="Surel" data-en="Email">Surel</dt>
+                            <dd><a href="mailto:khoharrohman@gmail.com">khoharrohman@gmail.com</a></dd>
+                        </div>
+                        <div>
+                            <dt data-id="Pendidikan" data-en="Study">Pendidikan</dt>
+                            <dd data-id="D4 Teknik Informatika Politeknik Negeri Malang" data-en="D4 Informatics Engineering, Politeknik Negeri Malang">D4 Teknik Informatika Politeknik Negeri Malang</dd>
+                        </div>
+                        <div>
+                            <dt data-id="Domisili" data-en="Location">Domisili</dt>
+                            <dd data-id="Ngawi, Jawa Timur &middot; WIB (UTC+7)" data-en="Ngawi, East Java &middot; UTC+7">Ngawi, Jawa Timur &middot; WIB (UTC+7)</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <form class="modern-form" action="https://formsubmit.co/khoharrohman@gmail.com" method="POST">
                     <input type="hidden" name="_subject" value="Pesan dari khoharrohman.my.id">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_next" value="https://khoharrohman.my.id/#kontak">
                     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <label for="f-name" data-id="Nama / Instansi" data-en="Name / Organization">Nama / Instansi</label>
-                    <input id="f-name" type="text" name="name" required autocomplete="name">
-                    <label for="f-email" data-id="Alamat Surel" data-en="Email Address">Alamat Surel</label>
-                    <input id="f-email" type="email" name="email" required autocomplete="email">
-                    <label for="f-msg" data-id="Pesan" data-en="Message">Pesan</label>
-                    <textarea id="f-msg" name="message" rows="5" required></textarea>
-                    <button type="submit" data-id="Kirim Pesan" data-en="Send Message">Kirim Pesan</button>
+
+                    <div class="field-pair">
+                        <div class="field">
+                            <label for="f-name" data-id="Nama / Instansi" data-en="Name / Organization">Nama / Instansi</label>
+                            <input id="f-name" type="text" name="name" required autocomplete="name" placeholder="Nama lengkap" data-placeholder-id="Nama lengkap" data-placeholder-en="Full name">
+                        </div>
+                        <div class="field">
+                            <label for="f-email" data-id="Alamat Surel" data-en="Email Address">Alamat Surel</label>
+                            <input id="f-email" type="email" name="email" required autocomplete="email" placeholder="nama@email.com" data-placeholder-id="nama@email.com" data-placeholder-en="name@email.com">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-msg" data-id="Pesan" data-en="Message">Pesan</label>
+                        <textarea id="f-msg" name="message" rows="4" required placeholder="Tulis pesan Anda…" data-placeholder-id="Tulis pesan Anda…" data-placeholder-en="Write your message…"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-solid" data-id="Kirim Pesan" data-en="Send Message">Kirim Pesan</button>
                 </form>
             </div>
         </section>
 
     </main>
 
-    <footer class="foot wrap">
-        <p>&copy; 2026 Khohar Muhamad Fatahurrohman</p>
-        <a href="#main" data-id="Ke atas &uarr;" data-en="Back to top &uarr;">Ke atas &uarr;</a>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <div class="footer-left">
+                <span class="footer-copy" data-id="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi." data-en="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. All rights reserved.">Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi.</span>
+            </div>
+
+            <div class="footer-right">
+                <a href="https://www.linkedin.com/in/khoharrohman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/khohar25" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/officialkhoharrohman" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/@khoharmuhamadfatahurrohman" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.tiktok.com/@officialkhoharrohman" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="#beranda" class="top-jump" data-id="Ke atas &uarr;" data-en="Top &uarr;">Ke atas &uarr;</a>
+            </div>
+        </div>
     </footer>
+
+    <!-- COMMAND / SEARCH PALETTE (Ctrl+K or /) -->
+    <dialog class="search-dialog" id="search-dialog" aria-label="Pencarian cepat" data-aria-id="Pencarian cepat" data-aria-en="Quick search">
+        <div class="search-box">
+            <div class="search-input-row">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.25" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L16.8 16.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <input type="text" id="search-input" autocomplete="off" spellcheck="false" placeholder="Cari buku, artikel, pendidikan, atau kontak…" data-placeholder-id="Cari buku, artikel, pendidikan, atau kontak…" data-placeholder-en="Search books, articles, education, or contact…">
+                <button type="button" class="search-close" id="search-close">Esc</button>
+            </div>
+            <ul class="search-results" id="search-results" role="listbox"></ul>
+        </div>
+    </dialog>
 </body>
 </html>
