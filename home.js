@@ -385,6 +385,8 @@
   }
 
   // 6. Direct Email Copy & Anti-Spam AJAX Contact Form
+  // Replace FORMSUBMIT_TARGET with FormSubmit's random activation token string once received via email.
+  const FORMSUBMIT_TARGET = 'khoharrohman@gmail.com';
   const contactForm = document.getElementById('contact-form');
   const contactSubmit = document.getElementById('contact-submit');
   const contactStatus = document.getElementById('contact-status');
@@ -475,7 +477,7 @@
       contactStatus.hidden = true;
 
       try {
-        const endpoint = ['https://formsubmit.co/ajax', 'khoharrohman@gmail.com'].join('/');
+        const endpoint = ['https://formsubmit.co/ajax', FORMSUBMIT_TARGET].join('/');
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: {

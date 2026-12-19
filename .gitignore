@@ -9,3 +9,14 @@ generate_*.py
 compile_*.py
 certs_status.json
 package*.json
+
+# Local personal archives (kept on local disk, excluded from public GitHub Pages)
+CV_Khohar_Muhamad_Fatahurrohman.pdf
+CV_Khohar_Muhamad_Fatahurrohman.docx
+aku.jpeg
+gallery/
+ibm/
+olim/
+profesi sertif/
+sertifikat_verifikasi_me/
+Webinar Seminar/

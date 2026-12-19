@@ -232,15 +232,13 @@ def shell(title, description, canonical, content, robots='index,follow', schema=
         f'<meta property="og:description" content="{esc(description)}">'
         f'<meta property="og:url" content="{esc(canonical_url)}">'
     )
-    if og_image:
-        image_url = f'{SITE_URL}/{og_image}'
-        social_meta += (
-            f'<meta property="og:image" content="{esc(image_url)}">'
-            '<meta name="twitter:card" content="summary_large_image">'
-            f'<meta name="twitter:image" content="{esc(image_url)}">'
-        )
-    else:
-        social_meta += '<meta name="twitter:card" content="summary">'
+    resolved_og = og_image or 'og-card.jpg'
+    image_url = f'{SITE_URL}/{resolved_og}'
+    social_meta += (
+        f'<meta property="og:image" content="{esc(image_url)}">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:image" content="{esc(image_url)}">'
+    )
 
     header_html = (
         '<header class="site-header">'
