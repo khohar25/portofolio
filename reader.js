@@ -8,7 +8,7 @@ const readerPhrases = {
   "Menyiapkan naskah": "Preparing the manuscript",
   "Memuat buku untuk dibaca di halaman ini.": "Loading the book for reading on this page.",
   "Tersedia untuk dibaca langsung di web": "Available to read directly on this site",
-  "Edisi khusus web — baca seluruh bab langsung melalui ruang baca di bawah ini.": "Web-exclusive edition — read chapters directly in the reading room below.",
+  "Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.": "Web-exclusive edition. Read chapters directly in the reading room below.",
   "Tersedia untuk dibaca": "Available to read",
   "Baca naskah langsung melalui pembaca di bawah ini.": "Read the manuscript using the reader below.",
   "Pembaca belum dapat dibuka": "The reader could not be opened",
@@ -148,7 +148,7 @@ function openChapterReader(book) {
   section.hidden = false;
   $('start-chapter-reading').hidden = false;
   $('fizzo-link').classList.remove('primary');
-  message('Tersedia untuk dibaca langsung di web', 'Edisi khusus web — baca seluruh bab langsung melalui ruang baca di bawah ini.');
+  message('Tersedia untuk dibaca langsung di web', 'Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.');
 }
 
 // --- PDF READER ---

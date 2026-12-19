@@ -168,7 +168,7 @@ ARCHIVE_TRANSLATIONS = {
     'Artikel': 'Articles',
     'Artikel | Khohar Rohman': 'Articles | Khohar Rohman',
     'Halaman khusus artikel Khohar Muhamad Fatahurrohman: kajian nonfiksi hukum tata negara dan sejarah budaya Jawa, serta tulisan fiksi.': 'Dedicated articles page by Khohar Muhamad Fatahurrohman: nonfiction on constitutional law and Javanese cultural history, alongside fiction.',
-    'Seluruh tulisan dikelompokkan ke dalam dua rubrik—Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan)—agar konteks setiap tulisan jelas bagi pembaca.': 'All entries are organized into two rubrics—Nonfiction (constitutional law, current affairs, and Javanese cultural history) and Fiction (imaginative stories)—so readers immediately know the context of every piece.',
+    'Seluruh tulisan dikelompokkan ke dalam dua rubrik, yaitu Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan), agar konteks setiap tulisan jelas bagi pembaca.': 'All entries are organized into two rubrics, Nonfiction (constitutional law, current affairs, and Javanese cultural history) and Fiction (imaginative stories), so readers immediately know the context of every piece.',
     'Nonfiksi · Hukum & Sejarah': 'Nonfiction · Law & History',
     'Berita terkini dan kajian faktual seputar Hukum Tata Negara Indonesia serta sejarah sosial-budaya Pulau Jawa (termasuk tinjauan historis tradisi lokal, mitos santet, pelet, dan folklor masyarakat).': 'Current affairs and factual studies on Indonesian Constitutional Law and the social-cultural history of Java (including historical perspectives on local traditions, santet, pelet, and folk beliefs).',
     'Fiksi · Cerita & Folklor': 'Fiction · Stories & Folklore',
@@ -381,7 +381,7 @@ HOMEPAGE_PORTAL_SECTION = '''<!-- NEWS-SECTION:START -->
                 <div class="section-head">
                     <div>
                         <h2 id="artikel-portal-heading" class="section-title" data-id="Artikel" data-en="Articles">Artikel</h2>
-                        <p class="section-sub" data-id="Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel." data-en="Regular writing across two separate rubrics—Nonfiction and Fiction—published on the dedicated articles page.">Tulisan berkala dalam dua rubrik terpisah—Nonfiksi dan Fiksi—dimuat pada halaman khusus artikel.</p>
+                        <p class="section-sub" data-id="Tulisan berkala dalam dua rubrik terpisah, Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel." data-en="Regular writing across two separate rubrics, Nonfiction and Fiction, published on the dedicated articles page.">Tulisan berkala dalam dua rubrik terpisah, Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel.</p>
                     </div>
                     <a href="artikel/" class="btn-solid" data-id="Buka Halaman Artikel &rarr;" data-en="Open Articles Page &rarr;">Buka Halaman Artikel &rarr;</a>
                 </div>
@@ -513,7 +513,7 @@ def build(root=ROOT):
     intro_html = (
         '<div class="page-intro">'
         '<h1>Artikel</h1>'
-        '<p>Seluruh tulisan dikelompokkan ke dalam dua rubrik—Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan)—agar konteks setiap tulisan jelas bagi pembaca.</p>'
+        '<p>Seluruh tulisan dikelompokkan ke dalam dua rubrik, yaitu Nonfiksi (hukum tata negara, berita terkini, serta sejarah budaya Pulau Jawa) dan Fiksi (cerita rekaan), agar konteks setiap tulisan jelas bagi pembaca.</p>'
         '</div>\n'
         + RUBRIC_CARDS_HTML
         + toolbar_html

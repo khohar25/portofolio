@@ -599,28 +599,28 @@
     const education = [
       {
         title: 'Politeknik Negeri Malang',
-        sub: en ? 'D4 Informatics Engineering (2025–present)' : 'D4 Teknik Informatika (2025–sekarang)',
+        sub: en ? 'D4 Informatics Engineering (2025 - present)' : 'D4 Teknik Informatika (2025 - sekarang)',
         kind: en ? 'Education' : 'Pendidikan',
         keywords: 'politeknik negeri malang polinema d4 teknik informatika kuliah pendidikan',
         target: '#jejak'
       },
       {
         title: 'SMKS Trisakti Ngawi',
-        sub: en ? 'Computer and Network Engineering (2022–2025)' : 'Teknik Komputer dan Jaringan (2022–2025)',
+        sub: en ? 'Computer and Network Engineering (2022 - 2025)' : 'Teknik Komputer dan Jaringan (2022 - 2025)',
         kind: en ? 'Education' : 'Pendidikan',
         keywords: 'smks trisakti ngawi tkj komputer jaringan sekolah pendidikan',
         target: '#jejak'
       },
       {
         title: 'MTsN 2 Ngawi',
-        sub: en ? 'Junior Secondary Education (2019–2022)' : 'Madrasah Tsanawiyah (2019–2022)',
+        sub: en ? 'Junior Secondary Education (2019 - 2022)' : 'Madrasah Tsanawiyah (2019 - 2022)',
         kind: en ? 'Education' : 'Pendidikan',
         keywords: 'mtsn 2 ngawi madrasah tsanawiyah smp sekolah pendidikan',
         target: '#jejak'
       },
       {
         title: 'SDN Beberan 1',
-        sub: en ? 'Elementary School (2013–2019)' : 'Sekolah Dasar (2013–2019)',
+        sub: en ? 'Elementary School (2013 - 2019)' : 'Sekolah Dasar (2013 - 2019)',
         kind: en ? 'Education' : 'Pendidikan',
         keywords: 'sdn beberan 1 sd sekolah dasar ngawi pendidikan',
         target: '#jejak'
