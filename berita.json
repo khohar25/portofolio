@@ -1,4 +1,300 @@
 {
-  "updatedAt": "2026-11-21",
-  "items": []
+  "updatedAt": "2026-12-19",
+  "items": [
+    {
+      "slug": "pemisahan-pemilu-nasional-dan-daerah-putusan-mk-135-2024",
+      "kind": "nonfiksi",
+      "category": "Hukum Tata Negara",
+      "categoryEn": "Constitutional Law",
+      "title": "Arsitektur Baru Pemilu Indonesia: Membedah Putusan MK Nomor 135/PUU-XXII/2024 tentang Pemisahan Pemilu Nasional dan Daerah",
+      "titleEn": "Redesigning Indonesia's Electoral Architecture: Inside Constitutional Court Decision No. 135/PUU-XXII/2024 on Separating National and Regional Elections",
+      "publishedAt": "2026-12-19",
+      "excerpt": "Melalui Putusan Nomor 135/PUU-XXII/2024, Mahkamah Konstitusi mengakhiri desain pemilu lima kotak yang berimpitan dengan Pilkada serentak dan menetapkan skema pemisahan Pemilu Nasional serta Pemilu Daerah mulai siklus 2029.",
+      "excerptEn": "Through Decision No. 135/PUU-XXII/2024, Indonesia's Constitutional Court ends the overlapping five-ballot general election and simultaneous regional election cycle, mandating separate National and Regional Elections starting in 2029.",
+      "image": "artikel/images/mk-pemisahan-pemilu-135-2024.webp",
+      "imageAlt": "Ilustrasi realistis suasana Tempat Pemungutan Suara (TPS) dengan pemisahan kelompok kotak suara pemilu nasional dan pemilihan daerah di atas meja kayu",
+      "imageAltEn": "Realistic documentary illustration of an Indonesian polling station showing three national ballot boxes separated from regional ballot boxes on a wooden table",
+      "imageCaption": "Ilustrasi visual pemisahan kelompok kotak suara Pemilu Nasional (abu-abu, kuning, merah) dan Pemilu Daerah (biru, hijau) di TPS selaras desain baru Putusan MK Nomor 135/PUU-XXII/2024.",
+      "imageCaptionEn": "Visual illustration of separated National Election ballot boxes (grey, yellow, red) and Regional Election ballot boxes (blue, green) at a polling station reflecting Decision No. 135/PUU-XXII/2024.",
+      "sources": [
+        {
+          "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 135/PUU-XXII/2024 tentang Model Keserentakan Pemilihan Umum (diucapkan 26 Juni 2025), MKRI",
+          "labelEn": "Official Summary of Constitutional Court Decision No. 135/PUU-XXII/2024 on Simultaneous Election Models (pronounced June 26, 2025), MKRI",
+          "url": "https://s.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4168_2656_ikhtisar%20Put%20135_2024%20(Pemilu%20serentak)%20(Acc%20PM%20III).pdf"
+        },
+        {
+          "label": "Risalah Sidang Perkara Nomor 135/PUU-XXII/2024, Kepaniteraan Mahkamah Konstitusi RI",
+          "labelEn": "Official Hearing Transcript of Case No. 135/PUU-XXII/2024, Registry of the Constitutional Court of the Republic of Indonesia",
+          "url": "https://s.mkri.id/public/content/persidangan/risalah/11297_Risalah-pdf_PERKARA%20NOMOR%20135.PUU-XXII.2024%20tgl.%2010%20Desember%202024.pdf"
+        },
+        {
+          "label": "Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum (LNRI Tahun 2017 Nomor 182, TLNRI Nomor 6109), JDIH BPK RI",
+          "labelEn": "Law No. 7 of 2017 on General Elections (State Gazette 2017 No. 182, Supplement No. 6109), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/37644/uu-no-7-tahun-2017"
+        },
+        {
+          "label": "Undang-Undang Nomor 8 Tahun 2015 tentang Perubahan atas UU Nomor 1 Tahun 2015 (LNRI Tahun 2015 Nomor 57, TLNRI Nomor 5678), JDIH BPK RI",
+          "labelEn": "Law No. 8 of 2015 Amending Law No. 1 of 2015 on Regional Head Elections (State Gazette 2015 No. 57, Supplement No. 5678), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/38208/uu-no-8-tahun-2015"
+        },
+        {
+          "label": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 beserta Amandemen, JDIH BPK RI",
+          "labelEn": "The 1945 Constitution of the Republic of Indonesia and Amendments, BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/101646/uud-no---uud-1945-dan-amandemen"
+        }
+      ],
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Pengucapan Putusan Mahkamah Konstitusi (MK) Nomor 135/PUU-XXII/2024 pada Kamis, 26 Juni 2025 menandai koreksi paling mendasar terhadap tata kelola pemilihan umum Indonesia sejak diberlakukannya pemilu serentak lima kotak pada 2019. Permohonan yang diajukan oleh Yayasan Perkumpulan untuk Pemilu dan Demokrasi (Perludem), diwakili Khoirunnisa Nur Agustyati dan Irmalidarti, menguji konstitusionalitas Pasal 1 ayat (1), Pasal 167 ayat (3), dan Pasal 347 ayat (1) Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum (UU 7/2017) serta Pasal 3 ayat (1) Undang-Undang Nomor 8 Tahun 2015 (UU 8/2015) terhadap Pasal 1 ayat (2), Pasal 18 ayat (4), Pasal 22E ayat (1) dan ayat (5), Pasal 27 ayat (1), serta Pasal 28D ayat (1) UUD NRI Tahun 1945.",
+          "textEn": "The pronouncement of Constitutional Court (Mahkamah Konstitusi or MK) Decision No. 135/PUU-XXII/2024 on Thursday, June 26, 2025 marks the most sweeping structural correction to Indonesian electoral governance since the five-ballot simultaneous general election debuted in 2019. Filed by the Association for Elections and Democracy (Perludem), represented by Khoirunnisa Nur Agustyati and Irmalidarti, the petition challenged Articles 1(1), 167(3), and 347(1) of Law No. 7 of 2017 on General Elections (Law 7/2017) alongside Article 3(1) of Law No. 8 of 2015 (Law 8/2015) against Articles 1(2), 18(4), 22E(1), 22E(5), 27(1), and 28D(1) of the 1945 Constitution."
+        },
+        {
+          "type": "paragraph",
+          "text": "Melalui putusan ini, Mahkamah tidak lagi sekadar menyodorkan alternatif pilihan model keserentakan kepada pembentuk undang-undang sebagaimana pernah dirumuskan dalam Putusan Nomor 55/PUU-XVII/2019. Setelah lebih dari lima tahun berlalu tanpa revisi atas UU 7/2017, Mahkamah menetapkan secara tegas satu koridor konstitusional baru: mulai Pemilu 2029, penyelenggaraan pemilu tingkat nasional wajib dipisahkan secara berjeda dari penyelenggaraan pemilihan tingkat daerah.",
+          "textEn": "With this ruling, the Court moved beyond merely offering lawmakers a menu of constitutional simultaneous-election options as it previously did in Decision No. 55/PUU-XVII/2019. Observing that more than five years had elapsed without legislative revision of Law 7/2017, the Court established a binding constitutional framework: beginning in the 2029 electoral cycle, national elections must be temporally separated from regional elections."
+        },
+        {
+          "type": "heading",
+          "text": "Latar Persoalan: Beban Pemilu Lima Kotak dan Impitan Jadwal 2024",
+          "textEn": "Empirical Roots: Five-Ballot Overload and the 2024 Schedule Compression"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dalam pertimbangan hukumnya, Mahkamah membedah pengalaman empiris Pemilu 14 Februari 2024 yang menggunakan model lima kotak suara sekaligus (memilih Presiden/Wakil Presiden, DPR, DPD, DPRD Provinsi, dan DPRD Kabupaten/Kota), lalu disusul pada tahun yang sama oleh pemungutan suara Pilkada serentak nasional pada 27 November 2024 berdasarkan Pasal 201 ayat (8) UU Nomor 10 Tahun 2016. Pertembungan seluruh agenda elektoral dalam satu tahun kalender terbukti menciptakan impitan tahapan yang kronis.",
+          "textEn": "In its legal reasoning, the Court examined empirical lessons from the February 14, 2024 general election, which combined five ballot boxes in a single day (President/Vice President, DPR, DPD, Provincial DPRD, and Regency/City DPRD), followed within the same calendar year by nationwide simultaneous regional head elections on November 27, 2024 pursuant to Article 201(8) of Law No. 10 of 2016. Compressing every electoral contest into a single year produced severe overlapping administrative stages."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mahkamah mencatat sedikitnya empat patologi ketatanegaraan akibat penumpukan jadwal tersebut. Pertama, beban kerja penyelenggara pemilu menumpuk ekstrem dalam kurun sekitar dua tahun sehingga mengancam kualitas teknis penyelenggaraan dan keselamatan petugas di tingkat TPS, sementara dalam sisa masa jabatan lima tahunnya, sebagaimana desain kelembagaan nasional dan tetap dalam Pasal 22E ayat (5) UUD NRI Tahun 1945, penyelenggara justru mengalami kekosongan tugas inti yang panjang. Kedua, partai politik dipaksa menyiapkan ribuan kader untuk seluruh jenjang legislatif dan eksekutif secara instan, sehingga melemahkan pelembagaan partai dan mendorong pragmatisme pencalonan.",
+          "textEn": "The Court identified four distinct constitutional pathologies resulting from this schedule compression. First, electoral administrators faced extreme operational overload concentrated within roughly two years, jeopardizing administrative accuracy and polling-station worker safety, followed by a prolonged lull across the remainder of their five-year permanent institutional mandate under Article 22E(5) of the 1945 Constitution. Second, political parties were forced to recruit thousands of candidates across every legislative and executive tier almost simultaneously, eroding party institutionalization and encouraging transactional candidacy."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ketiga, penggabungan pemilihan DPRD ke dalam hari pemungutan suara nasional membuat isu pembangunan daerah tenggelam di bawah gegap gempita kampanye presiden dan isu politik pusat. Keempat, pemilih di bilik suara mengalami kejenuhan kognitif ketika harus mencermati ratusan nama kandidat pada lima lembar surat suara dalam waktu terbatas, yang pada akhirnya mereduksi kualitas pelaksanaan kedaulatan rakyat menurut Pasal 1 ayat (2) UUD NRI Tahun 1945.",
+          "textEn": "Third, merging regional legislative (DPRD) races into the national polling day drowned local development agendas beneath high-profile presidential campaigns and national political rhetoric. Fourth, voters inside polling booths suffered cognitive fatigue when confronted with hundreds of names across five complex ballots in limited time, ultimately degrading the substantive exercise of popular sovereignty guaranteed by Article 1(2) of the 1945 Constitution."
+        },
+        {
+          "type": "heading",
+          "text": "Tafsir Konstitusional MK: Dua Siklus Serentak Mulai 2029",
+          "textEn": "The Court's Constitutional Formula: Two Distinct Cycles Starting in 2029"
+        },
+        {
+          "type": "paragraph",
+          "text": "Berpijak pada evaluasi tersebut, Mahkamah menyatakan Pasal 167 ayat (3) dan Pasal 347 ayat (1) UU 7/2017 serta Pasal 3 ayat (1) UU 8/2015 bertentangan dengan UUD NRI Tahun 1945 secara bersyarat. Ke depan, keserentakan yang konstitusional dibagi ke dalam dua rezim pemilihan. Siklus pertama adalah Pemilu Nasional yang dilaksanakan serentak untuk memilih anggota DPR, anggota DPD, serta Presiden dan Wakil Presiden, mempertahankan inti penguatan sistem presidensial sebagaimana garis Putusan Nomor 55/PUU-XVII/2019.",
+          "textEn": "Anchored in these findings, the Court declared Articles 167(3) and 347(1) of Law 7/2017 as well as Article 3(1) of Law 8/2015 conditionally unconstitutional. Going forward, constitutionally valid simultaneity is structured into two distinct cycles. The first cycle, the National Election, simultaneously elects members of the House of Representatives (DPR), the Regional Representative Council (DPD), and the President and Vice President, preserving the core presidential-system alignment affirmed in Decision No. 55/PUU-XVII/2019."
+        },
+        {
+          "type": "paragraph",
+          "text": "Siklus kedua adalah Pemilu Daerah yang diselenggarakan secara serentak di seluruh wilayah NKRI untuk memilih anggota DPRD Provinsi, anggota DPRD Kabupaten/Kota, serta Gubernur/Wakil Gubernur, Bupati/Wakil Bupati, dan Walikota/Wakil Walikota. Mahkamah menetapkan tenggang waktu yang terukur: pemungutan suara Pemilu Daerah dilaksanakan paling singkat 2 (dua) tahun atau paling lama 2 (dua) tahun 6 (enam) bulan terhitung sejak pelantikan anggota DPR dan DPD atau sejak pelantikan Presiden dan Wakil Presiden. Sekalipun demikian, Mahkamah menegaskan bahwa seluruh hasil Pemilu dan Pilkada yang telah diselenggarakan sebelumnya tetap sah dan konstitusional.",
+          "textEn": "The second cycle, the Regional Election, is conducted simultaneously nationwide to elect Provincial and Regency/City DPRD legislators alongside Governors, Regents, Mayors, and their respective deputies. Crucially, the Court prescribed a bounded constitutional interval: regional polling must take place no earlier than two years and no later than two years and six months after the inauguration of DPR and DPD members or the inauguration of the President and Vice President. At the same time, the Court expressly affirmed that all prior general and regional elections remain fully valid and constitutional."
+        },
+        {
+          "type": "heading",
+          "text": "Implikasi Ketatanegaraan dan Agenda Rekayasa Masa Transisi",
+          "textEn": "Constitutional Implications and Transitional Engineering Ahead of 2029"
+        },
+        {
+          "type": "paragraph",
+          "text": "Putusan Nomor 135/PUU-XXII/2024 menghidupkan diskusi teoretis mengenai batas peran Mahkamah sebagai negative legislator dan penafsir konstitusi yang aktif ketika terjadi kebuntuan pembaruan undang-undang, sekaligus meletakkan pekerjaan rumah legislasi yang sangat krusial bagi DPR dan Presiden. Penempatan pemilihan DPRD bersama pemilihan kepala daerah dalam satu klaster lokal akan menyelaraskan akuntabilitas pemerintahan daerah, memberi ruang bagi pemilih menilai kinerja pemerintah pusat sebelum menjatuhkan pilihan di tingkat lokal, serta merasionalisasi ritme kerja KPU dan Bawaslu sepanjang lima tahun masa jabatannya.",
+          "textEn": "Decision No. 135/PUU-XXII/2024 reignites doctrinal debate over the boundary between the Court's role as a negative legislator and active constitutional guardianship in the face of prolonged legislative inertia, while placing urgent statutory reform tasks before the DPR and the President. Grouping DPRD races together with regional executive elections aligns local executive-legislative accountability, gives citizens breathing room to evaluate national government performance before casting regional ballots, and rationalizes the workload of KPU and Bawaslu across their full five-year terms."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tantangan hukum paling pelik terletak pada pengaturan masa transisi jabatan anggota DPRD Provinsi dan Kabupaten/Kota hasil Pemilu 14 Februari 2024 (yang secara normal berakhir pada 2029) serta kepala daerah hasil Pilkada 27 November 2024 menjelang Pemilu Daerah pertama pada kisaran 2031. Mahkamah secara eksplisit menyerahkan perumusan norma peralihan tersebut kepada pembentuk undang-undang melalui rekayasa konstitusional (constitutional engineering) dalam kodifikasi atau revisi UU Pemilu dan UU Pilkada. Ketepatan DPR dan Pemerintah merumuskan kaidah transisional tersebut akan menentukan seberapa mulus demokrasi konstitusional Indonesia memasuki arsitektur elektoral barunya pada 2029.",
+          "textEn": "The sharpest legal challenge lies in designing transitional tenure rules for Provincial and Regency/City DPRD members elected on February 14, 2024 (whose regular five-year terms end in 2029) as well as regional heads elected on November 27, 2024 ahead of the inaugural separated Regional Election around 2031. The Court explicitly entrusted the formulation of these transitional norms to lawmakers through constitutional engineering in the upcoming revision of the Election and Regional Election Laws. How transparently and coherently lawmakers craft those transitional provisions will determine how smoothly Indonesian constitutional democracy transitions into its new electoral architecture in 2029."
+        }
+      ]
+    },
+    {
+      "slug": "akhir-presidential-threshold-putusan-mk-62-2024",
+      "kind": "nonfiksi",
+      "category": "Hukum Tata Negara",
+      "categoryEn": "Constitutional Law",
+      "title": "Akhir Rezim Presidential Threshold: Tafsir Konstitusional Putusan MK Nomor 62/PUU-XXII/2024 dan Lima Pedoman Rekayasa Pemilu",
+      "titleEn": "The End of Indonesia's Presidential Threshold: Constitutional Reasoning in Decision No. 62/PUU-XXII/2024 and Five Guidelines for Electoral Reform",
+      "publishedAt": "2026-12-15",
+      "excerpt": "Setelah 33 putusan sebelumnya mempertahankan ambang batas pencalonan presiden sebagai open legal policy, Mahkamah Konstitusi membatalkan Pasal 222 UU Nomor 7 Tahun 2017 dan memulihkan hak konstitusional seluruh partai politik peserta pemilu.",
+      "excerptEn": "After 33 prior rulings upholding the presidential nomination threshold as an open legal policy, the Constitutional Court invalidated Article 222 of Law No. 7 of 2017, restoring the equal constitutional right of every participating political party to nominate presidential candidates.",
+      "image": "artikel/images/mk-penghapusan-presidential-threshold-62-2024.webp",
+      "imageAlt": "Ilustrasi arsitektural realistis fasad sembilan pilar dan kubah Gedung Mahkamah Konstitusi Republik Indonesia di Jakarta",
+      "imageAltEn": "Realistic architectural illustration of the nine-column neoclassical facade and copper-green dome of Indonesia's Constitutional Court building in Jakarta",
+      "imageCaption": "Ilustrasi arsitektural fasad sembilan pilar Gedung Mahkamah Konstitusi RI di Jakarta, tempat dibacakannya Putusan Nomor 62/PUU-XXII/2024 yang membatalkan ambang batas pencalonan presiden.",
+      "imageCaptionEn": "Architectural illustration of the nine-pillar Constitutional Court facade in Jakarta, where Decision No. 62/PUU-XXII/2024 invalidating the presidential threshold was pronounced.",
+      "sources": [
+        {
+          "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 62/PUU-XXII/2024 tentang Ambang Batas Pengusulan Pasangan Calon Presiden dan Wakil Presiden (diucapkan 2 Januari 2025), MKRI",
+          "labelEn": "Official Summary of Constitutional Court Decision No. 62/PUU-XXII/2024 on the Presidential Nomination Threshold (pronounced January 2, 2025), MKRI",
+          "url": "https://www.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4086_2250_IKHTISAR%2062%20PUU%202024_UU%20PEMILU%20-Final%20(1).pdf"
+        },
+        {
+          "label": "Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum (Pasal 222, LNRI Tahun 2017 Nomor 182, TLNRI Nomor 6109), JDIH BPK RI",
+          "labelEn": "Law No. 7 of 2017 on General Elections (Article 222, State Gazette 2017 No. 182, Supplement No. 6109), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/37644/uu-no-7-tahun-2017"
+        },
+        {
+          "label": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (Pasal 1 Ayat (2), Pasal 6, Pasal 6A, dan Pasal 28D Ayat (1)), JDIH BPK RI",
+          "labelEn": "The 1945 Constitution of the Republic of Indonesia (Articles 1(2), 6, 6A, and 28D(1)), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/101646/uud-no---uud-1945-dan-amandemen"
+        }
+      ],
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Selama dua dekade pemilihan presiden langsung sejak 2004, ketentuan ambang batas minimal pengusulan pasangan calon presiden dan wakil presiden (presidential threshold) menjadi salah satu norma paling sering digugat dalam sejarah peradilan konstitusi Indonesia. Pada Kamis, 2 Januari 2025, melalui Putusan Nomor 62/PUU-XXII/2024 yang diajukan oleh para pemohon mahasiswa dan pemilih terdaftar, Enika Maya Oktavia dan kawan-kawan, Mahkamah Konstitusi mengabulkan permohonan untuk seluruhnya serta menyatakan Pasal 222 Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum (LNRI Tahun 2017 Nomor 182, TLNRI Nomor 6109) bertentangan dengan UUD NRI Tahun 1945 dan tidak mempunyai kekuatan hukum mengikat.",
+          "textEn": "Across two decades of direct presidential elections since 2004, Indonesia's minimum threshold for nominating presidential and vice-presidential candidates (presidential threshold) stood among the most frequently litigated statutory provisions in the nation's constitutional history. On Thursday, January 2, 2025, in Decision No. 62/PUU-XXII/2024, petitioned by active university students and registered voters Enika Maya Oktavia and colleagues, the Constitutional Court granted the petition in full, declaring Article 222 of Law No. 7 of 2017 on General Elections (State Gazette 2017 No. 182, Supplement No. 6109) unconstitutional and devoid of binding legal force."
+        },
+        {
+          "type": "heading",
+          "text": "Dari Open Legal Policy menuju Pembatalan Pasal 222 UU Pemilu",
+          "textEn": "From Open Legal Policy to the Invalidation of Article 222"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sebelum putusan ini dijatuhkan, Pasal 222 UU 7/2017, yang mensyaratkan perolehan paling sedikit 20 persen jumlah kursi DPR atau 25 persen suara sah nasional pada pemilu anggota DPR sebelumnya, telah diuji sebanyak 33 kali di Mahkamah Konstitusi. Sejak Putusan Nomor 51-52-59/PUU-VI/2008 atas UU Nomor 42 Tahun 2008 hingga Putusan Nomor 49/PUU-XVI/2018 atas UU 7/2017, Mahkamah secara konsisten memandang ambang batas tersebut sebagai kebijakan hukum terbuka (open legal policy) pembentuk undang-undang berdasarkan delegasi Pasal 6A ayat (5) UUD NRI Tahun 1945.",
+          "textEn": "Prior to this landmark ruling, Article 222 of Law 7/2017, which required nominating parties or coalitions to hold at least 20 percent of DPR seats or 25 percent of national valid votes from the preceding legislative election, had survived 33 constitutional challenges. From Decision No. 51-52-59/PUU-VI/2008 reviewing Law No. 42 of 2008 through Decision No. 49/PUU-XVI/2018 reviewing Law 7/2017, the Court had consistently treated the threshold as an open legal policy delegated to lawmakers under Article 6A(5) of the 1945 Constitution."
+        },
+        {
+          "type": "paragraph",
+          "text": "Namun, dalam Putusan Nomor 62/PUU-XXII/2024, mayoritas hakim konstitusi menilai terdapat alasan konstitusional yang mendasar untuk bergeser dari pendirian lama. Pertama, Mahkamah terlebih dahulu memperluas pengakuan kedudukan hukum (legal standing) pemilih perorangan, meskipun terdapat pendapat berbeda (dissenting opinion) dari Hakim Konstitusi Anwar Usman dan Daniel Yusmic P. Foekh yang berpendapat kedudukan hukum hanya dimiliki partai politik atau kandidat yang didukung partai. Bagi mayoritas Mahkamah, pembatasan hak partai politik mengusulkan kandidat berbanding lurus dengan penyempitan alternatif pilihan warga negara yang dijamin Pasal 27 ayat (1), Pasal 28C ayat (2), Pasal 28D ayat (1), dan Pasal 28I ayat (2) UUD NRI Tahun 1945.",
+          "textEn": "In Decision No. 62/PUU-XXII/2024, however, the Court's majority found compelling constitutional grounds to depart from precedent. First, the Court recognized the legal standing of individual registered voters, over dissenting opinions by Constitutional Justices Anwar Usman and Daniel Yusmic P. Foekh, who maintained that standing belonged solely to political parties or party-backed candidates. For the majority, restricting parties' nomination rights directly curtails citizens' right to meaningful electoral choice protected under Articles 27(1), 28C(2), 28D(1), and 28I(2) of the 1945 Constitution."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kedua, Mahkamah menegaskan doktrin bahwa produk open legal policy tetap dapat dibatalkan apabila nyata-nyata melanggar moralitas, rasionalitas, dan melahirkan ketidakadilan yang tidak dapat ditoleransi (intolerable injustice). Setelah lima kali pemilu presiden langsung, rezim presidential threshold terbukti tidak efektif menyederhanakan sistem kepartaian, ditetapkan tanpa dasar perhitungan rasional yang bebas dari benturan kepentingan partai-partai besar di parlemen, serta cenderung menggiring kontestasi hanya pada dua pasangan calon yang mempertajam polarisasi sosial, bahkan membuka risiko munculnya calon tunggal.",
+          "textEn": "Second, the Court invoked its established doctrine that an open legal policy forfeits deference when it transgresses morality and rationality, produces intolerable injustice, or plainly contravenes the Constitution. Across five direct presidential elections, the threshold failed to simplify the multiparty system, lacked an objective quantitative basis free from parliamentary conflict of interest, and repeatedly pushed presidential races toward two-ticket polarization, even risking single-candidate scenarios akin to uncontested regional elections."
+        },
+        {
+          "type": "heading",
+          "text": "Tafsir Original Intent Pasal 6A Ayat (2) UUD 1945 dan Pemurnian Sistem Presidensial",
+          "textEn": "Original Intent of Article 6A(2) and Purifying the Presidential System"
+        },
+        {
+          "type": "paragraph",
+          "text": "Secara tekstual dan historis, Mahkamah menelusuri kembali Risalah Perubahan UUD 1945 (termasuk Risalah Rapat BP MPR Buku Kedua Tahun 2001, hlm. 342). Penelusuran original intent Pasal 6 dan Pasal 6A UUD NRI Tahun 1945 membuktikan bahwa perumus konstitusi tidak pernah menyepakati ambang batas persentase kursi DPR maupun suara sah nasional sebagai syarat pencalonan presiden. Satu-satunya ambang batas persentase yang dirancang dalam konstitusi adalah syarat keterpilihan presiden pada Pasal 6A ayat (3) UUD NRI Tahun 1945, sedangkan delegasi Pasal 6A ayat (5) murni mengatur tata cara teknis pelaksanaan pemilu, bukan mereduksi subjek pengusul dalam Pasal 6A ayat (2).",
+          "textEn": "Through textual and historical interpretation, the Court revisited the constitutional amendment records (including Book Two of the 2001 MPR Working Body Minutes, p. 342). Tracing the original intent of Articles 6 and 6A of the 1945 Constitution revealed that the framers never contemplated a minimum DPR seat or national vote share for nominating presidential tickets. The sole percentage requirement enshrined in the Constitution governs electoral victory under Article 6A(3), whereas the statutory delegation in Article 6A(5) concerns procedural administration rather than narrowing the nominating subjects expressly defined in Article 6A(2)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lebih jauh, dalam rezim pemilu serentak, memakai perolehan kursi atau suara DPR dari pemilu periode sebelumnya kehilangan rasionalitas hukum dan serta-merta merampas hak konstitusional partai politik baru yang telah lolos verifikasi sebagai peserta pemilu (vide Pasal 1 angka 29 UU 7/2017). Dari sudut teori perbandingan hukum tata negara, Mahkamah juga menyoroti negara-negara bersistem presidensial multipartai, seperti Brasil, Kolombia, Meksiko, Peru, Uruguay, hingga Amerika Serikat, yang tidak satu pun menerapkan ambang batas kursi parlemen bagi pencalonan presiden, sebab menyandarkan pencalonan eksekutif pada komposisi kursi legislatif sejatinya menyelundupkan logika parlementer ke dalam sistem presidensial. Atas dasar itu, Mahkamah menyimpulkan bahwa rezim presidential threshold, berapa pun besaran angkanya, inkonstitusional terhadap Pasal 6A ayat (2) UUD NRI Tahun 1945.",
+          "textEn": "Moreover, when legislative and presidential elections are held concurrently, pegging nomination eligibility to seat shares from five years earlier loses logical coherence and automatically strips newly verified participating parties (under Article 1 point 29 of Law 7/2017) of their constitutional right to nominate. Drawing on comparative constitutional law across multiparty presidential democracies, including Brazil, Colombia, Mexico, Peru, Uruguay, and the United States, the Court emphasized that none imposes a legislative-seat threshold for presidential candidacy, because conditioning executive nomination on parliamentary seats injects parliamentary logic into a presidential system. Consequently, the Court held that any percentage presidential threshold, regardless of numerical size, violates Article 6A(2) of the 1945 Constitution."
+        },
+        {
+          "type": "heading",
+          "text": "Lima Rambu Rekayasa Konstitusional bagi Pembentuk Undang-Undang",
+          "textEn": "Five Constitutional Engineering Guidelines for Lawmakers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Untuk mencegah fragmentasi ekstrem apabila jumlah pasangan calon membludak setara seluruh jumlah partai peserta pemilu, Mahkamah meletakkan lima pedoman rekayasa konstitusional (constitutional engineering) bagi DPR dan Presiden dalam merevisi UU 7/2017: (1) seluruh partai politik peserta pemilu berhak mengusulkan pasangan calon presiden dan wakil presiden; (2) pengusulan tersebut tidak didasarkan pada persentase jumlah kursi DPR atau suara sah nasional; (3) partai politik peserta pemilu tetap dapat bergabung membentuk koalisi sepanjang gabungan tersebut tidak menciptakan dominasi yang justru membatasi jumlah pasangan calon dan pilihan pemilih; (4) partai politik peserta pemilu yang tidak mengusulkan pasangan calon dikenai sanksi larangan mengikuti pemilu periode berikutnya; serta (5) revisi UU 7/2017 wajib menerapkan partisipasi publik yang bermakna (meaningful participation), termasuk melibatkan partai politik nonparlemen.",
+          "textEn": "To prevent extreme ballot fragmentation should the number of tickets multiply uncontrollably across dozens of parties, the Court laid down five constitutional engineering guidelines for the DPR and the President in revising Law 7/2017: (1) all participating political parties possess the right to nominate a presidential and vice-presidential ticket; (2) nomination shall not be conditioned on DPR seat percentages or national valid vote shares; (3) parties may form nominating coalitions provided such coalitions do not create lopsided dominance that restricts candidate diversity and voter choice; (4) participating parties that fail to nominate a ticket face disqualification from contesting the subsequent general election; and (5) amendments to Law 7/2017 must uphold meaningful public participation, expressly involving non-parliamentary parties."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kelima rambu tersebut menggeser paradigma pengaturan pencalonan presiden di Indonesia: dari pembatasan ambang batas masuk (minimum threshold) yang elitis menuju pembatasan dominasi koalisi berlebih dan penegakan tanggung jawab kelembagaan partai politik dalam menyediakan kepemimpinan nasional yang inklusif.",
+          "textEn": "Together, these five guardrails shift Indonesia's presidential nomination paradigm away from an exclusionary minimum entry barrier toward curbing oversized coalition cartels and enforcing political parties' constitutional duty to offer voters diverse, accountable national leadership."
+        }
+      ]
+    },
+    {
+      "slug": "demokratisasi-pilkada-putusan-mk-60-dan-70-2024",
+      "kind": "nonfiksi",
+      "category": "Hukum Tata Negara",
+      "categoryEn": "Constitutional Law",
+      "title": "Demokratisasi Pencalonan dan Kepastian Hukum Pilkada: Telaah Putusan MK Nomor 60/PUU-XXII/2024 dan Nomor 70/PUU-XXII/2024",
+      "titleEn": "Democratizing Candidacy and Legal Certainty in Regional Elections: Analyzing Constitutional Court Decisions No. 60/PUU-XXII/2024 and No. 70/PUU-XXII/2024",
+      "publishedAt": "2026-12-10",
+      "excerpt": "Dua putusan Mahkamah Konstitusi yang diucapkan pada 20 Agustus 2024 merombak ambang batas pencalonan kepala daerah agar setara dengan jalur perseorangan sekaligus mengunci kepastian hukum titik hitung syarat usia kandidat pada saat penetapan pasangan calon.",
+      "excerptEn": "Two landmark Constitutional Court decisions pronounced on August 20, 2024 recalibrated regional election party thresholds to match independent candidacy tiers while locking the minimum age calculation benchmark firmly at the formal determination of candidate pairs.",
+      "image": "artikel/images/mk-ambang-batas-dan-usia-pilkada-60-70-2024.webp",
+      "imageAlt": "Ilustrasi realistis interior Ruang Sidang Pleno Mahkamah Konstitusi dengan palu sidang, kitab undang-undang, dan berkas perkara di meja persidangan",
+      "imageAltEn": "Realistic courtroom illustration inside the Plenary Hall of Indonesia's Constitutional Court featuring a wooden judicial gavel, bound statute volumes, and case dossiers",
+      "imageCaption": "Ilustrasi suasana Ruang Sidang Pleno Mahkamah Konstitusi RI dalam pengujian materiil Undang-Undang Pilkada pada Perkara Nomor 60/PUU-XXII/2024 dan Nomor 70/PUU-XXII/2024.",
+      "imageCaptionEn": "Courtroom illustration of the Constitutional Court's Plenary Hall symbolizing judicial review of the Regional Election Law in Cases No. 60/PUU-XXII/2024 and No. 70/PUU-XXII/2024.",
+      "sources": [
+        {
+          "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 60/PUU-XXII/2024 tentang Syarat Partai Politik Pengusul Pasangan Calon Kepala Daerah (diucapkan 20 Agustus 2024), MKRI",
+          "labelEn": "Official Summary of Constitutional Court Decision No. 60/PUU-XXII/2024 on Political Party Thresholds for Regional Head Nominations (pronounced August 20, 2024), MKRI",
+          "url": "https://www.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4084_2148_(7)_IKHTISAR_PUTUSAN_60-PUU-XXII_2024.pdf"
+        },
+        {
+          "label": "Salinan Resmi Putusan Mahkamah Konstitusi Nomor 70/PUU-XXII/2024 tentang Titik Penghitungan Syarat Usia Calon Kepala Daerah (diucapkan 20 Agustus 2024), MKRI",
+          "labelEn": "Official Certified Copy of Constitutional Court Decision No. 70/PUU-XXII/2024 on the Minimum Age Calculation Benchmark for Regional Head Candidates, MKRI",
+          "url": "https://www.mkri.id/public/content/persidangan/putusan/putusan_mkri_10997_1724127749.pdf"
+        },
+        {
+          "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 70/PUU-XXII/2024, Kepaniteraan Mahkamah Konstitusi RI",
+          "labelEn": "Official Summary of Constitutional Court Decision No. 70/PUU-XXII/2024, Registry of the Constitutional Court of the Republic of Indonesia",
+          "url": "https://www.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4094_2144_ikhtisar_Put_70_2024.pdf"
+        },
+        {
+          "label": "Undang-Undang Nomor 10 Tahun 2016 tentang Perubahan Kedua atas UU Nomor 1 Tahun 2015 (LNRI Tahun 2016 Nomor 130, TLNRI Nomor 5898), JDIH BPK RI",
+          "labelEn": "Law No. 10 of 2016 on the Second Amendment to Law No. 1 of 2015 on Regional Head Elections (State Gazette 2016 No. 130, Supplement No. 5898), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/37311/uu-no-10-tahun-2016"
+        },
+        {
+          "label": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (Pasal 1 Ayat (3), Pasal 18 Ayat (4), dan Pasal 28D Ayat (1)), JDIH BPK RI",
+          "labelEn": "The 1945 Constitution of the Republic of Indonesia (Articles 1(3), 18(4), and 28D(1)), BPK RI Legal Documentation Network",
+          "url": "https://peraturan.bpk.go.id/Details/101646/uud-no---uud-1945-dan-amandemen"
+        }
+      ],
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Sidang pleno Mahkamah Konstitusi pada Selasa, 20 Agustus 2024 tercatat sebagai salah satu momen paling menentukan dalam perkembangan hukum pemilihan kepala daerah (Pilkada) di Indonesia. Dalam satu hari yang sama, Mahkamah mengucapkan dua putusan pengujian Undang-Undang Nomor 10 Tahun 2016 (UU 10/2016, LNRI Tahun 2016 Nomor 130, TLNRI Nomor 5898), yakni Putusan Nomor 60/PUU-XXII/2024 dan Putusan Nomor 70/PUU-XXII/2024, yang secara serentak merombak struktur pencalonan kepala daerah sekaligus meneguhkan prinsip negara hukum dan kepastian hukum kepemiluan.",
+          "textEn": "The plenary session of Indonesia's Constitutional Court on Tuesday, August 20, 2024 stands as one of the most consequential moments in the evolution of Indonesian regional election law. On a single day, the Court pronounced two decisions reviewing Law No. 10 of 2016 on Regional Head Elections (Law 10/2016, State Gazette 2016 No. 130, Supplement No. 5898), Decision No. 60/PUU-XXII/2024 and Decision No. 70/PUU-XXII/2024, simultaneously dismantling exclusionary candidacy barriers and fortifying electoral legal certainty."
+        },
+        {
+          "type": "heading",
+          "text": "Putusan 60/PUU-XXII/2024: Menyelaraskan Ambang Batas Partai dengan Jalur Perseorangan",
+          "textEn": "Decision No. 60/PUU-XXII/2024: Aligning Party Thresholds with Independent Candidacy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Perkara Nomor 60/PUU-XXII/2024 diajukan oleh Partai Buruh dan Partai Gelombang Rakyat Indonesia (Partai Gelora) yang mempersoalkan Pasal 40 ayat (3) UU 10/2016. Norma tersebut sebelumnya membatasi bahwa syarat alternatif pengusulan calon kepala daerah sebesar 25 persen akumulasi suara sah pemilu DPRD hanya berlaku bagi partai politik yang memperoleh kursi di DPRD. Mahkamah menemukan bahwa pembatasan tersebut menghidupkan kembali esensi Penjelasan Pasal 59 ayat (1) UU Nomor 32 Tahun 2004 yang sejatinya telah dinyatakan inkonstitusional sejak Putusan MK Nomor 005/PUU-III/2005 dan Nomor 5/PUU-V/2007, sehingga hangusnya suara sah rakyat milik partai nonparlemen melanggar amanat pemilihan demokratis dalam Pasal 18 ayat (4) serta kepastian hukum yang adil dalam Pasal 28D ayat (1) UUD NRI Tahun 1945.",
+          "textEn": "Case No. 60/PUU-XXII/2024, brought by the Labour Party (Partai Buruh) and the Gelora Party, challenged Article 40(3) of Law 10/2016. That clause restricted the alternative nomination route of 25 percent of valid DPRD votes exclusively to parties holding DPRD seats. The Court found that this restriction resurrected the unconstitutional essence of the Elucidation to Article 59(1) of Law No. 32 of 2004, already invalidated in Constitutional Court Decisions No. 005/PUU-III/2005 and No. 5/PUU-V/2007, thereby nullifying valid citizens' votes cast for non-parliamentary parties in violation of democratic regional elections under Article 18(4) and just legal certainty under Article 28D(1) of the 1945 Constitution."
+        },
+        {
+          "type": "paragraph",
+          "text": "Karena Pasal 40 ayat (3) merupakan kelanjutan langsung dari Pasal 40 ayat (1) UU 10/2016 (yang mematok syarat 20 persen kursi DPRD atau 25 persen suara sah), Mahkamah menilai konstitusionalitas Pasal 40 ayat (1) secara utuh. Mahkamah menunjukkan anomali rasionalitas: bagaimana mungkin syarat persentase suara sah bagi partai politik peserta pemilu justru jauh lebih berat dibandingkan syarat dukungan KTP bagi calon perseorangan dalam Pasal 41 ayat (1) dan ayat (2) UU 10/2016? Oleh sebab itu, Mahkamah menyelaraskan syarat pengusulan pasangan calon oleh partai politik atau gabungan partai politik peserta pemilu menjadi berbasis perolehan suara sah yang berjenjang menurut jumlah penduduk pada Daftar Pemilih Tetap (DPT).",
+          "textEn": "Because Article 40(3) operated as an implementing rule to Article 40(1) of Law 10/2016 (which imposed the 20 percent DPRD seat or 25 percent valid-vote requirement), the Court conducted a holistic review of Article 40(1). It exposed a glaring anomaly: imposing a much heavier valid-vote threshold on verified political parties than the voter-support percentages required of independent candidates under Articles 41(1) and 41(2) of Law 10/2016 lacked constitutional rationality. Accordingly, the Court recalibrated party and coalition nomination thresholds solely around tiered valid-vote shares scaled to each region's permanent voter roll (DPT)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Berdasarkan pemaknaan baru Pasal 40 ayat (1) UU 10/2016, ambang batas suara sah ditetapkan sebesar 10 persen, 8,5 persen, 7,5 persen, dan 6,5 persen, baik untuk tingkat provinsi (berdasarkan klaster DPT sampai 2 juta, 2-6 juta, 6-12 juta, dan di atas 12 juta jiwa) maupun kabupaten/kota (klaster DPT sampai 250 ribu, 250-500 ribu, 500 ribu-1 juta, dan di atas 1 juta jiwa). Dalam putusan ini tercatat pula alasan berbeda (concurring opinion) Hakim Konstitusi Daniel Yusmic P. Foekh yang menekankan pemberlakuan pada pilkada serentak berikutnya, serta pendapat berbeda (dissenting opinion) Hakim Konstitusi M. Guntur Hamzah yang mengutip doktrin Purcell Principle dari perkara Purcell v. Gonzalez (2006) mengenai kehati-hatian pengadilan mengubah aturan menjelang hari pemungutan suara.",
+          "textEn": "Under the reinterpreted Article 40(1) of Law 10/2016, party nomination thresholds now stand at 10 percent, 8.5 percent, 7.5 percent, and 6.5 percent of valid votes, applied across four voter-roll tiers for provinces (up to 2 million, 2-6 million, 6-12 million, and over 12 million registered voters) and regencies/cities (up to 250,000, 250,000-500,000, 500,000-1 million, and over 1 million registered voters). The ruling also recorded a concurring opinion by Justice Daniel Yusmic P. Foekh advocating prospective application and a dissenting opinion by Justice M. Guntur Hamzah invoking the U.S. Supreme Court's Purcell Principle (Purcell v. Gonzalez, 2006) against altering election rules shortly before registration."
+        },
+        {
+          "type": "heading",
+          "text": "Putusan 70/PUU-XXII/2024: Daya Ikat Erga Omnes Ratio Decidendi atas Titik Hitung Usia Calon",
+          "textEn": "Decision No. 70/PUU-XXII/2024: Erga Omnes Binding Force of Ratio Decidendi on Candidate Age"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada hari yang sama, melalui Putusan Nomor 70/PUU-XXII/2024 yang dimohonkan oleh mahasiswa A. Fahrur Rozi dan Anthony Lee, Mahkamah menuntaskan dualisme penafsiran Pasal 7 ayat (2) huruf e UU 10/2016 mengenai kapan syarat usia minimum, 30 tahun untuk calon gubernur/wakil gubernur dan 25 tahun untuk calon bupati/wakil bupati serta walikota/wakil walikota, dihitung. Polemik ini mencuat setelah Putusan Mahkamah Agung Nomor 23 P/HUM/2024 dan Peraturan KPU Nomor 8 Tahun 2024 menggeser titik hitung dari saat penetapan pasangan calon (sebagaimana PKPU Nomor 9 Tahun 2020) menjadi saat pelantikan calon terpilih.",
+          "textEn": "Later that morning, in Decision No. 70/PUU-XXII/2024 petitioned by university students A. Fahrur Rozi and Anthony Lee, the Court resolved conflicting interpretations of Article 7(2)(e) of Law 10/2016 regarding when candidates must meet minimum age thresholds, 30 years for gubernatorial tickets and 25 years for regency or mayoral tickets. The controversy arose after Supreme Court Decision No. 23 P/HUM/2024 and General Elections Commission Regulation (PKPU) No. 8 of 2024 shifted the benchmark from the determination of candidate pairs (previously governed by PKPU No. 9 of 2020) to the post-election inauguration of winning candidates."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dari kacamata hukum acara konstitusi, konstruksi Putusan Nomor 70/PUU-XXII/2024 sangat menarik: amar putusannya berbunyi menolak permohonan para Pemohon, namun pertimbangan hukumnya (Paragraf [3.15] hingga [3.17]) justru mengunci pemaknaan yang dimohonkan. Melalui penafsiran historis (sejak UU 22/2014 hingga UU 10/2016), penafsiran sistematis atas urutan tahapan pencalonan dalam Pasal 5 ayat (3) UU 8/2015, Pasal 42 ayat (3) UU 10/2016, dan Lampiran II UU 12/2011, serta perbandingan dengan pemilu presiden dan legislatif, Mahkamah menegaskan bahwa Pasal 7 ayat (2) huruf e UU 10/2016 sudah terang-benderang (cetho welo-welo): seluruh syarat calon wajib terpenuhi pada proses pencalonan yang bermuara pada penetapan pasangan calon oleh KPU.",
+          "textEn": "From a constitutional procedural standpoint, Decision No. 70/PUU-XXII/2024 offers a textbook doctrinal lesson: while its dispositive verdict formally rejected the petitioners' request to append new statutory wording, its legal reasoning (Paragraphs [3.15] to [3.17]) authoritatively locked in the substantive rule they sought. Applying historical interpretation (from Law 22/2014 through Law 10/2016), systematic interpretation of candidacy stages under Article 5(3) of Law 8/2015, Article 42(3) of Law 10/2016, and Annex II of Law 12/2011, alongside comparative analysis of presidential and legislative elections, the Court held that Article 7(2)(e) is already unmistakably clear: all candidate qualifications must be satisfied during candidacy verification culminating in KPU's formal determination of candidate pairs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mahkamah menolak menambahkan frasa baru ke dalam teks pasal semata-mata agar Pasal 7 ayat (2) huruf e tidak berubah menjadi anomali dibandingkan syarat-syarat calon lainnya dalam rumpun Pasal 7 ayat (2) UU 10/2016. Lebih penting lagi, pada Sub-paragraf [3.16.4], Mahkamah menegaskan bahwa berdasarkan asas erga omnes, ratio decidendi putusan tersebut mengikat seluruh penyelenggara pemilu, kontestan, dan warga negara, bahkan memperingatkan bahwa pasangan calon yang tidak memenuhi batas usia saat penetapan calon berpotensi dinyatakan tidak sah oleh Mahkamah dalam sengketa hasil pemilihan.",
+          "textEn": "The Court declined to insert extra text into Article 7(2)(e) solely to avoid creating a textual anomaly that might imply other candidate qualifications in Article 7(2) need not be fulfilled by candidate determination. Crucially, in Sub-paragraph [3.16.4], the Court stressed that under the erga omnes principle, its ratio decidendi binds election administrators, contestants, and citizens alike, explicitly warning that any candidate failing to meet the minimum age upon formal candidate determination risked invalidation by the Court in subsequent election-result disputes."
+        },
+        {
+          "type": "heading",
+          "text": "Dampak terhadap Demokrasi Lokal dan Pencegahan Fenomena Kotak Kosong",
+          "textEn": "Impact on Local Democracy and Curbing Uncontested Ballots"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kombinasi Putusan Nomor 60/PUU-XXII/2024 dan Nomor 70/PUU-XXII/2024 menghadirkan koreksi ganda bagi kesehatan demokrasi lokal Indonesia. Di satu sisi, penurunan ambang batas pencalonan memangkas hegemoni koalisi borongan dan memperkecil peluang rekayasa kotak kosong di ratusan daerah. Di sisi lain, ketegasan mengenai daya ikat pertimbangan hukum Mahkamah sebagai penafsir akhir konstitusi memastikan bahwa aturan main kontestasi elektoral tegak di atas kepastian hukum yang setara bagi setiap warga negara.",
+          "textEn": "Taken together, Decisions No. 60/PUU-XXII/2024 and No. 70/PUU-XXII/2024 delivered a dual corrective for Indonesian local democracy. Lowering nomination thresholds dismantled oversized coalition monopolies and curbed engineered single-candidate ('empty-box') races across hundreds of regions, while affirming the binding force of the Court's ratio decidendi ensured that electoral competition rests on predictable, equal legal standards for all citizens."
+        }
+      ]
+    }
+  ]
 }

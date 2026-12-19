@@ -31,11 +31,15 @@ def main():
     parser = argparse.ArgumentParser(description='Tambah tulisan baru ke berita.json lalu build halaman statis.')
     parser.add_argument('--kind', required=True, choices=['nonfiksi', 'fiksi'], help='Wajib: nonfiksi atau fiksi')
     parser.add_argument('--category', required=True, help='Contoh: "Hukum Tata Negara", "Sejarah & Budaya Jawa", "Cerita Fiksi"')
+    parser.add_argument('--category-en', default='', help='Kategori dalam bahasa Inggris (opsional)')
     parser.add_argument('--title', required=True, help='Judul tulisan')
+    parser.add_argument('--title-en', default='', help='Judul tulisan dalam bahasa Inggris (opsional)')
     parser.add_argument('--excerpt', required=True, help='Ringkasan 1-2 kalimat')
+    parser.add_argument('--excerpt-en', default='', help='Ringkasan dalam bahasa Inggris (opsional)')
     parser.add_argument('--slug', default='', help='Slug URL opsional (otomatis dari judul jika dikosongkan)')
     parser.add_argument('--date', default=date.today().isoformat(), help='Tanggal terbit YYYY-MM-DD')
     parser.add_argument('--body', nargs='+', required=True, help='Satu atau beberapa paragraf isi tulisan')
+    parser.add_argument('--body-en', nargs='*', default=None, help='Paragraf bahasa Inggris sejajar dengan --body (opsional)')
     args = parser.parse_args()
 
     berita_path = ROOT / 'berita.json'
@@ -54,6 +58,14 @@ def main():
         'excerpt': args.excerpt.strip(),
         'paragraphs': [p.strip() for p in args.body if p.strip()],
     }
+    if args.category_en.strip():
+        entry['categoryEn'] = args.category_en.strip()
+    if args.title_en.strip():
+        entry['titleEn'] = args.title_en.strip()
+    if args.excerpt_en.strip():
+        entry['excerptEn'] = args.excerpt_en.strip()
+    if args.body_en:
+        entry['paragraphsEn'] = [p.strip() for p in args.body_en if p.strip()]
     data.setdefault('items', []).insert(0, entry)
     data['updatedAt'] = date.today().isoformat()
     berita_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
