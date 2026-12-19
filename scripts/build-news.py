@@ -254,31 +254,22 @@ def build(root=ROOT):
 
     items = normalized_items
 
+    # The homepage only shows a news block when there is something to show.
     if items:
         home_body = (
-            f'                <div class="news-list reveal">{render_entries(items[:5], "artikel/", in_artikel_dir=False)}</div>\n'
-            '                <div class="news-bottom reveal"><a href="artikel/" data-id="Lihat semua berita &amp; tulisan" data-en="View all news &amp; writing">Lihat semua berita &amp; tulisan</a></div>'
+            f'                <div class="news-list">{render_entries(items[:5], "artikel/", in_artikel_dir=False)}</div>\n'
+            '                <div class="news-bottom"><a href="artikel/" data-id="Semua tulisan" data-en="All posts">Semua tulisan</a></div>'
         )
-    else:
-        home_body = '''                <div class="news-empty-state reveal">
-                    <p class="news-empty-label" data-id="Arsip Pribadi" data-en="Personal Archive">Arsip Pribadi</p>
-                    <h3 data-id="Belum ada berita atau tulisan yang diterbitkan." data-en="No personal news or writing has been published yet.">Belum ada berita atau tulisan yang diterbitkan.</h3>
-                    <p data-id="Kabar kegiatan, pembaruan karya, dan tulisan pribadi akan dimuat di sini setelah diterbitkan." data-en="Personal updates, new releases, and original writing will appear here once published.">Kabar kegiatan, pembaruan karya, dan tulisan pribadi akan dimuat di sini setelah diterbitkan.</p>
-                    <div class="news-empty-actions"><a href="artikel/" data-id="Buka halaman arsip" data-en="View archive">Buka halaman arsip</a></div>
-                </div>'''
-
-    section = f'''<!-- NEWS-SECTION:START -->
-        <section id="articles" class="section editorial-section" aria-labelledby="news-heading">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag" data-id="Bagian III &bull; Berita &amp; Tulisan" data-en="Section III &bull; News &amp; Writing">Bagian III &bull; Berita &amp; Tulisan</span>
-                    <h2 id="news-heading" class="section-title" data-id="Berita &amp; Tulisan Pribadi" data-en="Personal News &amp; Writing">Berita &amp; Tulisan Pribadi</h2>
-                    <p class="section-desc" data-id="Ruang kabar pribadi, catatan kegiatan, dan tulisan asli Khohar Muhamad Fatahurrohman." data-en="Personal updates, activity notes, and original writing by Khohar Muhamad Fatahurrohman.">Ruang kabar pribadi, catatan kegiatan, dan tulisan asli Khohar Muhamad Fatahurrohman.</p>
-                </div>
+        section = f'''<!-- NEWS-SECTION:START -->
+        <section id="articles" class="block wrap" aria-labelledby="news-heading">
+            <h2 id="news-heading" data-id="Tulisan" data-en="Writing">Tulisan</h2>
+            <div class="block-body">
 {home_body}
             </div>
         </section>
         <!-- NEWS-SECTION:END -->'''
+    else:
+        section = '<!-- NEWS-SECTION:START -->\n        <!-- NEWS-SECTION:END -->'
 
     index_path = root / 'index.html'
     index_html = index_path.read_text(encoding='utf-8')
