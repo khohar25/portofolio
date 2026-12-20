@@ -387,11 +387,13 @@ html, body {
 }
 
 @media (max-width: 859px) {
-  .fb-topbar { padding: .45rem .6rem; gap: .4rem; }
-  .fb-bottombar { padding: .45rem .6rem; gap: .4rem; }
+  .fb-topbar { padding: .45rem .55rem; gap: .35rem; }
+  .fb-bottombar { padding: .45rem .55rem; gap: .35rem; }
   .fb-title { display: none; }
   .fb-book-page-note { display: none; }
   .fb-stage-wrap { padding: .6rem .5rem; }
   .fb-side-arrow { display: none; }
-  .fb-btn { padding: .28rem .55rem; font-size: .76rem; }
+  .fb-btn { padding: .28rem .52rem; font-size: .75rem; min-height: 2rem; }
+  .fb-zoom-label,
+  #fb-fullscreen { display: none; }
 }
