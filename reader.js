@@ -320,8 +320,12 @@ function openChapterReader(book, manifest = null) {
   const folioBookTitle = $('folio-book-title');
   const folioChapterTitle = $('folio-chapter-title');
   const folioBottom = $('book-folio-bottom');
+  const folioPageLeft = $('folio-page-left');
   const folioPageNumber = $('folio-page-number');
+  const folioPageRight = $('folio-page-right');
   const pageBadge = $('ebook-page-badge');
+  const ebookViewport = $('ebook-viewport');
+  const ebookColumns = $('ebook-columns');
   const prose = $('chapter-prose');
   const prev = $('chapter-prev');
   const next = $('chapter-next');
@@ -349,67 +353,24 @@ function openChapterReader(book, manifest = null) {
   }
 
   const totalBookPages = Number(manifest?.totalPages || 0);
-  const hasRealPagination = totalBookPages > 0 && chapters.every((c) => Number.isFinite(c.pageStart) && Number.isFinite(c.pageEnd));
+  const hasPrintRanges = totalBookPages > 0 && chapters.every((c) => Number.isFinite(c.pageStart) && Number.isFinite(c.pageEnd));
 
-  function blockWeight(blk) {
-    if (blk.t === 'fig') return 560;
-    if (blk.t === 'hr') return 80;
-    if (blk.t === 'doc') {
-      const len = (blk.lines || []).reduce((acc, l) => acc + (l.x ? l.x.length : (l.r || []).reduce((a, s) => a + s[0].length, 0)), 0);
-      return Math.max(220, len + 120);
-    }
-    const len = blk.x ? blk.x.length : (blk.r || []).reduce((a, s) => a + s[0].length, 0);
-    return Math.max(90, len + 45);
-  }
-
-  const chapterPagesCache = new Map();
-  function getChapterPages(chIdx) {
-    if (chapterPagesCache.has(chIdx)) return chapterPagesCache.get(chIdx);
-    const ch = chapters[chIdx];
-    const blocks = Array.isArray(ch.blocks) ? ch.blocks : [];
-    if (!hasRealPagination || !blocks.length) {
-      const single = [{ pageNum: ch.pageStart || (chIdx + 1), blocks }];
-      chapterPagesCache.set(chIdx, single);
-      return single;
-    }
-    const count = Math.max(1, ch.pageEnd - ch.pageStart + 1);
-    const totalWeight = blocks.reduce((acc, b) => acc + blockWeight(b), 0);
-    // First page holds chapter heading (~320 weight), so slightly less prose
-    const pages = [];
-    let cursor = 0;
-    let remainingWeight = totalWeight;
-    for (let p = 0; p < count; p++) {
-      const pagesLeft = count - p;
-      const blocksLeft = blocks.length - cursor;
-      if (pagesLeft === 1 || blocksLeft <= 1) {
-        pages.push({ pageNum: ch.pageStart + p, blocks: blocks.slice(cursor) });
-        cursor = blocks.length;
-        break;
-      }
-      const target = (remainingWeight / pagesLeft) * (p === 0 ? 0.84 : 1.0);
-      const slice = [];
-      let w = 0;
-      const maxTake = blocks.length - cursor - (pagesLeft - 1);
-      while (slice.length < maxTake) {
-        const blk = blocks[cursor];
-        const bw = blockWeight(blk);
-        if (slice.length > 0 && w + bw > target * 1.18) break;
-        slice.push(blk);
-        w += bw;
-        cursor += 1;
-        remainingWeight -= bw;
-        if (w >= target) break;
-      }
-      pages.push({ pageNum: ch.pageStart + p, blocks: slice });
-    }
-    chapterPagesCache.set(chIdx, pages);
-    return pages;
-  }
+  // Dynamic viewport-fitted pagination state
+  const layout = {
+    isSpread: false,
+    colW: 600,
+    colGap: 48,
+    stride: 648,
+    totalCols: 1,
+    totalScreens: 1,
+    screen: 0,
+  };
 
   chapterStorageKey = `khohar-chapter-pos:${book.slug}`;
   const params = new URLSearchParams(location.search);
   const requestedBab = params.get('bab');
   const requestedHal = Number(params.get('hal'));
+  let initialRatio = 0;
 
   try {
     const rawPos = localStorage.getItem(chapterStorageKey);
@@ -417,8 +378,7 @@ function openChapterReader(book, manifest = null) {
       const parsed = JSON.parse(rawPos);
       if (Number.isFinite(parsed?.c) && parsed.c >= 0 && parsed.c < chapters.length) {
         state.chapter = parsed.c;
-        const maxP = getChapterPages(state.chapter).length - 1;
-        state.pageInChapter = Math.max(0, Math.min(maxP, Number(parsed?.p) || 0));
+        if (Number.isFinite(parsed?.r)) initialRatio = Math.max(0, Math.min(1, parsed.r));
       }
     } else {
       const legacyChapter = Number(localStorage.getItem(`khohar-chapter:${book.slug}`));
@@ -427,28 +387,30 @@ function openChapterReader(book, manifest = null) {
       }
     }
     const savedFont = Number(localStorage.getItem('khohar-reader-font'));
-    if (savedFont >= 0.95 && savedFont <= 1.5) state.fontRem = savedFont;
+    if (savedFont >= 0.92 && savedFont <= 1.45) state.fontRem = savedFont;
     state.warmPaper = localStorage.getItem('khohar-reader-paper') === 'warm';
   } catch { /* Optional */ }
 
   if (requestedBab) {
     const byId = chapters.findIndex((c) => c.id === requestedBab || c.id === `bab-${requestedBab}`);
     const byNum = Number(requestedBab);
-    if (byId >= 0) { state.chapter = byId; state.pageInChapter = 0; }
-    else if (Number.isFinite(byNum) && byNum >= 1 && byNum <= chapters.length) { state.chapter = byNum - 1; state.pageInChapter = 0; }
-  } else if (hasRealPagination && Number.isFinite(requestedHal) && requestedHal >= 1) {
+    if (byId >= 0) { state.chapter = byId; initialRatio = 0; }
+    else if (Number.isFinite(byNum) && byNum >= 1 && byNum <= chapters.length) { state.chapter = byNum - 1; initialRatio = 0; }
+  } else if (hasPrintRanges && Number.isFinite(requestedHal) && requestedHal >= 1) {
     const idx = chapters.findIndex((c) => requestedHal >= c.pageStart && requestedHal <= c.pageEnd);
     if (idx >= 0) {
       state.chapter = idx;
-      state.pageInChapter = Math.max(0, Math.min(getChapterPages(idx).length - 1, requestedHal - chapters[idx].pageStart));
+      const span = Math.max(1, chapters[idx].pageEnd - chapters[idx].pageStart);
+      initialRatio = Math.max(0, Math.min(1, (requestedHal - chapters[idx].pageStart) / span));
     }
   }
 
-  const applyFont = () => {
+  const applyFont = (reflow = false) => {
     paper.style.setProperty('--chapter-size', `${state.fontRem.toFixed(2)}rem`);
     try { localStorage.setItem('khohar-reader-font', String(state.fontRem)); } catch { /* Optional */ }
+    if (reflow) reflowColumns(true);
   };
-  applyFont();
+  applyFont(false);
 
   const applyPaperTone = () => {
     section.dataset.paper = state.warmPaper ? 'warm' : 'default';
@@ -490,12 +452,12 @@ function openChapterReader(book, manifest = null) {
 
   if (tocMeta && manifest) {
     const wordsFmt = Number(manifest.totalWords || 0).toLocaleString('id-ID');
-    const idMeta = hasRealPagination
+    const idMeta = hasPrintRanges
       ? `${totalBookPages} halaman · ${manifest.totalChapters} bab · ${manifest.totalIllustrations} ilustrasi · ${wordsFmt} kata`
       : (manifest.totalIllustrations
         ? `${manifest.totalChapters} bab · ${manifest.totalIllustrations} ilustrasi · ${wordsFmt} kata`
         : `${manifest.totalChapters} bab · ${wordsFmt} kata`);
-    const enMeta = hasRealPagination
+    const enMeta = hasPrintRanges
       ? `${totalBookPages} pages · ${manifest.totalChapters} chapters · ${manifest.totalIllustrations} illustrations · ${wordsFmt} words`
       : english(idMeta);
     write(tocMeta, idMeta, enMeta);
@@ -525,7 +487,7 @@ function openChapterReader(book, manifest = null) {
         label.className = 'toc-item-label';
         label.textContent = ch.tocTitle || ch.title || `Bab ${idx + 1}`;
         btn.appendChild(label);
-        if (hasRealPagination && ch.pageStart) {
+        if (hasPrintRanges && ch.pageStart) {
           const pg = document.createElement('span');
           pg.className = 'toc-item-meta';
           write(pg, `Hal. ${ch.pageStart}`, `p. ${ch.pageStart}`);
@@ -537,7 +499,7 @@ function openChapterReader(book, manifest = null) {
           btn.appendChild(mins);
         }
         btn.addEventListener('click', () => {
-          turnToPosition(idx, 0, true);
+          turnToChapter(idx, 0, true);
           setTocOpen(false);
         });
         li.appendChild(btn);
@@ -562,59 +524,151 @@ function openChapterReader(book, manifest = null) {
     section.scrollIntoView({ behavior: 'smooth' });
   });
 
-  function updateReadingBar() {
-    if (!progressBar) return;
-    if (hasRealPagination) {
-      const pages = getChapterPages(state.chapter);
-      const curPage = pages[state.pageInChapter]?.pageNum || chapters[state.chapter].pageStart || 1;
-      const pct = Math.min(100, Math.max(1, (curPage / totalBookPages) * 100));
-      progressBar.style.width = `${pct.toFixed(1)}%`;
-      return;
+  function currentPrintPages() {
+    const ch = chapters[state.chapter];
+    if (!hasPrintRanges) {
+      const left = layout.isSpread ? layout.screen * 2 + 1 : layout.screen + 1;
+      const right = layout.isSpread ? Math.min(layout.totalCols, left + 1) : left;
+      return { left, right, total: layout.totalCols };
     }
-    const base = ((state.chapter) / Math.max(1, chapters.length)) * 100;
-    const rect = paper.getBoundingClientRect();
-    const viewH = window.innerHeight || 800;
-    const totalScroll = Math.max(1, rect.height - viewH * 0.55);
-    const scrolled = Math.min(totalScroll, Math.max(0, -rect.top + viewH * 0.2));
-    const within = (scrolled / totalScroll) * (100 / Math.max(1, chapters.length));
-    progressBar.style.width = `${Math.min(100, Math.max(2, base + within)).toFixed(1)}%`;
+    const span = Math.max(0, ch.pageEnd - ch.pageStart);
+    const ratio = layout.totalScreens > 1 ? layout.screen / (layout.totalScreens - 1) : 0;
+    const left = Math.min(ch.pageEnd, Math.round(ch.pageStart + ratio * span));
+    const right = layout.isSpread && left < ch.pageEnd ? left + 1 : left;
+    return { left, right, total: totalBookPages };
   }
-  window.addEventListener('scroll', updateReadingBar, { passive: true });
 
-  function renderChapter(index, scrollUp = false, pageIndex = 0) {
+  function syncScreenUI() {
+    const ch = chapters[state.chapter];
+    const isFirstScreenOfBook = state.chapter === 0 && layout.screen <= 0;
+    const isLastScreenOfBook = state.chapter === chapters.length - 1 && layout.screen >= layout.totalScreens - 1;
+    const { left, right, total } = currentPrintPages();
+
+    if (ebookColumns) {
+      ebookColumns.style.transform = `translate3d(-${layout.screen * layout.stride}px, 0, 0)`;
+    }
+
+    // Progress bar across whole book
+    if (progressBar) {
+      const pct = hasPrintRanges
+        ? Math.min(100, Math.max(1, (right / totalBookPages) * 100))
+        : Math.min(100, Math.max(2, (((state.chapter + ((layout.screen + 1) / Math.max(1, layout.totalScreens))) / chapters.length) * 100)));
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    // Folio numbers (2-page spread vs 1-page mobile)
+    if (folioBottom) {
+      if (layout.isSpread && right > left) {
+        if (folioPageLeft) write(folioPageLeft, `Hal. ${left}`, `p. ${left}`);
+        if (folioPageRight) write(folioPageRight, `Hal. ${right}`, `p. ${right}`);
+        if (folioPageNumber) write(folioPageNumber, `Layar ${layout.screen + 1} / ${layout.totalScreens}`, `Spread ${layout.screen + 1} / ${layout.totalScreens}`);
+      } else {
+        if (folioPageLeft) folioPageLeft.textContent = '';
+        if (folioPageRight) folioPageRight.textContent = '';
+        if (folioPageNumber) write(folioPageNumber, `Halaman ${left} dari ${total}`, `Page ${left} of ${total}`);
+      }
+      folioBottom.hidden = false;
+    }
+
+    if (pageBadge) {
+      const idBadge = layout.isSpread && right > left ? `Hal. ${left}-${right} / ${total}` : `Hal. ${left} / ${total}`;
+      const enBadge = layout.isSpread && right > left ? `pp. ${left}-${right} / ${total}` : `p. ${left} / ${total}`;
+      write(pageBadge, idBadge, enBadge);
+      pageBadge.hidden = false;
+    }
+
+    prev.disabled = isFirstScreenOfBook;
+    next.disabled = isLastScreenOfBook;
+
+    if (prevTitle) {
+      if (isFirstScreenOfBook) {
+        write(prevTitle, 'Awal buku');
+      } else if (layout.screen > 0) {
+        write(prevTitle, `Halaman sebelumnya`, `Previous page`);
+      } else {
+        const prevCh = chapters[state.chapter - 1];
+        prevTitle.textContent = prevCh.tocTitle || prevCh.title || '';
+      }
+    }
+    if (nextTitle) {
+      if (isLastScreenOfBook) {
+        write(nextTitle, 'Akhir buku');
+      } else if (layout.screen < layout.totalScreens - 1) {
+        write(nextTitle, `Halaman berikutnya`, `Next page`);
+      } else {
+        const nextCh = chapters[state.chapter + 1];
+        nextTitle.textContent = nextCh.tocTitle || nextCh.title || '';
+      }
+    }
+
+    const idProg = `Bab ${state.chapter + 1}/${chapters.length} · Layar ${layout.screen + 1}/${layout.totalScreens}`;
+    const enProg = `Ch. ${state.chapter + 1}/${chapters.length} · Page ${layout.screen + 1}/${layout.totalScreens}`;
+    write(progress, idProg, enProg);
+
+    const ratio = layout.totalScreens > 1 ? layout.screen / (layout.totalScreens - 1) : 0;
+    try { localStorage.setItem(chapterStorageKey, JSON.stringify({ c: state.chapter, r: Number(ratio.toFixed(4)) })); } catch { /* Optional */ }
+  }
+
+  function reflowColumns(preserveRatio = true, targetRatio = null, snapToEnd = false) {
+    if (!ebookViewport || !ebookColumns) return;
+    const prevRatio = layout.totalScreens > 1 ? layout.screen / (layout.totalScreens - 1) : 0;
+    const vpW = Math.max(260, Math.floor(ebookViewport.clientWidth));
+    const vpH = Math.max(320, Math.floor(ebookViewport.clientHeight));
+
+    const isSpread = vpW >= 820;
+    const colGap = isSpread ? 56 : 32;
+    const colW = isSpread ? Math.floor((vpW - colGap) / 2) : vpW;
+    const exactWidth = isSpread ? (2 * colW + colGap) : colW;
+
+    layout.isSpread = isSpread;
+    layout.colGap = colGap;
+    layout.colW = colW;
+    layout.stride = isSpread ? 2 * (colW + colGap) : (colW + colGap);
+
+    paper.classList.toggle('is-spread', isSpread);
+    paper.style.setProperty('--ebook-col-gap', `${colGap}px`);
+    paper.style.setProperty('--ebook-col-w', `${colW}px`);
+    paper.style.setProperty('--ebook-fig-max-h', `${Math.max(145, Math.floor(vpH * 0.42))}px`);
+
+    ebookColumns.classList.add('no-transition');
+    ebookColumns.style.width = `${exactWidth}px`;
+    ebookColumns.style.transform = 'translate3d(0, 0, 0)';
+    void ebookColumns.offsetWidth;
+
+    const totalCols = Math.max(1, Math.round((ebookColumns.scrollWidth + colGap) / (colW + colGap)));
+    layout.totalCols = totalCols;
+    layout.totalScreens = isSpread ? Math.max(1, Math.ceil(totalCols / 2)) : totalCols;
+
+    if (snapToEnd) {
+      layout.screen = layout.totalScreens - 1;
+    } else if (targetRatio !== null) {
+      layout.screen = Math.max(0, Math.min(layout.totalScreens - 1, Math.round(targetRatio * (layout.totalScreens - 1))));
+    } else if (preserveRatio) {
+      layout.screen = Math.max(0, Math.min(layout.totalScreens - 1, Math.round(prevRatio * (layout.totalScreens - 1))));
+    } else {
+      layout.screen = Math.max(0, Math.min(layout.totalScreens - 1, layout.screen));
+    }
+
+    syncScreenUI();
+    requestAnimationFrame(() => ebookColumns.classList.remove('no-transition'));
+  }
+
+  function renderChapter(index, targetRatio = 0, snapToEnd = false) {
     state.chapter = Math.max(0, Math.min(chapters.length - 1, index));
     const ch = chapters[state.chapter];
-    const pages = getChapterPages(state.chapter);
-    state.pageInChapter = Math.max(0, Math.min(pages.length - 1, pageIndex));
-    const currentPageObj = pages[state.pageInChapter];
-    const currentPageNum = currentPageObj?.pageNum || ch.pageStart || (state.chapter + 1);
-    const isFirstPageOfChapter = state.pageInChapter === 0;
-    const isLastPageOfBook = state.chapter === chapters.length - 1 && state.pageInChapter === pages.length - 1;
-    const isFirstPageOfBook = state.chapter === 0 && state.pageInChapter === 0;
-
     select.value = String(state.chapter);
 
-    // Highlight active TOC item
     tocButtons.forEach((btn) => {
       const active = Number(btn.dataset.index) === state.chapter;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'true' : 'false');
     });
 
-    // Running book folio header on pages 2+ of a chapter
-    if (folioTop) {
-      if (hasRealPagination && !isFirstPageOfChapter) {
-        if (folioBookTitle) folioBookTitle.textContent = book.title;
-        if (folioChapterTitle) folioChapterTitle.textContent = ch.tocTitle || ch.title || '';
-        folioTop.hidden = false;
-      } else {
-        folioTop.hidden = true;
-      }
-    }
+    if (folioBookTitle) folioBookTitle.textContent = book.title;
+    if (folioChapterTitle) folioChapterTitle.textContent = ch.tocTitle || ch.title || '';
 
-    // Frontmatter on chapter 0, page 0 (epigraph if present)
     if (frontmatter) {
-      if (isFirstPageOfBook && manifest?.epigraph?.quote) {
+      if (state.chapter === 0 && manifest?.epigraph?.quote) {
         frontmatter.innerHTML = '';
         const bq = document.createElement('blockquote');
         bq.className = 'ebook-epigraph';
@@ -634,9 +688,8 @@ function openChapterReader(book, manifest = null) {
       }
     }
 
-    // Part / Babak banner only on first page of chapter
     if (partBanner) {
-      if (isFirstPageOfChapter && ch.part && (ch.part.label || ch.part.title)) {
+      if (ch.part && (ch.part.label || ch.part.title)) {
         partBanner.innerHTML = '';
         if (ch.part.label) {
           const lbl = document.createElement('span');
@@ -657,21 +710,22 @@ function openChapterReader(book, manifest = null) {
       }
     }
 
-    if (chapterHeader) chapterHeader.hidden = hasRealPagination && !isFirstPageOfChapter;
+    if (chapterHeader) chapterHeader.hidden = false;
 
-    const rangeId = hasRealPagination ? ` · Hal. ${ch.pageStart}–${ch.pageEnd}` : '';
-    const rangeEn = hasRealPagination ? ` · pp. ${ch.pageStart}–${ch.pageEnd}` : '';
+    const rangeId = hasPrintRanges ? ` · Hal. ${ch.pageStart}-${ch.pageEnd}` : '';
+    const rangeEn = hasPrintRanges ? ` · pp. ${ch.pageStart}-${ch.pageEnd}` : '';
     const kickerId = ch.kicker
-      ? (ch.readMinutes ? `${ch.kicker}${rangeId.replace('–', '-')} · ${ch.readMinutes} mnt baca` : `${ch.kicker}${rangeId.replace('–', '-')}`)
+      ? (ch.readMinutes ? `${ch.kicker}${rangeId} · ${ch.readMinutes} mnt baca` : `${ch.kicker}${rangeId}`)
       : `Bab ${state.chapter + 1} dari ${chapters.length}`;
     const kickerEn = ch.kicker
-      ? (ch.readMinutes ? `${ch.kicker}${rangeEn.replace('–', '-')} · ${ch.readMinutes} min read` : `${ch.kicker}${rangeEn.replace('–', '-')}`)
+      ? (ch.readMinutes ? `${ch.kicker}${rangeEn} · ${ch.readMinutes} min read` : `${ch.kicker}${rangeEn}`)
       : `Chapter ${state.chapter + 1} of ${chapters.length}`;
     write(kicker, kickerId, kickerEn);
     heading.textContent = ch.title || `Bab ${state.chapter + 1}`;
 
     prose.innerHTML = '';
-    const activeBlocks = currentPageObj?.blocks || [];
+    const activeBlocks = Array.isArray(ch.blocks) ? ch.blocks : [];
+    const pendingImgs = [];
     if (activeBlocks.length) {
       const frag = document.createDocumentFragment();
       for (const blk of activeBlocks) {
@@ -707,9 +761,10 @@ function openChapterReader(book, manifest = null) {
           img.alt = blk.alt || blk.cap || '';
           if (blk.w) img.width = blk.w;
           if (blk.h) img.height = blk.h;
-          img.loading = 'lazy';
+          img.loading = 'eager';
           img.decoding = 'async';
           img.draggable = false;
+          if (!img.complete) pendingImgs.push(img);
           btn.appendChild(img);
           const figWm = document.createElement('div');
           figWm.className = 'ebook-wm-layer ebook-wm-figure';
@@ -737,9 +792,8 @@ function openChapterReader(book, manifest = null) {
       });
     }
 
-    // Disclaimer on very first and very last page of book
     if (disclaimerEl) {
-      if (manifest?.disclaimer && (isFirstPageOfBook || isLastPageOfBook)) {
+      if (manifest?.disclaimer && (state.chapter === 0 || state.chapter === chapters.length - 1)) {
         disclaimerEl.innerHTML = '';
         const strong = document.createElement('strong');
         write(strong, 'Catatan Fiksi');
@@ -753,70 +807,34 @@ function openChapterReader(book, manifest = null) {
       }
     }
 
-    // Book folio page number at bottom of paper + toolbar badge
-    if (folioBottom && folioPageNumber && hasRealPagination) {
-      write(folioPageNumber, `Halaman ${currentPageNum} dari ${totalBookPages}`, `Page ${currentPageNum} of ${totalBookPages}`);
-      folioBottom.hidden = false;
-    } else if (folioBottom) {
-      folioBottom.hidden = true;
-    }
-    if (pageBadge && hasRealPagination) {
-      write(pageBadge, `Hal. ${currentPageNum} / ${totalBookPages}`, `p. ${currentPageNum} / ${totalBookPages}`);
-      pageBadge.hidden = false;
-    }
-
-    prev.disabled = isFirstPageOfBook;
-    next.disabled = isLastPageOfBook;
-    if (prevTitle) {
-      if (isFirstPageOfBook) {
-        write(prevTitle, 'Awal buku');
-      } else if (hasRealPagination && state.pageInChapter > 0) {
-        const prevPg = pages[state.pageInChapter - 1].pageNum;
-        write(prevTitle, `Halaman ${prevPg}`, `Page ${prevPg}`);
-      } else {
-        const prevCh = chapters[state.chapter - 1];
-        const prevPg = prevCh.pageEnd || '';
-        prevTitle.textContent = prevPg ? `${prevCh.kicker} · Hal. ${prevPg}` : (prevCh.tocTitle || prevCh.title || '');
-      }
-    }
-    if (nextTitle) {
-      if (isLastPageOfBook) {
-        write(nextTitle, 'Akhir buku');
-      } else if (hasRealPagination && state.pageInChapter < pages.length - 1) {
-        const nextPg = pages[state.pageInChapter + 1].pageNum;
-        write(nextTitle, `Halaman ${nextPg}`, `Page ${nextPg}`);
-      } else {
-        const nextCh = chapters[state.chapter + 1];
-        const nextPg = nextCh.pageStart || '';
-        nextTitle.textContent = nextPg ? `${nextCh.kicker} · Hal. ${nextPg}` : (nextCh.tocTitle || nextCh.title || '');
-      }
-    }
-
-    if (hasRealPagination) {
-      write(progress, `Hal. ${currentPageNum} dari ${totalBookPages} · Bab ${state.chapter + 1}/${chapters.length}`, `Page ${currentPageNum} of ${totalBookPages} · Ch. ${state.chapter + 1}/${chapters.length}`);
-    } else {
-      write(progress, `Bab ${state.chapter + 1} dari ${chapters.length}`);
-    }
-    try { localStorage.setItem(chapterStorageKey, JSON.stringify({ c: state.chapter, p: state.pageInChapter })); } catch { /* Optional */ }
     if (typeof protection !== 'undefined') protection.applyWatermarks();
-    updateReadingBar();
-    if (scrollUp) section.scrollIntoView({ behavior: 'smooth' });
+    reflowColumns(false, targetRatio, snapToEnd);
+
+    if (pendingImgs.length) {
+      let settled = 0;
+      const onImgDone = () => {
+        settled += 1;
+        if (settled === pendingImgs.length) reflowColumns(true);
+      };
+      pendingImgs.forEach((im) => {
+        im.addEventListener('load', onImgDone, { once: true });
+        im.addEventListener('error', onImgDone, { once: true });
+      });
+    }
   }
 
   let isTurning = false;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const turnClasses = ['is-turning-out-next', 'is-turning-in-next', 'is-turning-out-prev', 'is-turning-in-prev'];
 
-  function turnToPosition(targetChapter, targetPage = 0, scrollUp = true) {
+  function turnToChapter(targetChapter, targetRatio = 0, scrollIntoView = false, snapToEnd = false) {
     const c = Math.max(0, Math.min(chapters.length - 1, targetChapter));
-    const maxP = getChapterPages(c).length - 1;
-    const p = Math.max(0, Math.min(maxP, targetPage));
-    if ((c === state.chapter && p === state.pageInChapter) || isTurning) return;
-    const isForward = c > state.chapter || (c === state.chapter && p > state.pageInChapter);
-    const dir = isForward ? 'next' : 'prev';
+    if (isTurning) return;
+    const dir = c >= state.chapter ? 'next' : 'prev';
 
-    if (reducedMotion) {
-      renderChapter(c, scrollUp, p);
+    if (reducedMotion || c === state.chapter) {
+      renderChapter(c, targetRatio, snapToEnd);
+      if (scrollIntoView) section.scrollIntoView({ behavior: 'smooth' });
       return;
     }
 
@@ -826,10 +844,11 @@ function openChapterReader(book, manifest = null) {
     paper.classList.add(`is-turning-out-${dir}`);
 
     setTimeout(() => {
-      renderChapter(c, scrollUp, p);
+      renderChapter(c, targetRatio, snapToEnd);
       paper.classList.remove(...turnClasses);
       void paper.offsetWidth;
       paper.classList.add(`is-turning-in-${dir}`);
+      if (scrollIntoView) section.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => {
         paper.classList.remove(...turnClasses);
         isTurning = false;
@@ -837,37 +856,38 @@ function openChapterReader(book, manifest = null) {
     }, 190);
   }
 
-  function stepPage(delta) {
-    const pages = getChapterPages(state.chapter);
+  function stepScreen(delta) {
+    if (isTurning) return;
     if (delta > 0) {
-      if (state.pageInChapter < pages.length - 1) {
-        turnToPosition(state.chapter, state.pageInChapter + 1, true);
+      if (layout.screen < layout.totalScreens - 1) {
+        layout.screen += 1;
+        syncScreenUI();
       } else if (state.chapter < chapters.length - 1) {
-        turnToPosition(state.chapter + 1, 0, true);
+        turnToChapter(state.chapter + 1, 0, false, false);
       }
     } else if (delta < 0) {
-      if (state.pageInChapter > 0) {
-        turnToPosition(state.chapter, state.pageInChapter - 1, true);
+      if (layout.screen > 0) {
+        layout.screen -= 1;
+        syncScreenUI();
       } else if (state.chapter > 0) {
-        const prevPages = getChapterPages(state.chapter - 1);
-        turnToPosition(state.chapter - 1, prevPages.length - 1, true);
+        turnToChapter(state.chapter - 1, 1, false, true);
       }
     }
   }
 
-  select.addEventListener('change', () => turnToPosition(Number(select.value), 0, true));
-  prev.addEventListener('click', () => stepPage(-1));
-  next.addEventListener('click', () => stepPage(1));
+  select.addEventListener('change', () => turnToChapter(Number(select.value), 0, false));
+  prev.addEventListener('click', () => stepScreen(-1));
+  next.addEventListener('click', () => stepScreen(1));
 
-  // Click outer left/right edge of the book paper to turn pages like a physical book
+  // Click left/right edge of the open book to turn pages
   paper.addEventListener('click', (e) => {
     if (e.target.closest('button, a, figure, img')) return;
     const rect = paper.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
-    if (relX <= 0.12) {
-      stepPage(-1);
-    } else if (relX >= 0.88) {
-      stepPage(1);
+    if (relX <= 0.18) {
+      stepScreen(-1);
+    } else if (relX >= 0.82) {
+      stepScreen(1);
     }
   });
 
@@ -883,15 +903,25 @@ function openChapterReader(book, manifest = null) {
     if (!e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0) stepPage(1);
-      else if (dx > 0) stepPage(-1);
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) stepScreen(1);
+      else if (dx > 0) stepScreen(-1);
     }
   }, { passive: true });
 
-  $('font-smaller')?.addEventListener('click', () => { state.fontRem = Math.max(0.95, state.fontRem - 0.08); applyFont(); });
-  $('font-reset')?.addEventListener('click', () => { state.fontRem = 1.15; applyFont(); });
-  $('font-larger')?.addEventListener('click', () => { state.fontRem = Math.min(1.45, state.fontRem + 0.08); applyFont(); });
+  // Automatic reflow when desktop/mobile screen resizes
+  let resizeTimer;
+  if (ebookViewport && typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => reflowColumns(true), 120);
+    });
+    ro.observe(ebookViewport);
+  }
+
+  $('font-smaller')?.addEventListener('click', () => { state.fontRem = Math.max(0.92, state.fontRem - 0.08); applyFont(true); });
+  $('font-reset')?.addEventListener('click', () => { state.fontRem = 1.08; applyFont(true); });
+  $('font-larger')?.addEventListener('click', () => { state.fontRem = Math.min(1.42, state.fontRem + 0.08); applyFont(true); });
   warmBtn?.addEventListener('click', () => { state.warmPaper = !state.warmPaper; applyPaperTone(); });
 
   function setEbookExpanded(expanded) {
@@ -899,6 +929,7 @@ function openChapterReader(book, manifest = null) {
     section.classList.toggle('is-expanded', expanded);
     document.body.classList.toggle('reader-open', expanded);
     if (fsBtn) write(fsBtn, expanded ? 'Keluar layar penuh' : 'Layar penuh');
+    setTimeout(() => reflowColumns(true), 80);
   }
   fsBtn?.addEventListener('click', async () => {
     if (state.ebookExpanded) { setEbookExpanded(false); return; }
@@ -909,6 +940,7 @@ function openChapterReader(book, manifest = null) {
   });
   document.addEventListener('fullscreenchange', () => {
     if (fsBtn) write(fsBtn, document.fullscreenElement === section ? 'Keluar layar penuh' : 'Layar penuh');
+    setTimeout(() => reflowColumns(true), 80);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
@@ -919,29 +951,29 @@ function openChapterReader(book, manifest = null) {
     if (section.hidden) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      stepPage(-1);
+      stepScreen(-1);
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      stepPage(1);
+      stepScreen(1);
     }
   });
 
   const protection = enableReaderProtection(book, section, paper);
-  renderChapter(state.chapter, false, state.pageInChapter);
-  protection.applyWatermarks();
   section.hidden = false;
+  renderChapter(state.chapter, initialRatio, false);
+  protection.applyWatermarks();
   if ($('start-chapter-reading')) $('start-chapter-reading').hidden = false;
   if (tocOpenTop) tocOpenTop.hidden = false;
   $('fizzo-link')?.classList.remove('primary');
 
   if (manifest) {
     const wordsFmt = Number(manifest.totalWords || 0).toLocaleString('id-ID');
-    const idSummary = hasRealPagination
+    const idSummary = hasPrintRanges
       ? `Edisi web lengkap (${totalBookPages} halaman, ${manifest.totalChapters} bab, ${manifest.totalIllustrations} ilustrasi, ${wordsFmt} kata). Posisi halaman tersimpan otomatis di peramban ini.`
       : (manifest.totalIllustrations
         ? `Edisi web lengkap (${manifest.totalChapters} bab, ${manifest.totalIllustrations} ilustrasi, ${wordsFmt} kata). Posisi baca tersimpan otomatis di peramban ini.`
         : `Edisi web lengkap (${manifest.totalChapters} bab, ${wordsFmt} kata). Posisi baca tersimpan otomatis di peramban ini.`);
-    const enSummary = hasRealPagination
+    const enSummary = hasPrintRanges
       ? `Complete web edition (${totalBookPages} pages, ${manifest.totalChapters} chapters, ${manifest.totalIllustrations} illustrations, ${wordsFmt} words). Page position is saved automatically in this browser.`
       : (manifest.totalIllustrations
         ? `Complete web edition (${manifest.totalChapters} chapters, ${manifest.totalIllustrations} illustrations, ${wordsFmt} words). Reading position is saved automatically in this browser.`
