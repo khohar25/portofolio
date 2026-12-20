@@ -1,5 +1,17 @@
 const $ = (id) => document.getElementById(id);
-const state = { pdf: null, page: 1, zoom: 'fit', text: false, expanded: false, render: null, queue: Promise.resolve(), chapter: 0, fontRem: 1.15 };
+const state = {
+  pdf: null,
+  page: 1,
+  zoom: 'fit',
+  text: false,
+  expanded: false,
+  ebookExpanded: false,
+  render: null,
+  queue: Promise.resolve(),
+  chapter: 0,
+  fontRem: 1.15,
+  warmPaper: false,
+};
 let storageKey;
 let chapterStorageKey;
 
@@ -8,11 +20,12 @@ const readerPhrases = {
   "Menyiapkan naskah": "Preparing the manuscript",
   "Memuat buku untuk dibaca di halaman ini.": "Loading the book for reading on this page.",
   "Tersedia untuk dibaca langsung di web": "Available to read directly on this site",
-  "Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.": "Web-exclusive edition. Read chapters directly in the reading room below.",
+  "Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.": "Web-exclusive edition. Read all chapters directly in the reading room below.",
   "Tersedia untuk dibaca": "Available to read",
   "Baca naskah langsung melalui pembaca di bawah ini.": "Read the manuscript using the reader below.",
   "Pembaca belum dapat dibuka": "The reader could not be opened",
   "Silakan coba lagi atau gunakan tautan Buka PDF.": "Please try again or use the Open PDF link.",
+  "Naskah e-book gagal dimuat. Silakan muat ulang halaman.": "The e-book manuscript could not be loaded. Please reload the page.",
   "Pilih buku": "Choose a book",
   "Buku tidak ditemukan": "Book not found",
   "Daftar karya": "Published works",
@@ -31,7 +44,14 @@ const readerPhrases = {
   "Halaman ini berupa gambar. Teks tidak tersedia.": "This page is an image. Text is not available.",
   "Halaman gagal ditampilkan. Coba halaman lain atau buka berkas PDF.": "This page could not be displayed. Try another page or open the PDF file.",
   "Keluar layar penuh": "Exit full screen",
-  "Layar penuh": "Full screen"
+  "Layar penuh": "Full screen",
+  "Kertas Hangat": "Warm Paper",
+  "Kertas Standar": "Standard Paper",
+  "Awal buku": "Start of book",
+  "Akhir buku": "End of book",
+  "Catatan Fiksi": "Fiction Notice",
+  "Konten buku dilindungi hak cipta · khoharrohman.my.id": "Book content is copyright protected · khoharrohman.my.id",
+  "Tangkapan layar dan cetak dinonaktifkan untuk melindungi karya.": "Screenshots and printing are restricted to protect this work."
 };
 
 function english(text) {
@@ -42,6 +62,10 @@ function english(text) {
   if (match) return `Page ${match[1]} of ${match[2]}`;
   match = /^Bab (\d+) dari (\d+)$/.exec(text);
   if (match) return `Chapter ${match[1]} of ${match[2]}`;
+  match = /^(\d+) bab · (\d+) ilustrasi · ([\d.,]+) kata$/.exec(text);
+  if (match) return `${match[1]} chapters · ${match[2]} illustrations · ${match[3]} words`;
+  match = /^(\d+) bab · ([\d.,]+) kata$/.exec(text);
+  if (match) return `${match[1]} chapters · ${match[2]} words`;
   match = /^Halaman (\d+) dari (\d+)\. Pilih Tampilan teks untuk membaca isi halaman dengan pembaca layar\.$/.exec(text);
   if (match) return `Page ${match[1]} of ${match[2]}. Select Text view to read this page with a screen reader.`;
   if (text.startsWith('Sampul ')) return 'Cover of ' + text.slice(7);
@@ -59,9 +83,9 @@ function writeAttribute(element, attribute, id) {
   element.setAttribute(attribute, window.SiteLanguage.current === 'en' ? english(id) : id);
 }
 
-function message(title, text) {
-  write($('availability-title'), title);
-  write($('availability-message'), text);
+function message(title, text, titleEn, textEn) {
+  write($('availability-title'), title, titleEn || english(title));
+  write($('availability-message'), text, textEn || english(text));
 }
 function storedPage() {
   try { return Number(localStorage.getItem(storageKey)) || 1; } catch { return 1; }
@@ -71,13 +95,221 @@ function savePage() {
 }
 function localFile(path) {
   const url = new URL(path, location.href);
-  if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) throw new Error('Berkas harus berasal dari situs ini.');
+  if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) {
+    throw new Error('Berkas harus berasal dari situs ini.');
+  }
   return url.href;
 }
 
-// --- NATIVE HTML CHAPTER READER (FOR WEB-ONLY / DIRECT WEB EDITIONS) ---
-function openChapterReader(book) {
-  const chapters = book.chapters;
+function renderRunsInto(parent, payload) {
+  if (payload && typeof payload.x === 'string') {
+    parent.textContent = payload.x;
+    return;
+  }
+  const runs = Array.isArray(payload?.r) ? payload.r : [];
+  for (const seg of runs) {
+    const text = String(seg[0] || '');
+    const flag = Number(seg[1] || 0);
+    if (!text) continue;
+    if (flag === 0) {
+      parent.appendChild(document.createTextNode(text));
+    } else if (flag === 1) {
+      const em = document.createElement('em');
+      em.textContent = text;
+      parent.appendChild(em);
+    } else if (flag === 2) {
+      const strong = document.createElement('strong');
+      strong.textContent = text;
+      parent.appendChild(strong);
+    } else {
+      const strong = document.createElement('strong');
+      const em = document.createElement('em');
+      em.textContent = text;
+      strong.appendChild(em);
+      parent.appendChild(strong);
+    }
+  }
+}
+
+function buildWatermarkDataUri(label, sublabel, isDark) {
+  const fill = isDark ? 'rgba(244, 236, 220, 0.085)' : 'rgba(28, 24, 20, 0.075)';
+  const safeLabel = String(label).replace(/[<>&'"]/g, '');
+  const safeSub = String(sublabel).replace(/[<>&'"]/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">` +
+    `<g transform="rotate(-24 160 100)" font-family="Georgia,serif" text-anchor="middle" fill="${fill}">` +
+    `<text x="160" y="92" font-size="13" font-weight="600" letter-spacing="1.2">${safeLabel}</text>` +
+    `<text x="160" y="112" font-size="11" letter-spacing="0.8">${safeSub}</text>` +
+    `</g></svg>`;
+  return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+}
+
+function enableReaderProtection(book, section, paper) {
+  section.classList.add('is-protected');
+  const shield = $('reader-shield');
+  const resumeBtn = $('reader-shield-resume');
+  const toast = $('protection-toast');
+  const lightbox = $('figure-lightbox');
+  let toastTimer;
+
+  function showToast(idText) {
+    if (!toast) return;
+    write(toast, idText);
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+  }
+
+  function applyWatermarks() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const wmUrl = buildWatermarkDataUri(
+      '© KHOHAR ROHMAN · KHOHARROHMAN.MY.ID',
+      `${book.title} · Hak Cipta Dilindungi`,
+      isDark
+    );
+    let paperWm = paper.querySelector(':scope > .ebook-wm-paper');
+    if (!paperWm) {
+      paperWm = document.createElement('div');
+      paperWm.className = 'ebook-wm-layer ebook-wm-paper';
+      paperWm.setAttribute('aria-hidden', 'true');
+      paper.prepend(paperWm);
+    }
+    paperWm.style.backgroundImage = wmUrl;
+
+    const figWmUrl = buildWatermarkDataUri(
+      '© KHOHAR ROHMAN',
+      'khoharrohman.my.id',
+      true
+    );
+    section.querySelectorAll('.ebook-wm-figure').forEach((el) => {
+      el.style.backgroundImage = figWmUrl;
+    });
+    if (lightbox) {
+      lightbox.querySelectorAll('.ebook-wm-figure').forEach((el) => {
+        el.style.backgroundImage = figWmUrl;
+      });
+    }
+  }
+
+  applyWatermarks();
+
+  // Keep watermark synced with dark/light theme changes & resilient against removal
+  const themeObserver = new MutationObserver(() => applyWatermarks());
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  const paperObserver = new MutationObserver(() => {
+    if (!paper.querySelector(':scope > .ebook-wm-paper')) applyWatermarks();
+  });
+  paperObserver.observe(paper, { childList: true });
+
+  function activateShield(showModal = true) {
+    section.classList.add('is-shielded');
+    lightbox?.classList.add('is-shielded');
+    if (showModal && shield) shield.hidden = false;
+  }
+
+  function deactivateShield() {
+    section.classList.remove('is-shielded');
+    lightbox?.classList.remove('is-shielded');
+    if (shield) shield.hidden = true;
+  }
+
+  resumeBtn?.addEventListener('click', deactivateShield);
+
+  // Anti-copy, anti-cut, anti-select, anti-drag, anti-contextmenu
+  const blockEvent = (e) => {
+    e.preventDefault();
+    showToast('Konten buku dilindungi hak cipta · khoharrohman.my.id');
+  };
+  [section, lightbox].filter(Boolean).forEach((el) => {
+    el.addEventListener('copy', blockEvent);
+    el.addEventListener('cut', blockEvent);
+    el.addEventListener('contextmenu', blockEvent);
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+    el.addEventListener('selectstart', (e) => {
+      if (!['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+    });
+  });
+
+  // Intercept copy/print/save/source/screenshot shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (section.hidden) return;
+    const key = String(e.key || '').toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey && ['s', '3', '4', '5'].includes(key))) {
+      e.preventDefault();
+      activateShield(true);
+      showToast('Tangkapan layar dan cetak dinonaktifkan untuk melindungi karya.');
+      try { navigator.clipboard?.writeText?.('Hak Cipta Dilindungi · Khohar Muhamad Fatahurrohman (khoharrohman.my.id)'); } catch { /* Optional */ }
+      return;
+    }
+    if (ctrlOrMeta && ['c', 'x', 'a', 's', 'p', 'u'].includes(key)) {
+      e.preventDefault();
+      if (key === 'p') activateShield(true);
+      showToast('Konten buku dilindungi hak cipta · khoharrohman.my.id');
+      return;
+    }
+    if (e.key === 'F12' || (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c'].includes(key))) {
+      e.preventDefault();
+      showToast('Konten buku dilindungi hak cipta · khoharrohman.my.id');
+    }
+  }, true);
+
+  document.addEventListener('keyup', (e) => {
+    if (section.hidden) return;
+    if (e.key === 'PrintScreen') {
+      activateShield(true);
+      showToast('Tangkapan layar dan cetak dinonaktifkan untuk melindungi karya.');
+      try { navigator.clipboard?.writeText?.('Hak Cipta Dilindungi · Khohar Muhamad Fatahurrohman (khoharrohman.my.id)'); } catch { /* Optional */ }
+    }
+  }, true);
+
+  // Blur content when browser window loses focus (e.g. Snipping Tool / screen-capture overlay)
+  window.addEventListener('blur', () => {
+    if (!section.hidden) activateShield(false);
+  });
+  window.addEventListener('focus', () => {
+    if (shield && shield.hidden) deactivateShield();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !section.hidden) activateShield(false);
+    else if (!document.hidden && shield && shield.hidden) deactivateShield();
+  });
+
+  return { applyWatermarks };
+}
+
+function setupLightbox() {
+  const dialog = $('figure-lightbox');
+  const closeBtn = $('lightbox-close');
+  const img = $('lightbox-img');
+  const cap = $('lightbox-cap');
+  if (!dialog || !img || !cap) return { open: () => {} };
+
+  const close = () => {
+    if (dialog.open) dialog.close();
+  };
+  closeBtn?.addEventListener('click', close);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) close();
+  });
+
+  return {
+    open(src, alt, caption) {
+      img.src = src;
+      img.alt = alt || caption || '';
+      cap.textContent = caption || '';
+      cap.hidden = !caption;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+    }
+  };
+}
+
+// --- NATIVE WEB E-BOOK READER (MANIFEST OR INLINE CHAPTERS) ---
+function openChapterReader(book, manifest = null) {
+  const chapters = manifest?.chapters || book.chapters || [];
+  if (!chapters.length) return;
+
   const section = $('chapter-reader');
   const select = $('chapter-select');
   const kicker = $('chapter-kicker');
@@ -85,10 +317,33 @@ function openChapterReader(book) {
   const prose = $('chapter-prose');
   const prev = $('chapter-prev');
   const next = $('chapter-next');
+  const prevTitle = $('chapter-prev-title');
+  const nextTitle = $('chapter-next-title');
   const progress = $('chapter-progress');
+  const progressBar = $('ebook-progress-bar');
   const paper = $('chapter-paper');
+  const frontmatter = $('chapter-frontmatter');
+  const partBanner = $('chapter-part-banner');
+  const disclaimerEl = $('chapter-disclaimer');
+  const tocToggle = $('toc-toggle');
+  const tocOpenTop = $('open-toc-top');
+  const tocPanel = $('toc-panel');
+  const tocClose = $('toc-close');
+  const tocGroups = $('toc-groups');
+  const tocMeta = $('toc-panel-meta');
+  const warmBtn = $('paper-tone-toggle');
+  const fsBtn = $('ebook-fullscreen');
+  const lightbox = setupLightbox();
+
+  if (manifest?.subtitle && $('book-subtitle')) {
+    $('book-subtitle').textContent = manifest.subtitle;
+    $('book-subtitle').hidden = false;
+  }
 
   chapterStorageKey = `khohar-chapter:${book.slug}`;
+  const params = new URLSearchParams(location.search);
+  const requestedBab = params.get('bab');
+
   try {
     const savedChapter = Number(localStorage.getItem(chapterStorageKey));
     if (Number.isFinite(savedChapter) && savedChapter >= 0 && savedChapter < chapters.length) {
@@ -96,7 +351,15 @@ function openChapterReader(book) {
     }
     const savedFont = Number(localStorage.getItem('khohar-reader-font'));
     if (savedFont >= 0.95 && savedFont <= 1.5) state.fontRem = savedFont;
+    state.warmPaper = localStorage.getItem('khohar-reader-paper') === 'warm';
   } catch { /* Optional */ }
+
+  if (requestedBab) {
+    const byId = chapters.findIndex((c) => c.id === requestedBab || c.id === `bab-${requestedBab}`);
+    const byNum = Number(requestedBab);
+    if (byId >= 0) state.chapter = byId;
+    else if (Number.isFinite(byNum) && byNum >= 1 && byNum <= chapters.length) state.chapter = byNum - 1;
+  }
 
   const applyFont = () => {
     paper.style.setProperty('--chapter-size', `${state.fontRem.toFixed(2)}rem`);
@@ -104,51 +367,347 @@ function openChapterReader(book) {
   };
   applyFont();
 
+  const applyPaperTone = () => {
+    section.dataset.paper = state.warmPaper ? 'warm' : 'default';
+    if (warmBtn) {
+      warmBtn.setAttribute('aria-pressed', String(state.warmPaper));
+      write(warmBtn, state.warmPaper ? 'Kertas Standar' : 'Kertas Hangat');
+    }
+    try { localStorage.setItem('khohar-reader-paper', state.warmPaper ? 'warm' : 'default'); } catch { /* Optional */ }
+  };
+  applyPaperTone();
+
+  // Build grouped select + TOC drawer
   select.innerHTML = '';
+  const groupsOrder = [];
+  const groupsMap = new Map();
   chapters.forEach((ch, idx) => {
-    const opt = document.createElement('option');
-    opt.value = String(idx);
-    opt.textContent = ch.title || `Bab ${idx + 1}`;
-    select.appendChild(opt);
+    const g = ch.group || '';
+    if (!groupsMap.has(g)) {
+      groupsMap.set(g, []);
+      groupsOrder.push(g);
+    }
+    groupsMap.get(g).push({ ch, idx });
   });
+
+  const hasGroups = groupsOrder.some((g) => Boolean(g));
+  groupsOrder.forEach((g) => {
+    const container = hasGroups && g ? document.createElement('optgroup') : select;
+    if (container !== select) {
+      container.label = g;
+      select.appendChild(container);
+    }
+    groupsMap.get(g).forEach(({ ch, idx }) => {
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = ch.tocTitle || ch.title || `Bab ${idx + 1}`;
+      container.appendChild(opt);
+    });
+  });
+
+  if (tocMeta && manifest) {
+    const wordsFmt = Number(manifest.totalWords || 0).toLocaleString('id-ID');
+    const idMeta = manifest.totalIllustrations
+      ? `${manifest.totalChapters} bab · ${manifest.totalIllustrations} ilustrasi · ${wordsFmt} kata`
+      : `${manifest.totalChapters} bab · ${wordsFmt} kata`;
+    write(tocMeta, idMeta);
+  }
+
+  const tocButtons = [];
+  if (tocGroups) {
+    tocGroups.innerHTML = '';
+    groupsOrder.forEach((g) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'toc-group';
+      if (g) {
+        const h4 = document.createElement('h4');
+        h4.className = 'toc-group-title';
+        h4.textContent = g;
+        wrap.appendChild(h4);
+      }
+      const list = document.createElement('ul');
+      list.className = 'toc-list';
+      groupsMap.get(g).forEach(({ ch, idx }) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-item-btn';
+        btn.dataset.index = String(idx);
+        const label = document.createElement('span');
+        label.className = 'toc-item-label';
+        label.textContent = ch.tocTitle || ch.title || `Bab ${idx + 1}`;
+        btn.appendChild(label);
+        if (ch.readMinutes) {
+          const mins = document.createElement('span');
+          mins.className = 'toc-item-meta';
+          write(mins, `${ch.readMinutes} mnt`, `${ch.readMinutes} min`);
+          btn.appendChild(mins);
+        }
+        btn.addEventListener('click', () => {
+          renderChapter(idx, true);
+          setTocOpen(false);
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+        tocButtons.push(btn);
+      });
+      wrap.appendChild(list);
+      tocGroups.appendChild(wrap);
+    });
+  }
+
+  function setTocOpen(open) {
+    if (!tocPanel) return;
+    tocPanel.hidden = !open;
+    tocToggle?.setAttribute('aria-expanded', String(open));
+  }
+
+  tocToggle?.addEventListener('click', () => setTocOpen(tocPanel.hidden));
+  tocClose?.addEventListener('click', () => setTocOpen(false));
+  tocOpenTop?.addEventListener('click', () => {
+    setTocOpen(true);
+    section.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function updateReadingBar() {
+    if (!progressBar) return;
+    const base = ((state.chapter) / Math.max(1, chapters.length)) * 100;
+    const rect = paper.getBoundingClientRect();
+    const viewH = window.innerHeight || 800;
+    const totalScroll = Math.max(1, rect.height - viewH * 0.55);
+    const scrolled = Math.min(totalScroll, Math.max(0, -rect.top + viewH * 0.2));
+    const within = (scrolled / totalScroll) * (100 / Math.max(1, chapters.length));
+    progressBar.style.width = `${Math.min(100, Math.max(2, base + within)).toFixed(1)}%`;
+  }
+  window.addEventListener('scroll', updateReadingBar, { passive: true });
 
   function renderChapter(index, scrollUp = false) {
     state.chapter = Math.max(0, Math.min(chapters.length - 1, index));
     const ch = chapters[state.chapter];
     select.value = String(state.chapter);
-    write(kicker, `Bab ${state.chapter + 1} dari ${chapters.length}`);
+
+    // Highlight active TOC item
+    tocButtons.forEach((btn) => {
+      const active = Number(btn.dataset.index) === state.chapter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+
+    // Frontmatter on chapter 0 (epigraph if present)
+    if (frontmatter) {
+      if (state.chapter === 0 && manifest?.epigraph?.quote) {
+        frontmatter.innerHTML = '';
+        const bq = document.createElement('blockquote');
+        bq.className = 'ebook-epigraph';
+        const p = document.createElement('p');
+        p.textContent = manifest.epigraph.quote;
+        bq.appendChild(p);
+        if (manifest.epigraph.source) {
+          const cite = document.createElement('cite');
+          cite.textContent = manifest.epigraph.source;
+          bq.appendChild(cite);
+        }
+        frontmatter.appendChild(bq);
+        frontmatter.hidden = false;
+      } else {
+        frontmatter.hidden = true;
+        frontmatter.innerHTML = '';
+      }
+    }
+
+    // Part / Babak banner
+    if (partBanner) {
+      if (ch.part && (ch.part.label || ch.part.title)) {
+        partBanner.innerHTML = '';
+        if (ch.part.label) {
+          const lbl = document.createElement('span');
+          lbl.className = 'part-label';
+          lbl.textContent = ch.part.label;
+          partBanner.appendChild(lbl);
+        }
+        if (ch.part.title) {
+          const ttl = document.createElement('strong');
+          ttl.className = 'part-title';
+          ttl.textContent = ch.part.title;
+          partBanner.appendChild(ttl);
+        }
+        partBanner.hidden = false;
+      } else {
+        partBanner.hidden = true;
+        partBanner.innerHTML = '';
+      }
+    }
+
+    const kickerId = ch.kicker
+      ? (ch.readMinutes ? `${ch.kicker} · ${ch.readMinutes} mnt baca` : ch.kicker)
+      : `Bab ${state.chapter + 1} dari ${chapters.length}`;
+    const kickerEn = ch.kicker
+      ? (ch.readMinutes ? `${ch.kicker} · ${ch.readMinutes} min read` : ch.kicker)
+      : `Chapter ${state.chapter + 1} of ${chapters.length}`;
+    write(kicker, kickerId, kickerEn);
     heading.textContent = ch.title || `Bab ${state.chapter + 1}`;
 
     prose.innerHTML = '';
-    const paras = Array.isArray(ch.paragraphs) ? ch.paragraphs : String(ch.content || '').split(/\n\s*\n/);
-    paras.forEach((pText) => {
-      const clean = String(pText).trim();
-      if (!clean) return;
-      const p = document.createElement('p');
-      p.textContent = clean;
-      prose.appendChild(p);
-    });
+    if (Array.isArray(ch.blocks) && ch.blocks.length) {
+      const frag = document.createDocumentFragment();
+      for (const blk of ch.blocks) {
+        if (blk.t === 'p') {
+          const p = document.createElement('p');
+          renderRunsInto(p, blk);
+          frag.appendChild(p);
+        } else if (blk.t === 'hr') {
+          const div = document.createElement('div');
+          div.className = 'ebook-scene-break';
+          div.setAttribute('aria-hidden', 'true');
+          div.innerHTML = '<span>&bull;</span><span>&bull;</span><span>&bull;</span>';
+          frag.appendChild(div);
+        } else if (blk.t === 'doc') {
+          const aside = document.createElement('aside');
+          aside.className = 'ebook-doc';
+          for (const line of blk.lines || []) {
+            const p = document.createElement('p');
+            renderRunsInto(p, line);
+            aside.appendChild(p);
+          }
+          frag.appendChild(aside);
+        } else if (blk.t === 'fig' && blk.src) {
+          const figure = document.createElement('figure');
+          figure.className = 'ebook-figure';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ebook-figure-btn';
+          btn.setAttribute('aria-label', blk.alt || blk.cap || 'Perbesar ilustrasi');
+          const img = document.createElement('img');
+          const resolvedSrc = localFile(blk.src);
+          img.src = resolvedSrc;
+          img.alt = blk.alt || blk.cap || '';
+          if (blk.w) img.width = blk.w;
+          if (blk.h) img.height = blk.h;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.draggable = false;
+          btn.appendChild(img);
+          const figWm = document.createElement('div');
+          figWm.className = 'ebook-wm-layer ebook-wm-figure';
+          figWm.setAttribute('aria-hidden', 'true');
+          btn.appendChild(figWm);
+          btn.addEventListener('click', () => lightbox.open(resolvedSrc, img.alt, blk.cap || ''));
+          figure.appendChild(btn);
+          if (blk.cap) {
+            const figcap = document.createElement('figcaption');
+            figcap.textContent = blk.cap;
+            figure.appendChild(figcap);
+          }
+          frag.appendChild(figure);
+        }
+      }
+      prose.appendChild(frag);
+    } else {
+      const paras = Array.isArray(ch.paragraphs) ? ch.paragraphs : String(ch.content || '').split(/\n\s*\n/);
+      paras.forEach((pText) => {
+        const clean = String(pText).trim();
+        if (!clean) return;
+        const p = document.createElement('p');
+        p.textContent = clean;
+        prose.appendChild(p);
+      });
+    }
+
+    // Disclaimer on first and last chapter
+    if (disclaimerEl) {
+      if (manifest?.disclaimer && (state.chapter === 0 || state.chapter === chapters.length - 1)) {
+        disclaimerEl.innerHTML = '';
+        const strong = document.createElement('strong');
+        write(strong, 'Catatan Fiksi');
+        const p = document.createElement('p');
+        p.textContent = manifest.disclaimer;
+        disclaimerEl.append(strong, p);
+        disclaimerEl.hidden = false;
+      } else {
+        disclaimerEl.hidden = true;
+        disclaimerEl.innerHTML = '';
+      }
+    }
 
     prev.disabled = state.chapter <= 0;
     next.disabled = state.chapter >= chapters.length - 1;
+    if (prevTitle) {
+      if (state.chapter > 0) prevTitle.textContent = chapters[state.chapter - 1].tocTitle || chapters[state.chapter - 1].title || '';
+      else write(prevTitle, 'Awal buku');
+    }
+    if (nextTitle) {
+      if (state.chapter < chapters.length - 1) nextTitle.textContent = chapters[state.chapter + 1].tocTitle || chapters[state.chapter + 1].title || '';
+      else write(nextTitle, 'Akhir buku');
+    }
+
     write(progress, `Bab ${state.chapter + 1} dari ${chapters.length}`);
     try { localStorage.setItem(chapterStorageKey, String(state.chapter)); } catch { /* Optional */ }
+    if (typeof protection !== 'undefined') protection.applyWatermarks();
+    updateReadingBar();
     if (scrollUp) section.scrollIntoView({ behavior: 'smooth' });
   }
 
-  select.addEventListener('change', () => renderChapter(Number(select.value), false));
+  select.addEventListener('change', () => renderChapter(Number(select.value), true));
   prev.addEventListener('click', () => renderChapter(state.chapter - 1, true));
   next.addEventListener('click', () => renderChapter(state.chapter + 1, true));
 
-  $('font-smaller').addEventListener('click', () => { state.fontRem = Math.max(0.95, state.fontRem - 0.08); applyFont(); });
-  $('font-reset').addEventListener('click', () => { state.fontRem = 1.15; applyFont(); });
-  $('font-larger').addEventListener('click', () => { state.fontRem = Math.min(1.45, state.fontRem + 0.08); applyFont(); });
+  $('font-smaller')?.addEventListener('click', () => { state.fontRem = Math.max(0.95, state.fontRem - 0.08); applyFont(); });
+  $('font-reset')?.addEventListener('click', () => { state.fontRem = 1.15; applyFont(); });
+  $('font-larger')?.addEventListener('click', () => { state.fontRem = Math.min(1.45, state.fontRem + 0.08); applyFont(); });
+  warmBtn?.addEventListener('click', () => { state.warmPaper = !state.warmPaper; applyPaperTone(); });
 
+  function setEbookExpanded(expanded) {
+    state.ebookExpanded = expanded;
+    section.classList.toggle('is-expanded', expanded);
+    document.body.classList.toggle('reader-open', expanded);
+    if (fsBtn) write(fsBtn, expanded ? 'Keluar layar penuh' : 'Layar penuh');
+  }
+  fsBtn?.addEventListener('click', async () => {
+    if (state.ebookExpanded) { setEbookExpanded(false); return; }
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await section.requestFullscreen();
+    } catch { setEbookExpanded(true); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (fsBtn) write(fsBtn, document.fullscreenElement === section ? 'Keluar layar penuh' : 'Layar penuh');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (tocPanel && !tocPanel.hidden) setTocOpen(false);
+      if (state.ebookExpanded) setEbookExpanded(false);
+    }
+    if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (section.hidden) return;
+    if (event.key === 'ArrowLeft' && state.chapter > 0) {
+      event.preventDefault();
+      renderChapter(state.chapter - 1, true);
+    } else if (event.key === 'ArrowRight' && state.chapter < chapters.length - 1) {
+      event.preventDefault();
+      renderChapter(state.chapter + 1, true);
+    }
+  });
+
+  const protection = enableReaderProtection(book, section, paper);
   renderChapter(state.chapter, false);
+  protection.applyWatermarks();
   section.hidden = false;
-  $('start-chapter-reading').hidden = false;
-  $('fizzo-link').classList.remove('primary');
-  message('Tersedia untuk dibaca langsung di web', 'Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.');
+  if ($('start-chapter-reading')) $('start-chapter-reading').hidden = false;
+  if (tocOpenTop) tocOpenTop.hidden = false;
+  $('fizzo-link')?.classList.remove('primary');
+
+  if (manifest) {
+    const wordsFmt = Number(manifest.totalWords || 0).toLocaleString('id-ID');
+    const idSummary = manifest.totalIllustrations
+      ? `Edisi web lengkap (${manifest.totalChapters} bab, ${manifest.totalIllustrations} ilustrasi, ${wordsFmt} kata). Posisi baca tersimpan otomatis di peramban ini.`
+      : `Edisi web lengkap (${manifest.totalChapters} bab, ${wordsFmt} kata). Posisi baca tersimpan otomatis di peramban ini.`;
+    const enSummary = manifest.totalIllustrations
+      ? `Complete web edition (${manifest.totalChapters} chapters, ${manifest.totalIllustrations} illustrations, ${wordsFmt} words). Reading position is saved automatically in this browser.`
+      : `Complete web edition (${manifest.totalChapters} chapters, ${wordsFmt} words). Reading position is saved automatically in this browser.`;
+    message('Tersedia untuk dibaca langsung di web', idSummary, 'Available to read directly on this site', enSummary);
+  } else {
+    message('Tersedia untuk dibaca langsung di web', 'Edisi khusus web. Baca seluruh bab langsung melalui ruang baca di bawah ini.');
+  }
 }
 
 // --- PDF READER ---
@@ -308,15 +867,16 @@ async function init() {
       write(kindPill, isNonfiksi ? 'Nonfiksi' : 'Fiksi');
     }
 
+    const hasManifest = Boolean(book.bookDataUrl);
     const hasChapters = Array.isArray(book.chapters) && book.chapters.length > 0;
     const hasPdf = Boolean(book.pdfUrl);
-    const edition = book.edition || ((hasChapters || hasPdf) && !book.fizzoUrl ? 'web' : 'fizzo');
+    const edition = book.edition || ((hasManifest || hasChapters || hasPdf) && !book.fizzoUrl ? 'web' : 'fizzo');
     const editionPill = $('book-edition-pill');
     if (editionPill) {
       editionPill.hidden = false;
       editionPill.classList.toggle('is-web', edition === 'web');
       if (edition === 'web') write(editionPill, 'Eksklusif di Web (Tanpa Fizzo)');
-      else if (edition === 'hybrid' || ((hasChapters || hasPdf) && book.fizzoUrl)) write(editionPill, 'Tersedia di Web & Fizzo');
+      else if (edition === 'hybrid' || ((hasManifest || hasChapters || hasPdf) && book.fizzoUrl)) write(editionPill, 'Tersedia di Web & Fizzo');
       else write(editionPill, 'Edisi Fizzo Novel');
     }
 
@@ -337,7 +897,18 @@ async function init() {
       }
     }
 
-    if (hasChapters) {
+    if (hasManifest) {
+      message('Menyiapkan naskah', 'Memuat buku untuk dibaca di halaman ini.');
+      try {
+        const manifestRes = await fetch(localFile(book.bookDataUrl), { cache: 'no-cache' });
+        if (!manifestRes.ok) throw new Error('Manifest unavailable');
+        const manifest = await manifestRes.json();
+        openChapterReader(book, manifest);
+      } catch (err) {
+        message('Pembaca belum dapat dibuka', 'Naskah e-book gagal dimuat. Silakan muat ulang halaman.');
+        console.error('E-book manifest load failed:', err);
+      }
+    } else if (hasChapters) {
       openChapterReader(book);
     } else if (hasPdf) {
       await openPdf(book);

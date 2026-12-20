@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-id="Ruang Baca | Khohar Muhamad Fatahurrohman" data-en="Reading Room | Khohar Muhamad Fatahurrohman">Ruang Baca | Khohar Muhamad Fatahurrohman</title>
   <meta name="description" content="Halaman buku dan ruang baca karya Khohar Muhamad Fatahurrohman." data-content-id="Halaman buku dan ruang baca karya Khohar Muhamad Fatahurrohman." data-content-en="Book details and online reading room for works by Khohar Muhamad Fatahurrohman.">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow">
   <script>
     (function () {
       try {
@@ -16,9 +16,9 @@
     })();
   </script>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="reader.css?v=4">
+  <link rel="stylesheet" href="reader.css?v=6">
   <script defer src="language.js?v=1"></script>
-  <script type="module" src="reader.js?v=7"></script>
+  <script type="module" src="reader.js?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#book" data-id="Lewati ke buku" data-en="Skip to book details">Lewati ke buku</a>
@@ -38,8 +38,9 @@
     <section id="book" class="book-intro" aria-labelledby="book-title">
       <div class="cover-frame"><img id="book-cover" hidden alt=""></div>
       <div class="book-details">
-        <p class="eyebrow" data-id="Ruang baca" data-en="Reading room">Ruang baca</p>
+        <p class="eyebrow" id="book-eyebrow" data-id="Ruang baca" data-en="Reading room">Ruang baca</p>
         <h1 id="book-title" data-id="Memuat buku…" data-en="Loading book…">Memuat buku…</h1>
+        <p id="book-subtitle" class="book-subtitle" hidden></p>
         <p id="book-author" class="byline"></p>
         <p id="book-theme" class="book-theme"></p>
         <p id="book-description" class="description"></p>
@@ -48,38 +49,74 @@
           <p id="availability-message" data-id="Mohon tunggu sebentar." data-en="Please wait a moment.">Mohon tunggu sebentar.</p>
         </div>
         <div class="book-actions">
-          <a id="start-chapter-reading" class="button primary" href="#chapter-reader" hidden data-id="Mulai Baca di Web &darr;" data-en="Start Reading on Site &darr;">Mulai Baca di Web &darr;</a>
+          <a id="start-chapter-reading" class="button primary" href="#chapter-reader" hidden data-id="Mulai Baca Buku &darr;" data-en="Start Reading Book &darr;">Mulai Baca Buku &darr;</a>
+          <button type="button" id="open-toc-top" class="button" hidden data-id="Daftar Isi" data-en="Table of Contents">Daftar Isi</button>
           <a id="start-reading" class="button primary" href="#reader" hidden data-id="Mulai membaca" data-en="Start reading">Mulai membaca</a>
-          <a id="fizzo-link" class="button primary" hidden target="_blank" rel="noopener noreferrer"><span data-id="Baca Naskah &#8599;" data-en="Read Book &#8599;">Baca Naskah &#8599;</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
+          <a id="fizzo-link" class="button primary" hidden target="_blank" rel="noopener noreferrer"><span data-id="Baca Buku &#8599;" data-en="Read Book &#8599;">Baca Buku &#8599;</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
           <a id="pdf-link" class="text-link" hidden target="_blank" rel="noopener"><span data-id="Buka PDF" data-en="Open PDF">Buka PDF</span> <span class="sr-only" data-id="(tab baru)" data-en="(opens in a new tab)">(tab baru)</span></a>
         </div>
       </div>
     </section>
 
-    <!-- NATIVE WEB CHAPTER READER (FOR WEB-ONLY / DIRECT WEB EDITIONS) -->
-    <section id="chapter-reader" class="chapter-reader" aria-label="Ruang baca bab" hidden data-aria-id="Ruang baca bab" data-aria-en="Chapter reader">
+    <!-- NATIVE WEB E-BOOK READER -->
+    <section id="chapter-reader" class="chapter-reader" aria-label="Ruang baca e-book" hidden data-aria-id="Ruang baca e-book" data-aria-en="E-book reader">
+      <div class="ebook-progress-track" aria-hidden="true"><div class="ebook-progress-bar" id="ebook-progress-bar"></div></div>
+
       <div class="chapter-toolbar">
-        <div class="chapter-picker">
-          <label for="chapter-select" class="sr-only" data-id="Pilih Bab" data-en="Select Chapter">Pilih Bab</label>
-          <select id="chapter-select"></select>
+        <div class="chapter-nav-left">
+          <button type="button" class="toolbar-btn" id="toc-toggle" aria-expanded="false" aria-controls="toc-panel" data-id="Daftar Isi" data-en="Contents">Daftar Isi</button>
+          <div class="chapter-picker">
+            <label for="chapter-select" class="sr-only" data-id="Pilih Bab" data-en="Select Chapter">Pilih Bab</label>
+            <select id="chapter-select"></select>
+          </div>
         </div>
-        <div class="font-controls" aria-label="Ukuran teks" data-aria-id="Ukuran teks" data-aria-en="Text size">
-          <button type="button" id="font-smaller" aria-label="Perkecil huruf">A&minus;</button>
-          <button type="button" id="font-reset" aria-label="Ukuran standar">A</button>
-          <button type="button" id="font-larger" aria-label="Perbesar huruf">A+</button>
+
+        <div class="chapter-tools-right">
+          <div class="font-controls" role="group" aria-label="Ukuran teks" data-aria-id="Ukuran teks" data-aria-en="Text size">
+            <button type="button" id="font-smaller" aria-label="Perkecil huruf" title="Perkecil huruf">A&minus;</button>
+            <button type="button" id="font-reset" aria-label="Ukuran standar" title="Ukuran standar">A</button>
+            <button type="button" id="font-larger" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+          </div>
+          <button type="button" class="toolbar-btn" id="paper-tone-toggle" aria-pressed="false" data-id="Kertas Hangat" data-en="Warm Paper">Kertas Hangat</button>
+          <button type="button" class="toolbar-btn" id="ebook-fullscreen" data-id="Layar penuh" data-en="Full screen">Layar penuh</button>
         </div>
       </div>
 
-      <article class="chapter-paper" id="chapter-paper">
-        <p class="chapter-kicker" id="chapter-kicker"></p>
-        <h2 class="chapter-heading" id="chapter-heading"></h2>
-        <div class="chapter-prose" id="chapter-prose"></div>
-      </article>
+      <!-- COLLAPSIBLE TABLE OF CONTENTS DRAWER -->
+      <aside id="toc-panel" class="toc-panel" hidden aria-label="Daftar Isi Buku" data-aria-id="Daftar Isi Buku" data-aria-en="Table of Contents">
+        <div class="toc-panel-head">
+          <div>
+            <h3 id="toc-panel-title" data-id="Daftar Isi" data-en="Table of Contents">Daftar Isi</h3>
+            <p id="toc-panel-meta" class="toc-panel-meta"></p>
+          </div>
+          <button type="button" class="toolbar-btn" id="toc-close" data-id="Tutup" data-en="Close">Tutup</button>
+        </div>
+        <div id="toc-groups" class="toc-groups"></div>
+      </aside>
+
+      <div class="chapter-stage" id="chapter-stage">
+        <article class="chapter-paper" id="chapter-paper">
+          <div id="chapter-frontmatter" class="chapter-frontmatter" hidden></div>
+          <div id="chapter-part-banner" class="chapter-part-banner" hidden></div>
+          <header class="chapter-header">
+            <p class="chapter-kicker" id="chapter-kicker"></p>
+            <h2 class="chapter-heading" id="chapter-heading"></h2>
+          </header>
+          <div class="chapter-prose" id="chapter-prose"></div>
+          <div id="chapter-disclaimer" class="chapter-disclaimer" hidden></div>
+        </article>
+      </div>
 
       <div class="chapter-footer-nav">
-        <button type="button" class="button" id="chapter-prev" data-id="&larr; Bab Sebelumnya" data-en="&larr; Previous Chapter">&larr; Bab Sebelumnya</button>
+        <button type="button" class="button nav-step-btn" id="chapter-prev">
+          <span class="nav-step-dir" data-id="&larr; Sebelumnya" data-en="&larr; Previous">&larr; Sebelumnya</span>
+          <span class="nav-step-title" id="chapter-prev-title"></span>
+        </button>
         <span class="chapter-progress" id="chapter-progress"></span>
-        <button type="button" class="button primary" id="chapter-next" data-id="Bab Berikutnya &rarr;" data-en="Next Chapter &rarr;">Bab Berikutnya &rarr;</button>
+        <button type="button" class="button primary nav-step-btn nav-step-next" id="chapter-next">
+          <span class="nav-step-dir" data-id="Berikutnya &rarr;" data-en="Next &rarr;">Berikutnya &rarr;</span>
+          <span class="nav-step-title" id="chapter-next-title"></span>
+        </button>
       </div>
     </section>
 
@@ -115,6 +152,29 @@
     <nav class="other-books" aria-label="Karya lainnya" data-aria-id="Karya lainnya" data-aria-en="Other works"><h2 data-id="Karya lainnya" data-en="Other works">Karya lainnya</h2><div id="other-books"></div></nav>
     <noscript><p class="noscript-message">Aktifkan JavaScript untuk membuka pembaca. <a href="index.html#literary" data-id="Lihat daftar karya." data-en="View published works.">Lihat daftar karya.</a></p></noscript>
   </main>
+
+  <dialog id="figure-lightbox" class="figure-lightbox" aria-label="Pratinjau ilustrasi">
+    <div class="lightbox-inner">
+      <button type="button" class="button lightbox-close" id="lightbox-close" data-id="Tutup" data-en="Close">Tutup</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" alt="" draggable="false">
+        <div class="ebook-wm-layer ebook-wm-figure" aria-hidden="true"></div>
+      </div>
+      <p id="lightbox-cap" class="lightbox-cap"></p>
+    </div>
+  </dialog>
+
+  <div id="reader-shield" class="reader-shield" hidden role="alert" aria-live="assertive">
+    <div class="reader-shield-card">
+      <p class="reader-shield-kicker" data-id="Perlindungan Karya" data-en="Content Protection">Perlindungan Karya</p>
+      <h2 data-id="Tampilan dijeda sementara" data-en="Reading view temporarily paused">Tampilan dijeda sementara</h2>
+      <p data-id="Naskah dan ilustrasi ini dilindungi hak cipta Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Klik tombol di bawah untuk melanjutkan membaca." data-en="This manuscript and its illustrations are protected by copyright of Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Click below to resume reading.">Naskah dan ilustrasi ini dilindungi hak cipta Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Klik tombol di bawah untuk melanjutkan membaca.</p>
+      <button type="button" class="button primary" id="reader-shield-resume" data-id="Lanjutkan Membaca" data-en="Resume Reading">Lanjutkan Membaca</button>
+    </div>
+  </div>
+  <div id="protection-toast" class="protection-toast" role="status" aria-live="polite" hidden></div>
+  <div class="print-copyright-notice" aria-hidden="true">Karya ini dilindungi hak cipta. Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Dilarang menyalin, mencetak, atau menyebarluaskan tanpa izin penulis.</div>
+
   <footer><span data-id="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi." data-en="Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. All rights reserved.">Copyright &copy; 2026 Khohar Muhamad Fatahurrohman. Hak cipta dilindungi.</span></footer>
 </body>
 </html>

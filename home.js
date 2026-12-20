@@ -62,6 +62,22 @@
       fizzoUrl: 'https://www.fizzo.org/page/share/?bid=7305258678230187258&isNew=1&from=copy_link&group=2&d=7594464234611144441&u=7368819250702169327&language=id&region=ID',
       pdfUrl: null,
       chapters: []
+    },
+    {
+      slug: 'batal-sejak-semula',
+      num: '05',
+      kind: 'fiksi',
+      edition: 'web',
+      title: 'Batal Sejak Semula',
+      cover: 'cover_batal_sejak_semula.webp',
+      genre: 'Fiksi Hukum & Politik',
+      genreEn: 'Legal & Political Fiction',
+      description: 'Kisah tentang satu surat penyetaraan ijazah yang batal di pengadilan administrasi, satu kursi kekuasaan yang goyah, dan pasal-pasal konstitusi yang diuji di meja orang biasa. Edisi naskah lengkap 30 bab dengan 150 ilustrasi.',
+      descriptionEn: 'A story of one administrative decree annulled in court, one seat of power left hanging, and constitutional clauses tested on the desks of ordinary citizens. Complete 30-chapter web edition with 150 illustrations.',
+      fizzoUrl: null,
+      pdfUrl: null,
+      bookDataUrl: 'buku/batal-sejak-semula/book.json',
+      chapters: []
     }
   ];
 
@@ -75,14 +91,14 @@
 
   function getBookEdition(book) {
     if (book.edition === 'web' || book.edition === 'fizzo' || book.edition === 'hybrid') return book.edition;
-    const hasWeb = Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+    const hasWeb = Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
     if (hasWeb && !book.fizzoUrl) return 'web';
     if (hasWeb && book.fizzoUrl) return 'hybrid';
     return 'fizzo';
   }
 
   function hasLocalReader(book) {
-    return Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+    return Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
   }
 
   // Keep "Artikel" links pointing to the dedicated standalone /artikel/ page
