@@ -444,7 +444,7 @@ function openChapterReader(book, manifest = null) {
           btn.appendChild(mins);
         }
         btn.addEventListener('click', () => {
-          renderChapter(idx, true);
+          turnToChapter(idx, true);
           setTocOpen(false);
         });
         li.appendChild(btn);
@@ -647,9 +647,70 @@ function openChapterReader(book, manifest = null) {
     if (scrollUp) section.scrollIntoView({ behavior: 'smooth' });
   }
 
-  select.addEventListener('change', () => renderChapter(Number(select.value), true));
-  prev.addEventListener('click', () => renderChapter(state.chapter - 1, true));
-  next.addEventListener('click', () => renderChapter(state.chapter + 1, true));
+  let isTurning = false;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const turnClasses = ['is-turning-out-next', 'is-turning-in-next', 'is-turning-out-prev', 'is-turning-in-prev'];
+
+  function turnToChapter(targetIndex, scrollUp = true) {
+    const clamped = Math.max(0, Math.min(chapters.length - 1, targetIndex));
+    if (clamped === state.chapter || isTurning) return;
+    const dir = clamped > state.chapter ? 'next' : 'prev';
+
+    if (reducedMotion) {
+      renderChapter(clamped, scrollUp);
+      return;
+    }
+
+    isTurning = true;
+    paper.classList.remove(...turnClasses);
+    void paper.offsetWidth;
+    paper.classList.add(`is-turning-out-${dir}`);
+
+    setTimeout(() => {
+      renderChapter(clamped, scrollUp);
+      paper.classList.remove(...turnClasses);
+      void paper.offsetWidth;
+      paper.classList.add(`is-turning-in-${dir}`);
+      setTimeout(() => {
+        paper.classList.remove(...turnClasses);
+        isTurning = false;
+      }, 360);
+    }, 190);
+  }
+
+  select.addEventListener('change', () => turnToChapter(Number(select.value), true));
+  prev.addEventListener('click', () => turnToChapter(state.chapter - 1, true));
+  next.addEventListener('click', () => turnToChapter(state.chapter + 1, true));
+
+  // Click outer left/right edge of the book paper to turn pages like a physical book
+  paper.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, figure, img')) return;
+    const rect = paper.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+    if (relX <= 0.12 && state.chapter > 0) {
+      turnToChapter(state.chapter - 1, true);
+    } else if (relX >= 0.88 && state.chapter < chapters.length - 1) {
+      turnToChapter(state.chapter + 1, true);
+    }
+  });
+
+  // Touch swipe left/right to turn pages on mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  paper.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  paper.addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && state.chapter < chapters.length - 1) turnToChapter(state.chapter + 1, true);
+      else if (dx > 0 && state.chapter > 0) turnToChapter(state.chapter - 1, true);
+    }
+  }, { passive: true });
 
   $('font-smaller')?.addEventListener('click', () => { state.fontRem = Math.max(0.95, state.fontRem - 0.08); applyFont(); });
   $('font-reset')?.addEventListener('click', () => { state.fontRem = 1.15; applyFont(); });
@@ -681,10 +742,10 @@ function openChapterReader(book, manifest = null) {
     if (section.hidden) return;
     if (event.key === 'ArrowLeft' && state.chapter > 0) {
       event.preventDefault();
-      renderChapter(state.chapter - 1, true);
+      turnToChapter(state.chapter - 1, true);
     } else if (event.key === 'ArrowRight' && state.chapter < chapters.length - 1) {
       event.preventDefault();
-      renderChapter(state.chapter + 1, true);
+      turnToChapter(state.chapter + 1, true);
     }
   });
 
