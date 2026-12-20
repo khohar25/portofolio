@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3">
+  <title data-id="Flipbook E-Book | Khohar Muhamad Fatahurrohman" data-en="E-Book Flipbook | Khohar Muhamad Fatahurrohman">Flipbook E-Book | Khohar Muhamad Fatahurrohman</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="flipbook.css?v=1">
+  <script defer src="language.js?v=1"></script>
+  <script defer src="vendor/page-flip/page-flip.browser.js"></script>
+  <script type="module" src="flipbook.js?v=1"></script>
+</head>
+<body class="flipbook-body">
+  <header class="fb-topbar">
+    <div class="fb-top-left">
+      <a id="fb-back-link" class="fb-btn" href="index.html#literary" data-id="&larr; Detail Buku" data-en="&larr; Book Details">&larr; Detail Buku</a>
+      <span id="fb-title" class="fb-title">Memuat buku…</span>
+    </div>
+    <div class="fb-top-right">
+      <button type="button" id="fb-toc-btn" class="fb-btn" aria-expanded="false" aria-controls="fb-toc-drawer" data-id="Daftar Isi" data-en="Contents">Daftar Isi</button>
+      <div class="fb-zoom-group" role="group" aria-label="Perbesaran" data-aria-id="Perbesaran" data-aria-en="Zoom">
+        <button type="button" id="fb-zoom-out" class="fb-btn fb-icon-btn" aria-label="Perkecil" title="Perkecil">&minus;</button>
+        <button type="button" id="fb-zoom-reset" class="fb-btn fb-zoom-label" aria-label="Ukuran standar">100%</button>
+        <button type="button" id="fb-zoom-in" class="fb-btn fb-icon-btn" aria-label="Perbesar" title="Perbesar">+</button>
+      </div>
+      <button type="button" id="fb-fullscreen" class="fb-btn" data-id="Layar penuh" data-en="Full screen">Layar penuh</button>
+      <button type="button" class="fb-btn" data-language-toggle aria-label="Ganti bahasa"><span data-language-label>ID / EN</span></button>
+    </div>
+  </header>
+
+  <main class="fb-stage-wrap" id="fb-stage-wrap">
+    <div id="fb-loader" class="fb-loader" role="status" aria-live="polite">
+      <div class="fb-spinner" aria-hidden="true"></div>
+      <p id="fb-loader-text" data-id="Menyiapkan halaman buku…" data-en="Preparing book pages…">Menyiapkan halaman buku…</p>
+    </div>
+
+    <div class="fb-zoom-canvas" id="fb-zoom-canvas">
+      <div class="fb-book-mount" id="fb-book-mount" aria-label="Pembaca buku flipbook"></div>
+    </div>
+
+    <button type="button" id="fb-side-prev" class="fb-side-arrow fb-side-prev" aria-label="Halaman sebelumnya" data-aria-id="Halaman sebelumnya" data-aria-en="Previous page">&lsaquo;</button>
+    <button type="button" id="fb-side-next" class="fb-side-arrow fb-side-next" aria-label="Halaman berikutnya" data-aria-id="Halaman berikutnya" data-aria-en="Next page">&rsaquo;</button>
+  </main>
+
+  <footer class="fb-bottombar">
+    <button type="button" id="fb-prev" class="fb-btn" data-id="&larr; Sebelumnya" data-en="&larr; Previous">&larr; Sebelumnya</button>
+
+    <form id="fb-page-form" class="fb-page-jump">
+      <label for="fb-page-input" data-id="Hal." data-en="p.">Hal.</label>
+      <input id="fb-page-input" type="number" min="1" value="1" inputmode="numeric" aria-label="Nomor halaman">
+      <span id="fb-page-total">/ 1</span>
+      <span id="fb-book-page-note" class="fb-book-page-note"></span>
+    </form>
+
+    <button type="button" id="fb-next" class="fb-btn fb-btn-primary" data-id="Berikutnya &rarr;" data-en="Next &rarr;">Berikutnya &rarr;</button>
+  </footer>
+
+  <aside id="fb-toc-drawer" class="fb-toc-drawer" hidden aria-label="Daftar Isi" data-aria-id="Daftar Isi" data-aria-en="Table of Contents">
+    <div class="fb-toc-head">
+      <div>
+        <h2 data-id="Daftar Isi" data-en="Table of Contents">Daftar Isi</h2>
+        <p id="fb-toc-meta" class="fb-toc-meta"></p>
+      </div>
+      <button type="button" id="fb-toc-close" class="fb-btn" data-id="Tutup" data-en="Close">Tutup</button>
+    </div>
+    <div id="fb-toc-list" class="fb-toc-list"></div>
+  </aside>
+
+  <div id="fb-shield" class="fb-shield" hidden role="alert" aria-live="assertive">
+    <div class="fb-shield-card">
+      <p class="fb-shield-kicker" data-id="Perlindungan Karya" data-en="Content Protection">Perlindungan Karya</p>
+      <h2 data-id="Tampilan buku dijeda" data-en="Book view paused">Tampilan buku dijeda</h2>
+      <p data-id="Karya ini dilindungi hak cipta Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Klik tombol di bawah untuk melanjutkan membaca." data-en="This work is protected by copyright of Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Click below to resume reading.">Karya ini dilindungi hak cipta Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Klik tombol di bawah untuk melanjutkan membaca.</p>
+      <button type="button" id="fb-shield-resume" class="fb-btn fb-btn-primary" data-id="Lanjutkan Membaca" data-en="Resume Reading">Lanjutkan Membaca</button>
+    </div>
+  </div>
+  <div id="fb-toast" class="fb-toast" role="status" aria-live="polite" hidden></div>
+  <div class="print-copyright-notice" aria-hidden="true">Karya ini dilindungi hak cipta. Khohar Muhamad Fatahurrohman (khoharrohman.my.id). Dilarang menyalin, mencetak, atau menyebarluaskan tanpa izin penulis.</div>
+</body>
+</html>

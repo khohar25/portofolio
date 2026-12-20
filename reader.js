@@ -1141,10 +1141,11 @@ async function init() {
       write(kindPill, isNonfiksi ? 'Nonfiksi' : 'Fiksi');
     }
 
+    const hasFlipbook = Boolean(book.flipbookPdf);
     const hasManifest = Boolean(book.bookDataUrl);
     const hasChapters = Array.isArray(book.chapters) && book.chapters.length > 0;
     const hasPdf = Boolean(book.pdfUrl);
-    const edition = book.edition || ((hasManifest || hasChapters || hasPdf) && !book.fizzoUrl ? 'web' : 'fizzo');
+    const edition = book.edition || ((hasFlipbook || hasManifest || hasChapters || hasPdf) && !book.fizzoUrl ? 'web' : 'fizzo');
     const editionPill = $('book-edition-pill');
     if (editionPill) {
       editionPill.hidden = false;
@@ -1156,6 +1157,10 @@ async function init() {
 
     write(document.querySelector('title'), `${book.title} | Ruang Baca Khohar`);
     write($('book-title'), book.title);
+    if (book.subtitle && $('book-subtitle')) {
+      $('book-subtitle').textContent = book.subtitle;
+      $('book-subtitle').hidden = false;
+    }
     $('book-author').textContent = book.author;
     write($('book-theme'), book.theme, book.themeEn || book.theme);
     write($('book-description'), book.description, book.descriptionEn || book.description);
@@ -1171,7 +1176,21 @@ async function init() {
       }
     }
 
-    if (hasManifest) {
+    if (hasFlipbook) {
+      const fbBtn = $('open-flipbook');
+      if (fbBtn) {
+        fbBtn.href = `flipbook.html?buku=${encodeURIComponent(book.slug)}`;
+        fbBtn.hidden = false;
+      }
+      const pagesLabel = book.pagesCount ? `${book.pagesCount} halaman` : 'edisi lengkap';
+      const pagesLabelEn = book.pagesCount ? `${book.pagesCount} pages` : 'complete edition';
+      message(
+        'Tersedia untuk dibaca langsung di web',
+        `Edisi e-book flipbook interaktif (${pagesLabel}). Klik tombol Baca Buku di bawah untuk membuka halaman penuh.`,
+        'Available to read directly on this site',
+        `Interactive flipbook e-book edition (${pagesLabelEn}). Click Read Book below to open the full-screen reader.`
+      );
+    } else if (hasManifest) {
       message('Menyiapkan naskah', 'Memuat buku untuk dibaca di halaman ini.');
       try {
         const manifestRes = await fetch(localFile(book.bookDataUrl), { cache: 'no-cache' });

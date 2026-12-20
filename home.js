@@ -76,7 +76,10 @@
       descriptionEn: 'A story of one administrative decree annulled in court, one seat of power left hanging, and constitutional clauses tested on the desks of ordinary citizens. Complete 30-chapter web edition with 150 illustrations.',
       fizzoUrl: null,
       pdfUrl: null,
-      bookDataUrl: 'buku/batal-sejak-semula/book.json',
+      bookDataUrl: null,
+      flipbookPdf: 'buku/batal-sejak-semula/naskah.pdf',
+      tocUrl: 'buku/batal-sejak-semula/toc.json',
+      pagesCount: 481,
       chapters: []
     }
   ];
@@ -91,14 +94,14 @@
 
   function getBookEdition(book) {
     if (book.edition === 'web' || book.edition === 'fizzo' || book.edition === 'hybrid') return book.edition;
-    const hasWeb = Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+    const hasWeb = Boolean(book.flipbookPdf) || Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
     if (hasWeb && !book.fizzoUrl) return 'web';
     if (hasWeb && book.fizzoUrl) return 'hybrid';
     return 'fizzo';
   }
 
   function hasLocalReader(book) {
-    return Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
+    return Boolean(book.flipbookPdf) || Boolean(book.bookDataUrl) || Boolean(book.pdfUrl) || (Array.isArray(book.chapters) && book.chapters.length > 0);
   }
 
   // Keep "Artikel" links pointing to the dedicated standalone /artikel/ page
@@ -222,7 +225,13 @@
       titleSpan.textContent = book.title;
 
       btn.append(frame, indexSpan, titleSpan);
-      btn.addEventListener('click', () => selectBook(idx));
+      btn.addEventListener('click', () => {
+        if (activeBookIndex === idx && book.flipbookPdf) {
+          location.href = `baca.html?buku=${encodeURIComponent(book.slug)}&lang=${getLang()}`;
+          return;
+        }
+        selectBook(idx);
+      });
       btn.addEventListener('keydown', (e) => {
         const vis = visibleIndices();
         if (!vis.length) return;
