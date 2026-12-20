@@ -16,9 +16,9 @@
     })();
   </script>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="reader.css?v=7">
+  <link rel="stylesheet" href="reader.css?v=8">
   <script defer src="language.js?v=1"></script>
-  <script type="module" src="reader.js?v=10"></script>
+  <script type="module" src="reader.js?v=11"></script>
 </head>
 <body>
   <a class="skip-link" href="#book" data-id="Lewati ke buku" data-en="Skip to book details">Lewati ke buku</a>
@@ -69,6 +69,7 @@
             <label for="chapter-select" class="sr-only" data-id="Pilih Bab" data-en="Select Chapter">Pilih Bab</label>
             <select id="chapter-select"></select>
           </div>
+          <span class="toolbar-page-badge" id="ebook-page-badge" hidden></span>
         </div>
 
         <div class="chapter-tools-right">
@@ -96,14 +97,21 @@
 
       <div class="chapter-stage" id="chapter-stage">
         <article class="chapter-paper" id="chapter-paper">
+          <div class="book-folio-top" id="book-folio-top" hidden>
+            <span id="folio-book-title"></span>
+            <span id="folio-chapter-title"></span>
+          </div>
           <div id="chapter-frontmatter" class="chapter-frontmatter" hidden></div>
           <div id="chapter-part-banner" class="chapter-part-banner" hidden></div>
-          <header class="chapter-header">
+          <header class="chapter-header" id="chapter-header">
             <p class="chapter-kicker" id="chapter-kicker"></p>
             <h2 class="chapter-heading" id="chapter-heading"></h2>
           </header>
           <div class="chapter-prose" id="chapter-prose" lang="id"></div>
           <div id="chapter-disclaimer" class="chapter-disclaimer" hidden></div>
+          <footer class="book-folio-bottom" id="book-folio-bottom" hidden>
+            <span id="folio-page-number"></span>
+          </footer>
         </article>
       </div>
 

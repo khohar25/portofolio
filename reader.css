@@ -371,6 +371,49 @@ h1 {
   font-weight: 600;
   max-width: min(68vw, 22rem);
 }
+.toolbar-page-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0 .7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.book-folio-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -.4rem 0 1.5rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--ebook-paper-line, var(--line));
+  font-size: .74rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ebook-paper-muted, var(--muted));
+}
+.book-folio-top span:last-child {
+  text-transform: none;
+  letter-spacing: .01em;
+  font-style: italic;
+  text-align: right;
+}
+.book-folio-bottom {
+  margin-top: 2.15rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--ebook-paper-line, var(--line));
+  text-align: center;
+  font: 600 .84rem/1 var(--serif);
+  letter-spacing: .06em;
+  color: var(--ebook-paper-muted, var(--muted));
+  font-variant-numeric: tabular-nums;
+}
 .font-controls {
   display: inline-flex;
   gap: .3rem;
