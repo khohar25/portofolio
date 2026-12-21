@@ -2,19 +2,30 @@
 
 Personal website: https://khoharrohman.my.id/
 
-Khohar Muhamad Fatahurrohman writes articles and books across two rubrics: Fiction (rooted in Javanese and Bantenese traditions) and Nonfiction (Indonesian constitutional law and Javanese cultural history), while studying D4 Informatics Engineering at Politeknik Negeri Malang.
+Khohar Muhamad Fatahurrohman writes articles and books across two rubrics: Fiction (set in Java, centered on Javanese and Sundanese traditions) and Nonfiction (social sciences and humanities: history, culture, law, and public affairs), while studying D4 Informatics Engineering at Politeknik Negeri Malang.
 
 ## Books (Fiction & Nonfiction)
 - Rajah Kolocokro (Fiction)
 - Ilmu Ajian Brajamusti (Fiction)
 - Ilmu Debus (Fiction)
 - Pelet Pandangan Pertama (Fiction)
+- Batal Sejak Semula (Fiction, web flipbook edition)
 
 ## Education
 - Politeknik Negeri Malang: D4 Teknik Informatika (2025 - present)
 - SMKS Trisakti Ngawi: Teknik Komputer dan Jaringan (2022 - 2025)
 - MTsN 2 Ngawi: Madrasah Tsanawiyah (2019 - 2022)
 - SDN Beberan 1: Sekolah Dasar, Ciruas, Serang, Banten (2013 - 2019)
+
+## Awards (8 National Gold Medals, A+)
+- FSBN 2026 (Biologi, PON Indonesia)
+- FASNAS 2026 (Bahasa Inggris, PUSKANTARA)
+- OSP 2026 (Bahasa Inggris, PUSKANAS)
+- ISMO 2026 (Fisika, Braindicator Indonesia)
+- OSPENAS 2026 (Fisika, PUSKANTARA)
+- KSNHP 2026 (Fisika, Braindicator Indonesia)
+- ONSB 2023 (Astronomi, Braindicator Indonesia)
+- ONSB 2023 (Sosiologi, Braindicator Indonesia)
 
 ## Contact and code
 - Email: khoharrohman@gmail.com

@@ -728,6 +728,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   gap: .85rem 1rem;
   margin-bottom: 1.25rem;
 }
+.record-bar.is-secondary {
+  margin-top: 2.75rem;
+}
+.record-sub {
+  margin: .35rem 0 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
 .seg-control {
   display: inline-flex;
   flex-wrap: wrap;

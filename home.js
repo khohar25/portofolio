@@ -615,9 +615,9 @@
 
     items.push({
       title: en ? 'Articles Page (Fiction & Nonfiction)' : 'Halaman Artikel (Fiksi & Nonfiksi)',
-      sub: en ? 'Constitutional Law, Javanese Cultural History & Stories' : 'Hukum Tata Negara, Sejarah Budaya Jawa & Cerita',
+      sub: en ? 'Social Humanities & Javanese-Sundanese Fiction' : 'Sosial Humaniora & Fiksi Jawa-Sunda',
       kind: en ? 'Page' : 'Halaman',
-      keywords: 'artikel berita harian hukum tata negara htn sejarah jawa santet pelet folklor fiksi nonfiksi kajian tulisan',
+      keywords: 'artikel sosial humaniora sejarah budaya hukum tata negara htn jawa sunda folklor fiksi nonfiksi kajian tulisan',
       action: () => {
         location.href = `artikel/?lang=${getLang()}`;
       }
@@ -651,6 +651,13 @@
         kind: en ? 'Education' : 'Pendidikan',
         keywords: 'sdn beberan 1 sd sekolah dasar ciruas serang banten pendidikan',
         target: '#jejak'
+      },
+      {
+        title: en ? 'Awards & Honors (8 Gold Medals)' : 'Piagam & Penghargaan (8 Medali Emas A+)',
+        sub: en ? 'FSBN, FASNAS, OSP, ISMO, OSPENAS, KSNHP (2026) & ONSB (2023)' : 'FSBN, FASNAS, OSP, ISMO, OSPENAS, KSNHP (2026) & ONSB (2023)',
+        kind: en ? 'Awards' : 'Prestasi',
+        keywords: 'piagam penghargaan prestasi medali emas olimpiade fsbn fasnas osp ismo ospenas ksnhp onsb fisika biologi bahasa inggris astronomi sosiologi',
+        target: '#prestasi'
       },
       {
         title: en ? 'Correspondence & Direct Email' : 'Korespondensi & Surel Langsung',
