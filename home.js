@@ -796,9 +796,119 @@
     }
   });
 
+  // 8. E-Piagam Lightbox Viewer
+  const AWARDS = [
+    {
+      title: 'FSBN 2026 · Biologi',
+      titleEn: 'FSBN 2026 · Biology',
+      meta: 'Medali Emas (A+) · PON Indonesia · Perguruan Tinggi · 14 Jun 2026',
+      metaEn: 'Gold Medal (A+) · PON Indonesia · University · Jun 14, 2026',
+      src: 'piagam/fsbn-2026-biologi.webp'
+    },
+    {
+      title: 'FASNAS 2026 · Bahasa Inggris',
+      titleEn: 'FASNAS 2026 · English',
+      meta: 'Medali Emas (A+) · PUSKANTARA · Perguruan Tinggi · 7 Jun 2026',
+      metaEn: 'Gold Medal (A+) · PUSKANTARA · University · Jun 7, 2026',
+      src: 'piagam/fasnas-2026-bahasa-inggris.webp'
+    },
+    {
+      title: 'OSP 2026 · Bahasa Inggris',
+      titleEn: 'OSP 2026 · English',
+      meta: 'Medali Emas (A+) · PUSKANAS · Perguruan Tinggi · 31 Mei 2026',
+      metaEn: 'Gold Medal (A+) · PUSKANAS · University · May 31, 2026',
+      src: 'piagam/osp-2026-bahasa-inggris.webp'
+    },
+    {
+      title: 'ISMO 2026 · Fisika',
+      titleEn: 'ISMO 2026 · Physics',
+      meta: 'Medali Emas (A+) · Braindicator Indonesia · Perguruan Tinggi · 31 Mei 2026',
+      metaEn: 'Gold Medal (A+) · Braindicator Indonesia · University · May 31, 2026',
+      src: 'piagam/ismo-2026-fisika.webp'
+    },
+    {
+      title: 'OSPENAS 2026 · Fisika',
+      titleEn: 'OSPENAS 2026 · Physics',
+      meta: 'Medali Emas (A+) · PUSKANTARA · Perguruan Tinggi · 10 Mei 2026',
+      metaEn: 'Gold Medal (A+) · PUSKANTARA · University · May 10, 2026',
+      src: 'piagam/ospenas-2026-fisika.webp'
+    },
+    {
+      title: 'KSNHP 2026 · Fisika',
+      titleEn: 'KSNHP 2026 · Physics',
+      meta: 'Medali Emas (A+) · Braindicator Indonesia · Perguruan Tinggi · 3 Mei 2026',
+      metaEn: 'Gold Medal (A+) · Braindicator Indonesia · University · May 3, 2026',
+      src: 'piagam/ksnhp-2026-fisika.webp'
+    },
+    {
+      title: 'ONSB 2023 · Astronomi',
+      titleEn: 'ONSB 2023 · Astronomy',
+      meta: 'Medali Emas (A+) · Braindicator Indonesia · SMA/MA/SMK · 29 Jan 2023',
+      metaEn: 'Gold Medal (A+) · Braindicator Indonesia · High School · Jan 29, 2023',
+      src: 'piagam/onsb-2023-astronomi.webp'
+    },
+    {
+      title: 'ONSB 2023 · Sosiologi',
+      titleEn: 'ONSB 2023 · Sociology',
+      meta: 'Medali Emas (A+) · Braindicator Indonesia · SMA/MA/SMK · 29 Jan 2023',
+      metaEn: 'Gold Medal (A+) · Braindicator Indonesia · High School · Jan 29, 2023',
+      src: 'piagam/onsb-2023-sosiologi.webp'
+    }
+  ];
+
+  const piagamDialog = document.getElementById('piagam-dialog');
+  let refreshPiagam = () => {};
+  if (piagamDialog) {
+    const pTitle = document.getElementById('piagam-title');
+    const pMeta = document.getElementById('piagam-meta');
+    const pCounter = document.getElementById('piagam-counter');
+    const pImg = document.getElementById('piagam-img');
+    const pClose = document.getElementById('piagam-close');
+    const pPrev = document.getElementById('piagam-prev');
+    const pNext = document.getElementById('piagam-next');
+    let pIndex = 0;
+
+    function renderPiagam(idx) {
+      pIndex = (idx + AWARDS.length) % AWARDS.length;
+      const item = AWARDS[pIndex];
+      const en = getLang() === 'en';
+      if (pCounter) pCounter.textContent = `${pad2(pIndex + 1)} / ${pad2(AWARDS.length)}`;
+      if (pTitle) pTitle.textContent = en ? item.titleEn : item.title;
+      if (pMeta) pMeta.textContent = en ? item.metaEn : item.meta;
+      if (pImg) {
+        pImg.src = item.src;
+        pImg.alt = en ? `Certificate: ${item.titleEn}` : `E-Piagam: ${item.title}`;
+      }
+    }
+
+    refreshPiagam = () => {
+      if (piagamDialog.open) renderPiagam(pIndex);
+    };
+
+    document.querySelectorAll('.award-view-btn[data-award-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderPiagam(Number(btn.dataset.awardIdx) || 0);
+        if (typeof piagamDialog.showModal === 'function') piagamDialog.showModal();
+      });
+    });
+
+    pPrev?.addEventListener('click', () => renderPiagam(pIndex - 1));
+    pNext?.addEventListener('click', () => renderPiagam(pIndex + 1));
+    pClose?.addEventListener('click', () => piagamDialog.close());
+    piagamDialog.addEventListener('click', (e) => {
+      if (e.target === piagamDialog) piagamDialog.close();
+    });
+    piagamDialog.addEventListener('contextmenu', (e) => e.preventDefault());
+    piagamDialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderPiagam(pIndex - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); renderPiagam(pIndex + 1); }
+    });
+  }
+
   document.addEventListener('site:languagechange', () => {
     renderShelfTiles();
     syncShelfVisibility();
+    refreshPiagam();
     if (dialog?.open) renderSearch(searchInput?.value || '');
   });
 })();
