@@ -647,9 +647,9 @@
       },
       {
         title: 'SDN Beberan 1',
-        sub: en ? 'Elementary School (2013 - 2019)' : 'Sekolah Dasar (2013 - 2019)',
+        sub: en ? 'Elementary School · Ciruas, Serang, Banten (2013 - 2019)' : 'Sekolah Dasar · Ciruas, Serang, Banten (2013 - 2019)',
         kind: en ? 'Education' : 'Pendidikan',
-        keywords: 'sdn beberan 1 sd sekolah dasar ngawi pendidikan',
+        keywords: 'sdn beberan 1 sd sekolah dasar ciruas serang banten pendidikan',
         target: '#jejak'
       },
       {
