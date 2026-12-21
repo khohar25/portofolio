@@ -251,14 +251,14 @@ ARCHIVE_TRANSLATIONS = {
     'Artikel': 'Articles',
     'Artikel | Khohar Rohman': 'Articles | Khohar Rohman',
     'Halaman khusus artikel Khohar Muhamad Fatahurrohman: tulisan nonfiksi sosial humaniora (sejarah, budaya, hukum, dan isu sosial) serta cerita fiksi berlatar Pulau Jawa.': 'Dedicated articles page by Khohar Muhamad Fatahurrohman: nonfiction in the social sciences and humanities (history, culture, law, and social issues), alongside fiction set in Java.',
-    'Seluruh tulisan dikelompokkan ke dalam dua rubrik, yaitu Nonfiksi (sosial humaniora: sejarah, budaya, hukum, dan isu sosial kemasyarakatan) dan Fiksi (cerita rekaan berlatar tradisi Jawa dan Sunda), agar konteks setiap tulisan jelas bagi pembaca.': 'All entries are organized into two rubrics, Nonfiction (social sciences and humanities: history, culture, law, and public affairs) and Fiction (imaginative stories rooted in Javanese and Sundanese traditions), so readers immediately know the context of every piece.',
+    'Seluruh tulisan dikelompokkan ke dalam dua kategori, yaitu Nonfiksi (sosial humaniora: sejarah, budaya, hukum, dan isu sosial kemasyarakatan) dan Fiksi (cerita rekaan berlatar tradisi Jawa dan Sunda), agar konteks setiap tulisan jelas bagi pembaca.': 'All entries are organized into two categories, Nonfiction (social sciences and humanities: history, culture, law, and public affairs) and Fiction (imaginative stories rooted in Javanese and Sundanese traditions), so readers immediately know the context of every piece.',
     'Nonfiksi · Sosial Humaniora': 'Nonfiction · Social Humanities',
     'Tulisan faktual seputar sosial humaniora yang mencakup sejarah dan budaya Pulau Jawa, tinjauan hukum serta kebijakan publik, dan isu kemasyarakatan.': 'Factual writing in the social sciences and humanities covering Javanese history and culture, commentary on law and public policy, and social issues.',
     'Fiksi · Jawa & Sunda': 'Fiction · Java & Sunda',
     'Cerita pendek, fragmen naratif, dan karya rekaan imajinatif berlatar Pulau Jawa (terutama tradisi suku Jawa dan Sunda) yang dipisahkan dari tulisan faktual.': 'Short stories, narrative fragments, and imaginative fiction set in Java (centered on Javanese and Sundanese traditions), clearly separated from factual reporting.',
     'Daftar Artikel': 'Article Index',
     'Belum ada artikel yang diterbitkan.': 'No articles have been published yet.',
-    'Artikel harian pada rubrik Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.': 'Daily articles across Nonfiction and Fiction rubrics will appear on this dedicated page once published.',
+    'Artikel harian pada kategori Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.': 'Daily articles across Nonfiction and Fiction will appear on this dedicated page once published.',
     'Beranda': 'Home',
     'Buku': 'Books',
     'Profil': 'Profile',
@@ -439,12 +439,12 @@ def shell(
 RUBRIC_CARDS_HTML = (
     '<div class="rubric-grid">'
     '<div class="rubric-card" data-pick-rubrik="nonfiksi">'
-    '<span class="portal-kicker" data-id="Rubrik Nonfiksi" data-en="Nonfiction Rubric">Rubrik Nonfiksi</span>'
+    '<span class="portal-kicker" data-id="Nonfiksi" data-en="Nonfiction">Nonfiksi</span>'
     '<h2>Nonfiksi &middot; Sosial Humaniora</h2>'
     '<p>Tulisan faktual seputar sosial humaniora yang mencakup sejarah dan budaya Pulau Jawa, tinjauan hukum serta kebijakan publik, dan isu kemasyarakatan.</p>'
     '</div>'
     '<div class="rubric-card" data-pick-rubrik="fiksi">'
-    '<span class="portal-kicker" data-id="Rubrik Fiksi" data-en="Fiction Rubric">Rubrik Fiksi</span>'
+    '<span class="portal-kicker" data-id="Fiksi" data-en="Fiction">Fiksi</span>'
     '<h2>Fiksi &middot; Jawa &amp; Sunda</h2>'
     '<p>Cerita pendek, fragmen naratif, dan karya rekaan imajinatif berlatar Pulau Jawa (terutama tradisi suku Jawa dan Sunda) yang dipisahkan dari tulisan faktual.</p>'
     '</div>'
@@ -492,18 +492,18 @@ HOMEPAGE_PORTAL_SECTION = '''<!-- NEWS-SECTION:START -->
                 <div class="section-head">
                     <div>
                         <h2 id="artikel-portal-heading" class="section-title" data-id="Artikel" data-en="Articles">Artikel</h2>
-                        <p class="section-sub" data-id="Tulisan berkala dalam dua rubrik terpisah, Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel." data-en="Regular writing across two separate rubrics, Nonfiction and Fiction, published on the dedicated articles page.">Tulisan berkala dalam dua rubrik terpisah, Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel.</p>
+                        <p class="section-sub" data-id="Tulisan berkala dalam kategori Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel." data-en="Regular writing across Nonfiction and Fiction, published on the dedicated articles page.">Tulisan berkala dalam kategori Nonfiksi dan Fiksi, dimuat pada halaman khusus artikel.</p>
                     </div>
                     <a href="artikel/" class="btn-solid" data-id="Buka Halaman Artikel &rarr;" data-en="Open Articles Page &rarr;">Buka Halaman Artikel &rarr;</a>
                 </div>
                 <div class="portal-cards">
                     <a href="artikel/?rubrik=nonfiksi" class="portal-card">
-                        <span class="portal-kicker" data-id="Rubrik Nonfiksi" data-en="Nonfiction Rubric">Rubrik Nonfiksi</span>
+                        <span class="portal-kicker" data-id="Nonfiksi" data-en="Nonfiction">Nonfiksi</span>
                         <h3 data-id="Sosial Humaniora" data-en="Social Sciences &amp; Humanities">Sosial Humaniora</h3>
                         <p data-id="Tulisan faktual seputar sejarah dan budaya Pulau Jawa, tinjauan hukum serta kebijakan publik, dan isu kemasyarakatan." data-en="Factual notes on Javanese history and culture, commentary on law and public policy, and social issues.">Tulisan faktual seputar sejarah dan budaya Pulau Jawa, tinjauan hukum serta kebijakan publik, dan isu kemasyarakatan.</p>
                     </a>
                     <a href="artikel/?rubrik=fiksi" class="portal-card">
-                        <span class="portal-kicker" data-id="Rubrik Fiksi" data-en="Fiction Rubric">Rubrik Fiksi</span>
+                        <span class="portal-kicker" data-id="Fiksi" data-en="Fiction">Fiksi</span>
                         <h3 data-id="Cerita &amp; Folklor Jawa-Sunda" data-en="Javanese &amp; Sundanese Folklore Fiction">Cerita &amp; Folklor Jawa-Sunda</h3>
                         <p data-id="Cerita rekaan dan fragmen naratif berlatar Pulau Jawa, terutama tradisi suku Jawa dan Sunda, yang dipisahkan secara jelas dari tulisan nonfiksi." data-en="Imaginative short stories and narratives set in Java, centered on Javanese and Sundanese traditions, clearly separated from nonfiction.">Cerita rekaan dan fragmen naratif berlatar Pulau Jawa, terutama tradisi suku Jawa dan Sunda, yang dipisahkan secara jelas dari tulisan nonfiksi.</p>
                     </a>
@@ -680,7 +680,7 @@ def build(root=ROOT):
 
     toolbar_html = (
         '<div class="desk-filter-bar">'
-        '<div class="seg-control" role="tablist" aria-label="Filter rubrik artikel" data-aria-id="Filter rubrik artikel" data-aria-en="Filter article rubrics">'
+        '<div class="seg-control" role="tablist" aria-label="Filter kategori artikel" data-aria-id="Filter kategori artikel" data-aria-en="Filter article categories">'
         '<button type="button" class="seg-btn is-active" data-desk-filter="all" role="tab" aria-selected="true">Semua</button>'
         '<button type="button" class="seg-btn" data-desk-filter="nonfiksi" role="tab" aria-selected="false">Nonfiksi</button>'
         '<button type="button" class="seg-btn" data-desk-filter="fiksi" role="tab" aria-selected="false">Fiksi</button>'
@@ -693,7 +693,7 @@ def build(root=ROOT):
     intro_html = (
         '<div class="page-intro">'
         '<h1>Artikel</h1>'
-        '<p>Seluruh tulisan dikelompokkan ke dalam dua rubrik, yaitu Nonfiksi (sosial humaniora: sejarah, budaya, hukum, dan isu sosial kemasyarakatan) dan Fiksi (cerita rekaan berlatar tradisi Jawa dan Sunda), agar konteks setiap tulisan jelas bagi pembaca.</p>'
+        '<p>Seluruh tulisan dikelompokkan ke dalam dua kategori, yaitu Nonfiksi (sosial humaniora: sejarah, budaya, hukum, dan isu sosial kemasyarakatan) dan Fiksi (cerita rekaan berlatar tradisi Jawa dan Sunda), agar konteks setiap tulisan jelas bagi pembaca.</p>'
         '</div>\n'
         + RUBRIC_CARDS_HTML
         + toolbar_html
@@ -715,7 +715,7 @@ def build(root=ROOT):
             + intro_html
             + '<section class="news-empty-state" aria-labelledby="empty-title">'
             '<h2 id="empty-title">Belum ada artikel yang diterbitkan.</h2>'
-            '<p>Artikel harian pada rubrik Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.</p>'
+            '<p>Artikel harian pada kategori Nonfiksi maupun Fiksi akan ditampilkan di halaman khusus ini setelah diterbitkan.</p>'
             '</section></main>'
         )
         archive_robots = 'index,follow'
@@ -761,7 +761,7 @@ def build(root=ROOT):
         if kind == 'fiksi':
             banner_html = (
                 '<div class="classification-banner" role="note">'
-                '<strong data-id="Rubrik: Fiksi (Cerita Rekaan)" data-en="Rubric: Fiction">Rubrik: Fiksi (Cerita Rekaan)</strong>'
+                '<strong data-id="Fiksi (Cerita Rekaan)" data-en="Fiction">Fiksi (Cerita Rekaan)</strong>'
                 '<span data-id="Tulisan ini merupakan karya fiksi imajinatif berlatar tradisi atau folklor lokal, bukan laporan peristiwa faktual maupun kajian sejarah." '
                 'data-en="This entry is a work of imaginative fiction inspired by local folklore, not factual reporting or historical scholarship.">'
                 'Tulisan ini merupakan karya fiksi imajinatif berlatar tradisi atau folklor lokal, bukan laporan peristiwa faktual maupun kajian sejarah.</span>'
@@ -770,10 +770,10 @@ def build(root=ROOT):
         else:
             banner_html = (
                 '<div class="classification-banner" role="note">'
-                '<strong data-id="Rubrik: Nonfiksi (Kajian &amp; Fakta)" data-en="Rubric: Nonfiction">Rubrik: Nonfiksi (Kajian &amp; Fakta)</strong>'
-                '<span data-id="Tulisan ini merupakan catatan nonfiksi dalam rubrik sosial humaniora yang disusun berdasarkan sumber hukum, literatur sejarah dan budaya, atau informasi faktual yang dapat diverifikasi." '
+                '<strong data-id="Nonfiksi (Kajian &amp; Fakta)" data-en="Nonfiction">Nonfiksi (Kajian &amp; Fakta)</strong>'
+                '<span data-id="Tulisan ini merupakan catatan nonfiksi dalam kategori sosial humaniora yang disusun berdasarkan sumber hukum, literatur sejarah dan budaya, atau informasi faktual yang dapat diverifikasi." '
                 'data-en="This entry is a nonfiction article in the social sciences and humanities based on primary legal sources, historical and cultural literature, or verifiable factual reporting.">'
-                'Tulisan ini merupakan catatan nonfiksi dalam rubrik sosial humaniora yang disusun berdasarkan sumber hukum, literatur sejarah dan budaya, atau informasi faktual yang dapat diverifikasi.</span>'
+                'Tulisan ini merupakan catatan nonfiksi dalam kategori sosial humaniora yang disusun berdasarkan sumber hukum, literatur sejarah dan budaya, atau informasi faktual yang dapat diverifikasi.</span>'
                 '</div>'
             )
 

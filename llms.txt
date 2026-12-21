@@ -2,7 +2,7 @@
 
 Personal website: https://khoharrohman.my.id/
 
-Khohar Muhamad Fatahurrohman writes articles and books across two rubrics: Fiction (set in Java, centered on Javanese and Sundanese traditions) and Nonfiction (social sciences and humanities: history, culture, law, and public affairs), while studying D4 Informatics Engineering at Politeknik Negeri Malang.
+Khohar Muhamad Fatahurrohman writes articles and books in two categories: Fiction (set in Java, centered on Javanese and Sundanese traditions) and Nonfiction (social sciences and humanities: history, culture, law, and public affairs), while studying D4 Informatics Engineering at Politeknik Negeri Malang.
 
 ## Books (Fiction & Nonfiction)
 - Rajah Kolocokro (Fiction)

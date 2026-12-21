@@ -267,11 +267,11 @@
       if (currentBookKind === 'nonfiksi') {
         editionEmptyText.textContent = en
           ? 'Nonfiction books are currently in preparation.'
-          : 'Buku untuk rubrik Nonfiksi sedang disiapkan.';
+          : 'Buku untuk kategori Nonfiksi sedang disiapkan.';
       } else {
         editionEmptyText.textContent = en
-          ? 'No books in this rubric yet.'
-          : 'Belum ada buku pada rubrik ini.';
+          ? 'No books in this category yet.'
+          : 'Belum ada buku pada kategori ini.';
       }
     }
     if (showcaseLayout) showcaseLayout.hidden = isEmpty;
