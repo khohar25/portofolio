@@ -660,13 +660,6 @@
         target: '#prestasi'
       },
       {
-        title: en ? 'Organizations & Student Programs' : 'Organisasi & Program Mahasiswa',
-        sub: en ? 'IMM Delphinium, Google Student Ambassador, FORPIS, DKC Ngawi, PMR, Pramuka, IPM' : 'IMM Delphinium, Google Student Ambassador, FORPIS, DKC Ngawi, PMR, Pramuka, IPM',
-        kind: en ? 'Experience' : 'Organisasi',
-        keywords: 'organisasi imm delphinium google student ambassador forpis dkc ngawi pmr pramuka ipm ketua humas',
-        target: '#organisasi'
-      },
-      {
         title: en ? 'Contact & Direct Email' : 'Kontak & Email Langsung',
         sub: 'khoharrohman@gmail.com',
         kind: en ? 'Contact' : 'Kontak',
