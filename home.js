@@ -660,7 +660,7 @@
         target: '#prestasi'
       },
       {
-        title: en ? 'Correspondence & Direct Email' : 'Korespondensi & Surel Langsung',
+        title: en ? 'Contact & Direct Email' : 'Kontak & Email Langsung',
         sub: 'khoharrohman@gmail.com',
         kind: en ? 'Contact' : 'Kontak',
         keywords: 'kontak email surel pesan formulir hubungi ngawi',
