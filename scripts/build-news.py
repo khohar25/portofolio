@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIKEL_DIR = ROOT / 'artikel'
 SITE_URL = 'https://khoharrohman.my.id'
 AUTHOR_NAME = 'Khohar Muhamad Fatahurrohman'
-HOME_CSS_VERSION = '11'
+HOME_CSS_VERSION = '13'
 CSS_VERSION = '5'
 
 months = [
@@ -842,7 +842,25 @@ def build(root=ROOT):
             encoding='utf-8',
         )
 
-    sitemap_urls = ['', 'artikel/']
+    buku_urls = []
+    buku_path = root / 'buku.json'
+    if buku_path.exists():
+        buku_data = json.loads(buku_path.read_text(encoding='utf-8'))
+        if isinstance(buku_data, list):
+            for book in buku_data:
+                if not isinstance(book, dict):
+                    continue
+                slug = book.get('slug')
+                has_reader = bool(
+                    book.get('flipbookPdf')
+                    or book.get('bookDataUrl')
+                    or book.get('pdfUrl')
+                    or book.get('chapters')
+                )
+                if slug and has_reader:
+                    buku_urls.append(f'baca.html?buku={slug}')
+
+    sitemap_urls = [''] + buku_urls + ['artikel/']
     if items:
         sitemap_urls.extend(f"artikel/{item['slug']}.html" for item in items)
 

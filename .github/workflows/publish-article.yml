@@ -1,0 +1,135 @@
+name: Publish Article
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-article
+  cancel-in-progress: false
+
+on:
+  repository_dispatch:
+    types: [publish_article]
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Kategori utama tulisan"
+        type: choice
+        options:
+          - nonfiksi
+          - fiksi
+        required: true
+        default: nonfiksi
+      category:
+        description: "Subkategori (misal: Hukum Tata Negara, Sejarah & Budaya Jawa, Cerita Fiksi)"
+        type: string
+        required: true
+        default: Hukum Tata Negara
+      title:
+        description: "Judul artikel"
+        type: string
+        required: true
+      excerpt:
+        description: "Ringkasan singkat 1 sampai 2 kalimat"
+        type: string
+        required: true
+      body:
+        description: "Isi artikel. Pisahkan paragraf dengan baris kosong, awali subjudul dengan '## '"
+        type: string
+        required: true
+      slug:
+        description: "Slug URL opsional (kosongkan untuk otomatis dari judul)"
+        type: string
+        required: false
+      title_en:
+        description: "Judul bahasa Inggris (opsional)"
+        type: string
+        required: false
+      excerpt_en:
+        description: "Ringkasan bahasa Inggris (opsional)"
+        type: string
+        required: false
+      body_en:
+        description: "Isi artikel bahasa Inggris (opsional, jumlah blok harus sama dengan body)"
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - berita.json
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publish from repository_dispatch payload
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PUBLISH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: python scripts/publish-from-payload.py
+
+      - name: Publish from workflow_dispatch inputs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          INPUT_KIND: ${{ inputs.kind }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_EXCERPT: ${{ inputs.excerpt }}
+          INPUT_BODY: ${{ inputs.body }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_TITLE_EN: ${{ inputs.title_en }}
+          INPUT_EXCERPT_EN: ${{ inputs.excerpt_en }}
+          INPUT_BODY_EN: ${{ inputs.body_en }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+
+          payload = {
+              "kind": os.environ["INPUT_KIND"],
+              "category": os.environ["INPUT_CATEGORY"],
+              "title": os.environ["INPUT_TITLE"],
+              "excerpt": os.environ["INPUT_EXCERPT"],
+              "body": os.environ["INPUT_BODY"],
+          }
+          for env_key, field in [
+              ("INPUT_SLUG", "slug"),
+              ("INPUT_TITLE_EN", "titleEn"),
+              ("INPUT_EXCERPT_EN", "excerptEn"),
+              ("INPUT_BODY_EN", "bodyEn"),
+          ]:
+              val = os.environ.get(env_key, "").strip()
+              if val:
+                  payload[field] = val
+
+          env = dict(os.environ)
+          env["PUBLISH_PAYLOAD"] = json.dumps(payload, ensure_ascii=False)
+          raise SystemExit(subprocess.call([sys.executable, "scripts/publish-from-payload.py"], env=env))
+          PY
+
+      - name: Rebuild articles on berita.json push
+        if: github.event_name == 'push'
+        run: python scripts/build-news.py
+
+      - name: Commit and push generated site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add berita.json artikel/ index.html sitemap.xml
+            git commit -m "content: publish article [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No changes to commit."
+          fi
