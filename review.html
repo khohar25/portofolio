@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="review.css?v=1">
-  <script defer src="review.js?v=1"></script>
+  <script defer src="review.js?v=2"></script>
 </head>
 <body>
   <!-- Auth Gate -->
@@ -24,13 +24,15 @@
     <div class="auth-card">
       <p class="eyebrow">Akses Privat</p>
       <h1 id="auth-title">Ruang Tinjau Draf</h1>
-      <p class="auth-desc">Halaman ini disembunyikan dari mesin pencari. Masukkan API Key situs Anda untuk melihat antrean draf, meminta revisi AI, atau menyetujui publikasi.</p>
+      <p class="auth-desc">Halaman ini disembunyikan dari mesin pencari. Masuk dengan akun Anda untuk meninjau draf, meminta revisi AI, atau menyetujui publikasi.</p>
 
       <form id="auth-form" class="auth-form">
-        <label for="api-key-input">API Key (<code>ARTICLE_API_KEY</code>)</label>
+        <label for="username-input">Username</label>
+        <input id="username-input" type="text" autocomplete="username" placeholder="Username Anda" required style="width:100%;padding:.6rem .8rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);">
+        <label for="password-input">Kata Sandi</label>
         <div class="key-input-row">
-          <input id="api-key-input" type="password" autocomplete="off" placeholder="khr_live_..." required>
-          <button type="button" id="toggle-key-vis" class="btn-line btn-sm" aria-label="Tampilkan atau sembunyikan API Key">Lihat</button>
+          <input id="password-input" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          <button type="button" id="toggle-pw-vis" class="btn-line btn-sm" aria-label="Tampilkan atau sembunyikan kata sandi">Lihat</button>
         </div>
         <p id="auth-error" class="form-error" role="alert" hidden></p>
         <button type="submit" id="auth-submit" class="btn-solid">Masuk</button>
@@ -44,6 +46,7 @@
       <div class="topbar-left">
         <span class="brand">Ruang Tinjau Draf</span>
         <span class="badge-mono" id="queue-count">0 draf</span>
+        <span class="badge-mono" id="user-badge" hidden></span>
         <span class="badge-private">Privat &middot; Noindex</span>
       </div>
       <div class="topbar-right">

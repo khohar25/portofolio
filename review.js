@@ -1,11 +1,10 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'khoharReviewApiKey';
   const $ = (id) => document.getElementById(id);
 
   const state = {
-    apiKey: '',
+    username: '',
     drafts: [],
     selectedId: null,
     previewLang: 'id',
@@ -63,12 +62,12 @@
 
   async function apiFetch(path, options = {}) {
     const headers = {
-      'X-API-Key': state.apiKey,
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...(options.headers || {}),
     };
     const res = await fetch(path, {
       ...options,
+      credentials: 'same-origin',
       headers,
       cache: 'no-store',
     });
@@ -296,7 +295,7 @@
   async function loadDrafts(showFeedback = false) {
     const res = await apiFetch('/api/drafts');
     if (res.status === 401) {
-      logout('API Key tidak valid atau telah diubah.');
+      resetToLogin('Sesi berakhir. Silakan login kembali.');
       return false;
     }
     if (!res.ok) {
@@ -324,6 +323,11 @@
   function enterWorkspace() {
     $('auth-gate').hidden = true;
     $('workspace').hidden = false;
+    const ub = $('user-badge');
+    if (ub && state.username) {
+      ub.textContent = state.username;
+      ub.hidden = false;
+    }
     if (!state.tickTimer) {
       state.tickTimer = setInterval(() => {
         document.querySelectorAll('.draft-item-timer[data-target]').forEach((el) => {
@@ -333,16 +337,17 @@
     }
   }
 
-  function logout(errMsg = '') {
-    state.apiKey = '';
+  function resetToLogin(errMsg = '') {
+    state.username = '';
     state.drafts = [];
     state.selectedId = null;
     if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
     if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    const ub = $('user-badge');
+    if (ub) { ub.textContent = ''; ub.hidden = true; }
     $('workspace').hidden = true;
     $('auth-gate').hidden = false;
-    $('api-key-input').value = '';
+    $('password-input').value = '';
     if (errMsg) {
       $('auth-error').textContent = errMsg;
       $('auth-error').hidden = false;
@@ -351,29 +356,40 @@
     }
   }
 
+  async function logout(errMsg = '') {
+    try { await apiFetch('/api/auth', { method: 'DELETE' }); } catch { /* ignore */ }
+    resetToLogin(errMsg);
+  }
+
   // Events
-  $('toggle-key-vis').addEventListener('click', () => {
-    const inp = $('api-key-input');
+  $('toggle-pw-vis').addEventListener('click', () => {
+    const inp = $('password-input');
     const isPw = inp.type === 'password';
     inp.type = isPw ? 'text' : 'password';
-    $('toggle-key-vis').textContent = isPw ? 'Tutup' : 'Lihat';
+    $('toggle-pw-vis').textContent = isPw ? 'Tutup' : 'Lihat';
   });
 
   $('auth-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const key = $('api-key-input').value.trim();
-    if (!key) return;
+    const username = $('username-input').value.trim();
+    const password = $('password-input').value;
+    if (!username || !password) return;
     $('auth-submit').disabled = true;
     $('auth-error').hidden = true;
-    state.apiKey = key;
 
-    const ok = await loadDrafts(false);
+    const res = await apiFetch('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    });
     $('auth-submit').disabled = false;
-    if (ok) {
-      try { localStorage.setItem(STORAGE_KEY, key); } catch { /* ignore */ }
-      enterWorkspace();
-    } else if (!$('auth-error').textContent) {
-      $('auth-error').textContent = 'API Key tidak valid atau server belum siap.';
+
+    if (res.ok && res.data?.authenticated) {
+      $('password-input').value = '';
+      state.username = res.data.username || username;
+      const loaded = await loadDrafts(false);
+      if (loaded) enterWorkspace();
+    } else {
+      $('auth-error').textContent = res.data?.error || 'Username atau kata sandi salah.';
       $('auth-error').hidden = false;
     }
   });
@@ -488,14 +504,15 @@
     }
   });
 
-  // Auto-restore saved session
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      state.apiKey = saved;
-      loadDrafts(false).then((ok) => {
-        if (ok) enterWorkspace();
-      });
+  // Check existing HttpOnly session cookie on load
+  apiFetch('/api/auth').then(async (res) => {
+    if (res.ok && res.data?.authenticated) {
+      state.username = res.data.username || '';
+      const loaded = await loadDrafts(false);
+      if (loaded) enterWorkspace();
+    } else if (res.ok && res.data?.loginConfigured === false) {
+      $('auth-error').textContent = 'Login belum dikonfigurasi di Vercel. Tambahkan variabel REVIEW_USERNAME dan REVIEW_PASSWORD lalu redeploy.';
+      $('auth-error').hidden = false;
     }
-  } catch { /* ignore */ }
+  }).catch(() => {});
 })();

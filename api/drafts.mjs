@@ -1,4 +1,8 @@
-import crypto from 'node:crypto';
+import {
+  corsHeaders,
+  verifyApiKeyHeader,
+  verifySessionCookie,
+} from '../lib/review-auth.mjs';
 
 const SITE_URL = 'https://khoharrohman.my.id';
 const QUEUE_BRANCH = 'draft-queue';
@@ -10,14 +14,6 @@ const ALLOWED_MODELS = new Set([
   'gemini-4-hydrogen',
 ]);
 
-function corsHeaders() {
-  return {
-    'Access-Control-Allow-Origin': process.env.CORS_ORIGIN || SITE_URL,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-API-Key, Authorization',
-  };
-}
-
 function json(data, status = 200) {
   return Response.json(data, {
     status,
@@ -26,27 +22,6 @@ function json(data, status = 200) {
       'Cache-Control': 'no-store',
     },
   });
-}
-
-function sha256(value) {
-  return crypto.createHash('sha256').update(String(value), 'utf8').digest();
-}
-
-function extractApiKey(request) {
-  const headerKey = request.headers.get('x-api-key');
-  if (headerKey && headerKey.trim()) return headerKey.trim();
-  const authHeader = request.headers.get('authorization');
-  if (authHeader) {
-    const match = /^Bearer\s+(.+)$/i.exec(authHeader.trim());
-    if (match && match[1].trim()) return match[1].trim();
-  }
-  return '';
-}
-
-function verifyApiKey(request, expectedKey) {
-  const providedKey = extractApiKey(request);
-  if (!providedKey || !expectedKey) return false;
-  return crypto.timingSafeEqual(sha256(providedKey), sha256(expectedKey));
 }
 
 function nowWibIso() {
@@ -145,9 +120,12 @@ function checkAuthAndConfig(request) {
       ),
     };
   }
-  if (!verifyApiKey(request, apiKey)) {
+  const keyOk = verifyApiKeyHeader(request, apiKey);
+  const signingSecret = process.env.SESSION_SECRET || apiKey;
+  const session = verifySessionCookie(request, signingSecret, process.env.REVIEW_USERNAME || '');
+  if (!keyOk && !session.valid) {
     return {
-      error: json({ ok: false, error: 'Unauthorized: invalid or missing API key.' }, 401),
+      error: json({ ok: false, error: 'Unauthorized: silakan login terlebih dahulu.' }, 401),
     };
   }
   return {
