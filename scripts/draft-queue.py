@@ -1,8 +1,11 @@
-"""Manage drafts/queue.json on the isolated draft-queue branch as a daily scheduled stock bank.
+"""Manage drafts/queue.json on the isolated draft-queue branch as a multi-slot scheduled stock bank.
+
+Default publishing slots: 07:00, 12:00, and 17:00 WIB (3 articles/day).
 
 Subcommands:
-  add             --draft-json <path> [--scheduled-at <ISO>] [--publish-hour 7]
-  update-revision --id <slug> --draft-json <path> --notes <text> [--publish-hour 7]
+  add             --draft-json <path> [--scheduled-at <ISO>] [--publish-hours 7,12,17]
+  update-revision --id <slug> --draft-json <path> --notes <text> [--publish-hours 7,12,17]
+  shift-revision  --id <slug> [--publish-hours 7,12,17]
   reschedule      --id <slug> --scheduled-at <ISO>
   get             --id <slug> --out <path> [--refresh-published-date]
   remove          --id <slug>
@@ -17,6 +20,18 @@ from pathlib import Path
 import sys
 
 WIB = timezone(timedelta(hours=7))
+DEFAULT_PUBLISH_HOURS = (7, 12, 17)
+
+
+def parse_publish_hours(raw: str | tuple[int, ...] | list[int] | None) -> tuple[int, ...]:
+    if raw is None:
+        return DEFAULT_PUBLISH_HOURS
+    if isinstance(raw, (tuple, list)):
+        hours = sorted({max(0, min(23, int(h))) for h in raw})
+        return tuple(hours) if hours else DEFAULT_PUBLISH_HOURS
+    parts = [p.strip() for p in str(raw).split(',') if p.strip()]
+    hours = sorted({max(0, min(23, int(p))) for p in parts})
+    return tuple(hours) if hours else DEFAULT_PUBLISH_HOURS
 
 
 def now_wib() -> datetime:
@@ -40,14 +55,21 @@ def draft_slot_iso(draft: dict) -> str:
 
 def next_available_slot(
     drafts: list[dict],
-    publish_hour: int = 7,
+    publish_hour: int | None = None,
     now: datetime | None = None,
     exclude_id: str = '',
+    publish_hours: tuple[int, ...] | list[int] | None = None,
+    min_after: datetime | None = None,
 ) -> datetime:
     cur = (now or now_wib()).astimezone(WIB).replace(microsecond=0)
-    hour = max(0, min(23, int(publish_hour)))
-    occupied_dates: set[str] = set()
+    if publish_hours is not None:
+        hours = parse_publish_hours(publish_hours)
+    elif publish_hour is not None:
+        hours = (max(0, min(23, int(publish_hour))),)
+    else:
+        hours = DEFAULT_PUBLISH_HOURS
 
+    occupied_slots: set[tuple[str, int]] = set()
     for draft in drafts:
         if exclude_id and draft.get('id') == exclude_id:
             continue
@@ -55,25 +77,90 @@ def next_available_slot(
         if not raw_slot:
             continue
         try:
-            occupied_dates.add(parse_wib(raw_slot).date().isoformat())
+            dt = parse_wib(raw_slot)
+            occupied_slots.add((dt.date().isoformat(), dt.hour))
         except ValueError:
             continue
 
-    cutoff = cur.replace(hour=hour, minute=0, second=0) - timedelta(minutes=15)
-    candidate_date = cur.date() if cur < cutoff else (cur.date() + timedelta(days=1))
+    floor_dt = cur + timedelta(minutes=15)
+    if min_after is not None:
+        min_wib = min_after.astimezone(WIB).replace(microsecond=0)
+        if min_wib >= floor_dt:
+            floor_dt = min_wib + timedelta(minutes=1)
 
-    while candidate_date.isoformat() in occupied_dates:
+    candidate_date = floor_dt.date()
+    for _ in range(3650):
+        date_iso = candidate_date.isoformat()
+        for hour in hours:
+            slot_dt = datetime(
+                candidate_date.year,
+                candidate_date.month,
+                candidate_date.day,
+                hour,
+                0,
+                0,
+                tzinfo=WIB,
+            )
+            if slot_dt < floor_dt:
+                continue
+            if (date_iso, hour) in occupied_slots:
+                continue
+            return slot_dt
         candidate_date += timedelta(days=1)
 
-    return datetime(
-        candidate_date.year,
-        candidate_date.month,
-        candidate_date.day,
-        hour,
-        0,
-        0,
-        tzinfo=WIB,
-    )
+    raise RuntimeError('Unable to allocate an available publishing slot.')
+
+
+def shift_draft_for_revision(
+    drafts: list[dict],
+    draft_id: str,
+    publish_hours: tuple[int, ...] | list[int] = DEFAULT_PUBLISH_HOURS,
+    now: datetime | None = None,
+) -> tuple[list[dict], dict | None]:
+    """Yield the revised draft's earlier slot to the next ready pending_review draft
+    and move the revised draft back to that draft's slot (or next open slot if none).
+    Returns (sorted_drafts, promoted_draft_or_none).
+    """
+    cur = (now or now_wib()).astimezone(WIB).replace(microsecond=0)
+    ordered = sort_drafts_chronologically(drafts)
+    target_idx = next((idx for idx, d in enumerate(ordered) if d.get('id') == draft_id), -1)
+    if target_idx == -1:
+        raise ValueError(f"Draft '{draft_id}' not found.")
+
+    target = ordered[target_idx]
+    target_slot_raw = draft_slot_iso(target)
+    target_dt = parse_wib(target_slot_raw) if target_slot_raw else cur
+
+    next_ready = None
+    for cand in ordered[target_idx + 1:]:
+        if cand.get('status') == 'pending_review' and draft_slot_iso(cand):
+            next_ready = cand
+            break
+
+    now_iso = iso_wib(cur)
+    if next_ready is not None:
+        next_slot_raw = draft_slot_iso(next_ready)
+        next_ready['scheduledAt'] = target_slot_raw or iso_wib(target_dt)
+        next_ready['autoPublishAt'] = next_ready['scheduledAt']
+        next_ready['updatedAt'] = now_iso
+
+        target['scheduledAt'] = next_slot_raw
+        target['autoPublishAt'] = next_slot_raw
+        target['updatedAt'] = now_iso
+    else:
+        later_slot = next_available_slot(
+            ordered,
+            publish_hours=publish_hours,
+            now=cur,
+            exclude_id=draft_id,
+            min_after=max(cur, target_dt),
+        )
+        later_iso = iso_wib(later_slot)
+        target['scheduledAt'] = later_iso
+        target['autoPublishAt'] = later_iso
+        target['updatedAt'] = now_iso
+
+    return (sort_drafts_chronologically(ordered), next_ready)
 
 
 def sort_drafts_chronologically(drafts: list[dict]) -> list[dict]:
@@ -116,7 +203,12 @@ def load_draft_payload(draft_json: Path) -> tuple[dict, dict]:
     return (article, report)
 
 
-def cmd_add(queue_file: Path, draft_json: Path, scheduled_at: str | None, publish_hour: int) -> None:
+def cmd_add(
+    queue_file: Path,
+    draft_json: Path,
+    scheduled_at: str | None,
+    publish_hours: tuple[int, ...],
+) -> None:
     article, report = load_draft_payload(draft_json)
     draft_id = str(article.get('slug') or '').strip()
     if not draft_id:
@@ -128,7 +220,7 @@ def cmd_add(queue_file: Path, draft_json: Path, scheduled_at: str | None, publis
     if scheduled_at and scheduled_at.strip():
         slot_dt = parse_wib(scheduled_at)
     else:
-        slot_dt = next_available_slot(other_drafts, publish_hour=publish_hour, now=now)
+        slot_dt = next_available_slot(other_drafts, publish_hours=publish_hours, now=now)
     slot_iso = iso_wib(slot_dt)
 
     record = {
@@ -149,7 +241,13 @@ def cmd_add(queue_file: Path, draft_json: Path, scheduled_at: str | None, publis
     print(draft_id)
 
 
-def cmd_update_revision(queue_file: Path, draft_id: str, draft_json: Path, notes: str, publish_hour: int) -> None:
+def cmd_update_revision(
+    queue_file: Path,
+    draft_id: str,
+    draft_json: Path,
+    notes: str,
+    publish_hours: tuple[int, ...],
+) -> None:
     article, report = load_draft_payload(draft_json)
     now = now_wib()
 
@@ -162,14 +260,14 @@ def cmd_update_revision(queue_file: Path, draft_id: str, draft_json: Path, notes
         if raw_slot:
             try:
                 parsed_slot = parse_wib(raw_slot)
-                if parsed_slot > now:
+                if parsed_slot > now + timedelta(minutes=15):
                     keep_slot = parsed_slot
             except ValueError:
                 pass
 
     slot_dt = keep_slot or next_available_slot(
         data['drafts'],
-        publish_hour=publish_hour,
+        publish_hours=publish_hours,
         now=now,
         exclude_id=draft_id,
     )
@@ -206,6 +304,20 @@ def cmd_update_revision(queue_file: Path, draft_id: str, draft_json: Path, notes
 
     save_queue(queue_file, data)
     print(draft_id)
+
+
+def cmd_shift_revision(queue_file: Path, draft_id: str, publish_hours: tuple[int, ...]) -> None:
+    data = load_queue(queue_file)
+    shifted, promoted = shift_draft_for_revision(data['drafts'], draft_id, publish_hours=publish_hours)
+    data['drafts'] = shifted
+    save_queue(queue_file, data)
+    target = next(d for d in data['drafts'] if d.get('id') == draft_id)
+    print(json.dumps({
+        'id': draft_id,
+        'scheduledAt': target.get('scheduledAt'),
+        'promotedId': promoted.get('id') if promoted else None,
+        'promotedScheduledAt': promoted.get('scheduledAt') if promoted else None,
+    }, ensure_ascii=False))
 
 
 def cmd_reschedule(queue_file: Path, draft_id: str, scheduled_at_raw: str) -> None:
@@ -277,13 +389,19 @@ def main() -> int:
     p_add = sub.add_parser('add')
     p_add.add_argument('--draft-json', type=Path, required=True)
     p_add.add_argument('--scheduled-at', default=None)
-    p_add.add_argument('--publish-hour', type=int, default=7)
+    p_add.add_argument('--publish-hour', type=int, default=None)
+    p_add.add_argument('--publish-hours', default='7,12,17')
 
     p_rev = sub.add_parser('update-revision')
     p_rev.add_argument('--id', required=True)
     p_rev.add_argument('--draft-json', type=Path, required=True)
     p_rev.add_argument('--notes', default='')
-    p_rev.add_argument('--publish-hour', type=int, default=7)
+    p_rev.add_argument('--publish-hour', type=int, default=None)
+    p_rev.add_argument('--publish-hours', default='7,12,17')
+
+    p_shift = sub.add_parser('shift-revision')
+    p_shift.add_argument('--id', required=True)
+    p_shift.add_argument('--publish-hours', default='7,12,17')
 
     p_resch = sub.add_parser('reschedule')
     p_resch.add_argument('--id', required=True)
@@ -303,9 +421,14 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == 'add':
-            cmd_add(args.queue_file, args.draft_json, args.scheduled_at, args.publish_hour)
+            hours = (args.publish_hour,) if args.publish_hour is not None else parse_publish_hours(args.publish_hours)
+            cmd_add(args.queue_file, args.draft_json, args.scheduled_at, hours)
         elif args.command == 'update-revision':
-            cmd_update_revision(args.queue_file, args.id, args.draft_json, args.notes, args.publish_hour)
+            hours = (args.publish_hour,) if args.publish_hour is not None else parse_publish_hours(args.publish_hours)
+            cmd_update_revision(args.queue_file, args.id, args.draft_json, args.notes, hours)
+        elif args.command == 'shift-revision':
+            hours = parse_publish_hours(args.publish_hours)
+            cmd_shift_revision(args.queue_file, args.id, hours)
         elif args.command == 'reschedule':
             cmd_reschedule(args.queue_file, args.id, args.scheduled_at)
         elif args.command == 'get':

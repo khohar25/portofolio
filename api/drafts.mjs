@@ -7,6 +7,7 @@ import {
 const SITE_URL = 'https://khoharrohman.my.id';
 const QUEUE_BRANCH = 'draft-queue';
 const QUEUE_PATH = 'drafts/queue.json';
+const PUBLISH_HOURS_WIB = [7, 12, 17];
 const ALLOWED_MODELS = new Set([
   'gemini-4-neon',
   'gemini-4-carbon',
@@ -55,6 +56,93 @@ function sortDraftsChronologically(drafts) {
     if (bValid) return 1;
     return String(a.id || '').localeCompare(String(b.id || ''));
   });
+}
+
+function wibDateAndHour(ms) {
+  const shifted = new Date(ms + 7 * 60 * 60 * 1000);
+  const y = shifted.getUTCFullYear();
+  const m = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(shifted.getUTCDate()).padStart(2, '0');
+  return { dateIso: `${y}-${m}-${d}`, hour: shifted.getUTCHours(), year: y, month: shifted.getUTCMonth(), day: shifted.getUTCDate() };
+}
+
+function makeWibSlotIso(year, monthZeroBased, day, hour) {
+  const utcMs = Date.UTC(year, monthZeroBased, day, hour - 7, 0, 0);
+  const shifted = new Date(utcMs + 7 * 60 * 60 * 1000);
+  return {
+    ms: utcMs,
+    iso: shifted.toISOString().replace(/\.\d{3}Z$/, '+07:00'),
+  };
+}
+
+function nextAvailableSlotWib(drafts, minAfterMs = Date.now(), excludeId = '') {
+  const occupied = new Set();
+  for (const d of drafts) {
+    if (excludeId && d.id === excludeId) continue;
+    const ms = Date.parse(d.scheduledAt || d.autoPublishAt || '');
+    if (Number.isNaN(ms)) continue;
+    const { dateIso, hour } = wibDateAndHour(ms);
+    occupied.add(`${dateIso}#${hour}`);
+  }
+
+  const floorMs = Math.max(Date.now() + 15 * 60 * 1000, minAfterMs + 60 * 1000);
+  const start = wibDateAndHour(floorMs);
+  for (let offset = 0; offset < 3650; offset += 1) {
+    const dayDate = new Date(Date.UTC(start.year, start.month, start.day + offset));
+    const y = dayDate.getUTCFullYear();
+    const m = dayDate.getUTCMonth();
+    const d = dayDate.getUTCDate();
+    const dateIso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    for (const hour of PUBLISH_HOURS_WIB) {
+      const slot = makeWibSlotIso(y, m, d, hour);
+      if (slot.ms < floorMs) continue;
+      if (occupied.has(`${dateIso}#${hour}`)) continue;
+      return slot.iso;
+    }
+  }
+  return nowWibIso();
+}
+
+export function shiftDraftForRevision(drafts, id, nowIso = nowWibIso()) {
+  const ordered = sortDraftsChronologically(drafts);
+  const idx = ordered.findIndex((d) => d.id === id);
+  if (idx === -1) return { drafts: ordered, target: null, promoted: null };
+
+  const target = ordered[idx];
+  const targetSlot = target.scheduledAt || target.autoPublishAt || nowIso;
+  const targetMs = Date.parse(targetSlot);
+
+  let promoted = null;
+  for (let i = idx + 1; i < ordered.length; i += 1) {
+    const cand = ordered[i];
+    if (cand.status === 'pending_review' && (cand.scheduledAt || cand.autoPublishAt)) {
+      promoted = cand;
+      break;
+    }
+  }
+
+  if (promoted) {
+    const nextSlot = promoted.scheduledAt || promoted.autoPublishAt;
+    promoted.scheduledAt = targetSlot;
+    promoted.autoPublishAt = targetSlot;
+    promoted.updatedAt = nowIso;
+
+    target.scheduledAt = nextSlot;
+    target.autoPublishAt = nextSlot;
+    target.updatedAt = nowIso;
+  } else {
+    const baseMs = Number.isNaN(targetMs) ? Date.now() : Math.max(Date.now(), targetMs);
+    const laterSlot = nextAvailableSlotWib(ordered, baseMs, id);
+    target.scheduledAt = laterSlot;
+    target.autoPublishAt = laterSlot;
+    target.updatedAt = nowIso;
+  }
+
+  return {
+    drafts: sortDraftsChronologically(ordered),
+    target,
+    promoted,
+  };
 }
 
 function ghHeaders(token) {
@@ -245,6 +333,51 @@ export async function POST(request) {
       return json({ ok: true, action: 'create', queued: true, count: rawCount, untilLimit, model }, 202);
     }
 
+    if (action === 'submit') {
+      const article = body.article && typeof body.article === 'object' ? body.article : null;
+      const report = body.report && typeof body.report === 'object' ? body.report : {};
+      const slug = typeof article?.slug === 'string' ? article.slug.trim() : '';
+      if (!article || !slug || !article.title || !Array.isArray(article.paragraphs) || !article.paragraphs.length) {
+        return json(
+          { ok: false, error: "Field 'article' with valid slug, title, and paragraphs is required." },
+          400,
+        );
+      }
+      const queue = await loadDraftQueue(ctx);
+      const nowIso = nowWibIso();
+      const others = queue.data.drafts.filter((d) => d.id !== slug);
+      let slotIso = null;
+      if (body.scheduledAt) {
+        slotIso = normalizeWibIso(body.scheduledAt);
+        if (!slotIso) {
+          return json({ ok: false, error: "Field 'scheduledAt' must be a valid ISO date/time." }, 400);
+        }
+      } else {
+        slotIso = nextAvailableSlotWib(others, Date.now(), slug);
+      }
+      others.push({
+        id: slug,
+        status: 'pending_review',
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        scheduledAt: slotIso,
+        autoPublishAt: slotIso,
+        revisionCount: 0,
+        revisionHistory: [],
+        article,
+        report,
+      });
+      queue.data.drafts = sortDraftsChronologically(others);
+      queue.data.updatedAt = nowIso;
+      await saveDraftQueue({
+        ...ctx,
+        sha: queue.sha,
+        data: queue.data,
+        message: `draft-queue: submit ${slug}`,
+      });
+      return json({ ok: true, action: 'submit', id: slug, scheduledAt: slotIso }, 201);
+    }
+
     const id = typeof body.id === 'string' ? body.id.trim() : '';
     if (!id) {
       return json({ ok: false, error: "Field 'id' is required." }, 400);
@@ -297,22 +430,38 @@ export async function POST(request) {
           400,
         );
       }
-      draft.status = 'revising';
-      draft.lastRevisionNotes = notes;
-      draft.updatedAt = nowIso;
+      const shifted = shiftDraftForRevision(queue.data.drafts, id, nowIso);
+      const targetDraft = shifted.target || draft;
+      targetDraft.status = 'revising';
+      targetDraft.lastRevisionNotes = notes;
+      targetDraft.updatedAt = nowIso;
+      queue.data.drafts = shifted.drafts;
       queue.data.updatedAt = nowIso;
       await saveDraftQueue({
         ...ctx,
         sha: queue.sha,
         data: queue.data,
-        message: `draft-queue: mark ${id} revising`,
+        message: `draft-queue: mark ${id} revising and shift slot`,
       });
       await dispatchWorkflow({
         ...ctx,
         eventType: 'revise_draft',
         clientPayload: { id, notes, model },
       });
-      return json({ ok: true, action: 'revise', id, status: 'revising', model }, 202);
+      return json(
+        {
+          ok: true,
+          action: 'revise',
+          id,
+          status: 'revising',
+          model,
+          scheduledAt: targetDraft.scheduledAt,
+          promotedId: shifted.promoted ? shifted.promoted.id : null,
+          promotedTitle: shifted.promoted?.article?.title || null,
+          promotedScheduledAt: shifted.promoted ? shifted.promoted.scheduledAt : null,
+        },
+        202,
+      );
     }
 
     if (action === 'reschedule') {
@@ -347,7 +496,7 @@ export async function POST(request) {
     }
 
     return json(
-      { ok: false, error: "Unsupported 'action'. Allowed: create, approve, revise, reschedule, reject." },
+      { ok: false, error: "Unsupported 'action'. Allowed: create, submit, approve, revise, reschedule, reject." },
       400,
     );
   } catch (err) {

@@ -202,7 +202,7 @@ jobs:
               cd /tmp/dq
               git pull --rebase origin draft-queue >/dev/null 2>&1 || true
             )
-            ADD_ARGS=(--queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --publish-hour 7)
+            ADD_ARGS=(--queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --publish-hours 7,12,17)
             if [ "$BATCH_COUNT" -eq 1 ] && [ -n "$SCHEDULED_AT" ]; then
               ADD_ARGS+=(--scheduled-at "$SCHEDULED_AT")
             fi
@@ -215,7 +215,7 @@ jobs:
               git commit -m "draft-queue: add ${DRAFT_ID}"
               git push origin draft-queue || (git pull --rebase origin draft-queue && git push origin draft-queue)
             )
-            echo "- Draf \`${DRAFT_ID}\` masuk antrean jadwal 07.00 WIB." >> "$GITHUB_STEP_SUMMARY"
+            echo "- Draf \`${DRAFT_ID}\` masuk antrean jadwal 07.00 / 12.00 / 17.00 WIB." >> "$GITHUB_STEP_SUMMARY"
             i=$((i + 1))
             if [ "$i" -lt "$BATCH_COUNT" ]; then
               sleep 12
@@ -245,7 +245,7 @@ jobs:
           fi
           python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/old-draft.json
           python scripts/auto-generate-article.py --revise-from /tmp/old-draft.json --output-json /tmp/revised-draft.json
-          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json update-revision --id "$DRAFT_ID" --draft-json /tmp/revised-draft.json --notes "$INPUT_REVISION_NOTES" --publish-hour 7
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json update-revision --id "$DRAFT_ID" --draft-json /tmp/revised-draft.json --notes "$INPUT_REVISION_NOTES" --publish-hours 7,12,17
           cd /tmp/dq
           git add drafts/queue.json
           git commit -m "draft-queue: revise ${DRAFT_ID}"

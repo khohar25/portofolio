@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="review.css?v=2">
-  <script defer src="review.js?v=4"></script>
+  <script defer src="review.js?v=5"></script>
 </head>
 <body>
   <!-- Auth Gate -->
@@ -66,7 +66,7 @@
         <div class="create-head">
           <div>
             <h2 id="create-heading">Buat Stok Draf Artikel</h2>
-            <p class="muted-sm">Buat stok draf kapan saja, dari 1 artikel sampai produksi terus-menerus hingga batas limit API tercapai. Setiap draf langsung muncul di sini satu per satu dan dijadwalkan tayang 1 artikel/hari pukul 07.00 WIB.</p>
+            <p class="muted-sm">Buat stok draf kapan saja, dari 1 artikel sampai produksi terus-menerus hingga batas limit API tercapai. Setiap draf langsung muncul di sini satu per satu dan dijadwalkan tayang otomatis pada slot 07.00, 12.00, dan 17.00 WIB.</p>
           </div>
           <button type="button" id="btn-close-create" class="btn-line btn-sm">Tutup</button>
         </div>
@@ -133,7 +133,7 @@
       <section id="draft-preview-wrap" class="preview-wrap" aria-live="polite">
         <div id="empty-preview" class="empty-state">
           <h2>Bank stok draf masih kosong</h2>
-          <p>Klik <strong>+ Buat Draf Baru</strong> di atas untuk membuat 1 sampai 10 stok artikel sekaligus kapan saja. Setiap draf akan dijadwalkan tayang otomatis 1 artikel per hari pukul 07.00 WIB.</p>
+          <p>Klik <strong>+ Buat Draf Baru</strong> di atas untuk membuat stok artikel sekaligus kapan saja. Setiap draf akan dijadwalkan tayang otomatis pada slot 07.00, 12.00, dan 17.00 WIB bila tidak ada revisi.</p>
         </div>
 
         <article id="draft-detail" class="draft-detail" hidden>
@@ -194,6 +194,7 @@
                 <select id="revise-model" aria-label="Model untuk revisi">
                   <option value="gemini-4-neon">gemini-4-neon</option>
                   <option value="gemini-4-carbon">gemini-4-carbon</option>
+                  <option value="gemini-4-helium">gemini-4-helium</option>
                   <option value="gemini-helium">gemini-helium</option>
                   <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
                 </select>

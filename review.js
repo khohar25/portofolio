@@ -462,7 +462,7 @@
         isLimit
           ? 'Produksi terus-menerus dimulai (berhenti otomatis saat limit API tercapai). Draf akan muncul satu per satu di antrean ini.'
           : count > 1
-            ? `Permintaan ${count} stok draf dikirim ke AI. Setiap draf akan muncul bertahap dan otomatis terjadwal 1 artikel/hari pukul 07.00 WIB.`
+            ? `Permintaan ${count} stok draf dikirim ke AI. Setiap draf akan muncul bertahap dan otomatis terjadwal pada slot 07.00, 12.00, dan 17.00 WIB.`
             : 'Permintaan draf baru dikirim ke AI. Biasanya siap dalam 45 sampai 90 detik, klik Muat Ulang untuk mengecek.',
         'ok',
       );
@@ -558,7 +558,14 @@
     });
     if (res.ok) {
       $('revise-notes').value = '';
-      showToast('Catatan revisi dikirim ke AI. Draf ditahan dari auto-upload dan akan diperbarui otomatis di sini.', 'ok');
+      const movedTo = res.data?.scheduledAt ? formatWibShort(res.data.scheduledAt) : '';
+      const promotedSlot = res.data?.promotedScheduledAt ? formatWibShort(res.data.promotedScheduledAt) : '';
+      const msg = res.data?.promotedId && movedTo && promotedSlot
+        ? `Revisi dikirim ke AI. Draf ini mundur ke ${movedTo} dan draf berikutnya naik menggantikan slot ${promotedSlot}.`
+        : movedTo
+          ? `Revisi dikirim ke AI. Draf ini mundur ke ${movedTo} dan ditahan sampai selesai direvisi.`
+          : 'Catatan revisi dikirim ke AI. Draf ditahan dari auto-upload dan akan diperbarui otomatis di sini.';
+      showToast(msg, 'ok');
       await loadDrafts(false);
     } else {
       showToast(res.data?.error || 'Gagal mengirim revisi.', 'error');
