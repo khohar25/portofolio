@@ -26,7 +26,7 @@ on:
         required: true
         default: generate_draft
       count:
-        description: "Jumlah stok draf (1 sampai 100, atau ketik 'limit' untuk produksi terus sampai kuota habis)"
+        description: "Jumlah stok draf (1 sampai 100, atau ketik 'limit' untuk produksi terus sampai kuota API benar-benar habis)"
         type: string
         required: false
         default: "1"
@@ -62,7 +62,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     steps:
       - name: Determine workflow mode
         id: cfg
@@ -84,14 +84,14 @@ jobs:
           import os
           raw = str(os.environ.get("RAW_COUNT", "1")).strip().lower()
           until = str(os.environ.get("RAW_UNTIL_LIMIT", "false")).strip().lower() == "true"
-          if raw == "limit":
-              print("100 true")
+          if raw == "limit" or until:
+              print("1000 true")
           else:
               try:
                   n = int(raw)
               except ValueError:
                   n = 1
-              print(f"{max(1, min(100, n))} {'true' if until else 'false'}")
+              print(f"{max(1, min(100, n))} false")
           PY
           )
           COUNT=$(echo "$PARSED" | awk '{print $1}')
@@ -154,7 +154,8 @@ jobs:
           MAX_CONSECUTIVE_FAILS=4
           RPM_RETRIED=0
           if [ "$UNTIL_LIMIT" = "true" ]; then
-            echo "### Hasil Produksi Stok Sampai Limit (maks. ${BATCH_COUNT})" >> "$GITHUB_STEP_SUMMARY"
+            MAX_CONSECUTIVE_FAILS=10
+            echo "### Hasil Produksi Stok Terus-Menerus Sampai Limit API" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Hasil Pembuatan Stok Draf (${BATCH_COUNT} diminta)" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -172,9 +173,9 @@ jobs:
               --output-json /tmp/new-draft.json 2>/tmp/gen.err; then
               cat /tmp/gen.err >&2
               if grep -q "All allowed Gemini models failed" /tmp/gen.err; then
-                if [ "$CREATED" -gt 0 ] && [ "$RPM_RETRIED" -eq 0 ]; then
-                  RPM_RETRIED=1
-                  echo "Limit per menit tercapai sementara setelah ${CREATED} artikel. Cooldown 65 detik lalu coba ulang item $((i + 1))..."
+                if [ "$CREATED" -gt 0 ] && [ "$RPM_RETRIED" -lt 2 ]; then
+                  RPM_RETRIED=$((RPM_RETRIED + 1))
+                  echo "Limit per menit tercapai sementara setelah ${CREATED} artikel. Cooldown 65 detik (percobaan ${RPM_RETRIED}/2) lalu coba ulang item $((i + 1))..."
                   sleep 65
                   continue
                 fi

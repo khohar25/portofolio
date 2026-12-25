@@ -204,7 +204,7 @@ export async function POST(request) {
       const model = String(body.model || 'gemini-4-neon').trim().toLowerCase();
       if (!ALLOWED_MODELS.has(model)) {
         return json(
-          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen.` },
+          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-4-helium, gemini-helium, gemini-4-hydrogen.` },
           400,
         );
       }
@@ -215,12 +215,12 @@ export async function POST(request) {
       let rawCount = 1;
       let untilLimit = false;
       if (typeof body.count === 'string' && body.count.trim().toLowerCase() === 'limit') {
-        rawCount = 100;
+        rawCount = 'limit';
         untilLimit = true;
       } else if (body.count !== undefined && body.count !== null && body.count !== '') {
         rawCount = Number(body.count);
       }
-      if (!Number.isInteger(rawCount) || rawCount < 1 || rawCount > 100) {
+      if (!untilLimit && (!Number.isInteger(rawCount) || rawCount < 1 || rawCount > 100)) {
         return json({ ok: false, error: "Field 'count' must be an integer between 1 and 100, or 'limit'." }, 400);
       }
       let scheduledAt = null;
@@ -293,7 +293,7 @@ export async function POST(request) {
       const model = String(body.model || 'gemini-4-neon').trim().toLowerCase();
       if (!ALLOWED_MODELS.has(model)) {
         return json(
-          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen.` },
+          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-4-helium, gemini-helium, gemini-4-hydrogen.` },
           400,
         );
       }
