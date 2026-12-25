@@ -26,7 +26,7 @@ on:
         required: true
         default: generate_draft
       count:
-        description: "Jumlah stok draf yang dibuat sekaligus (1 sampai 10)"
+        description: "Jumlah stok draf (1 sampai 100, atau ketik 'limit' untuk produksi terus sampai kuota habis)"
         type: string
         required: false
         default: "1"
@@ -61,6 +61,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - name: Determine workflow mode
         id: cfg
@@ -69,6 +70,7 @@ jobs:
           DISPATCH_ACTION: ${{ github.event.action }}
           INPUT_ACTION: ${{ inputs.action }}
           RAW_COUNT: ${{ github.event.client_payload.count || inputs.count || '1' }}
+          RAW_UNTIL_LIMIT: ${{ github.event.client_payload.untilLimit || 'false' }}
         run: |
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
             MODE="$DISPATCH_ACTION"
@@ -77,18 +79,26 @@ jobs:
           else
             MODE="${INPUT_ACTION:-generate_draft}"
           fi
-          COUNT=$(python - <<'PY'
+          PARSED=$(python - <<'PY'
           import os
-          try:
-              n = int(str(os.environ.get("RAW_COUNT", "1")).strip())
-          except ValueError:
-              n = 1
-          print(max(1, min(10, n)))
+          raw = str(os.environ.get("RAW_COUNT", "1")).strip().lower()
+          until = str(os.environ.get("RAW_UNTIL_LIMIT", "false")).strip().lower() == "true"
+          if raw == "limit":
+              print("100 true")
+          else:
+              try:
+                  n = int(raw)
+              except ValueError:
+                  n = 1
+              print(f"{max(1, min(100, n))} {'true' if until else 'false'}")
           PY
           )
+          COUNT=$(echo "$PARSED" | awk '{print $1}')
+          UNTIL_LIMIT=$(echo "$PARSED" | awk '{print $2}')
           echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
           echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
-          echo "Selected mode: ${MODE} (count=${COUNT})"
+          echo "until_limit=${UNTIL_LIMIT}" >> "$GITHUB_OUTPUT"
+          echo "Selected mode: ${MODE} (count=${COUNT}, until_limit=${UNTIL_LIMIT})"
 
       - name: Checkout main repository
         uses: actions/checkout@v4
@@ -131,6 +141,7 @@ jobs:
           INPUT_TOPIC: ${{ github.event.client_payload.topic || inputs.topic || '' }}
           SCHEDULED_AT: ${{ github.event.client_payload.scheduledAt || '' }}
           BATCH_COUNT: ${{ steps.cfg.outputs.count }}
+          UNTIL_LIMIT: ${{ steps.cfg.outputs.until_limit }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "ERROR: Secret GEMINI_API_KEY belum diisi."
@@ -138,7 +149,13 @@ jobs:
           fi
           WORKDIR="$(pwd)"
           CREATED=0
-          echo "### Hasil Pembuatan Stok Draf (${BATCH_COUNT} diminta)" >> "$GITHUB_STEP_SUMMARY"
+          CONSECUTIVE_FAILS=0
+          MAX_CONSECUTIVE_FAILS=4
+          if [ "$UNTIL_LIMIT" = "true" ]; then
+            echo "### Hasil Produksi Stok Sampai Limit (maks. ${BATCH_COUNT})" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Hasil Pembuatan Stok Draf (${BATCH_COUNT} diminta)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
           for i in $(seq 0 $((BATCH_COUNT - 1))); do
             ITEM_TOPIC=""
@@ -149,12 +166,30 @@ jobs:
             if ! INPUT_TOPIC="$ITEM_TOPIC" python "${WORKDIR}/scripts/auto-generate-article.py" \
               --queue-file /tmp/dq/drafts/queue.json \
               --slot-offset "$i" \
-              --output-json /tmp/new-draft.json; then
-              echo "Warning: item $((i + 1)) failed verification/generation, skipping."
+              --output-json /tmp/new-draft.json 2>/tmp/gen.err; then
+              cat /tmp/gen.err >&2
+              if grep -q "All allowed Gemini models failed" /tmp/gen.err; then
+                echo "Batas kuota/limit API Gemini tercapai setelah ${CREATED} artikel. Menghentikan produksi dengan rapi."
+                echo "- Dihentikan otomatis karena limit kuota API Gemini tercapai (${CREATED} artikel berhasil dibuat)." >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              CONSECUTIVE_FAILS=$((CONSECUTIVE_FAILS + 1))
+              echo "Warning: item $((i + 1)) failed verification/generation (${CONSECUTIVE_FAILS}/${MAX_CONSECUTIVE_FAILS})."
               echo "- Item $((i + 1)): gagal verifikasi sumber atau audit fakta (dilewati)." >> "$GITHUB_STEP_SUMMARY"
+              if [ "$CONSECUTIVE_FAILS" -ge "$MAX_CONSECUTIVE_FAILS" ]; then
+                echo "Berhenti setelah ${MAX_CONSECUTIVE_FAILS} kegagalan beruntun."
+                echo "- Dihentikan otomatis setelah ${MAX_CONSECUTIVE_FAILS} kegagalan beruntun." >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              sleep 5
               continue
             fi
 
+            CONSECUTIVE_FAILS=0
+            (
+              cd /tmp/dq
+              git pull --rebase origin draft-queue >/dev/null 2>&1 || true
+            )
             ADD_ARGS=(--queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --publish-hour 7)
             if [ "$BATCH_COUNT" -eq 1 ] && [ -n "$SCHEDULED_AT" ]; then
               ADD_ARGS+=(--scheduled-at "$SCHEDULED_AT")
@@ -166,12 +201,16 @@ jobs:
               cd /tmp/dq
               git add drafts/queue.json
               git commit -m "draft-queue: add ${DRAFT_ID}"
-              git push origin draft-queue
+              git push origin draft-queue || (git pull --rebase origin draft-queue && git push origin draft-queue)
             )
             echo "- Draf \`${DRAFT_ID}\` masuk antrean jadwal 07.00 WIB." >> "$GITHUB_STEP_SUMMARY"
+            if [ "$((i + 1))" -lt "$BATCH_COUNT" ]; then
+              sleep 4
+            fi
           done
 
           echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Total berhasil dibuat: **${CREATED} artikel**" >> "$GITHUB_STEP_SUMMARY"
           echo "Buka ruang tinjau privat: https://khoharrohman.my.id/review.html" >> "$GITHUB_STEP_SUMMARY"
           if [ "$CREATED" -eq 0 ]; then
             echo "ERROR: Tidak ada draf yang berhasil dibuat dalam batch ini."

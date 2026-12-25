@@ -436,7 +436,9 @@
   $('create-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('btn-submit-create').disabled = true;
-    const count = Number($('create-count')?.value) || 1;
+    const rawCount = String($('create-count')?.value || '1').trim();
+    const isLimit = rawCount === 'limit';
+    const count = isLimit ? 'limit' : (Number(rawCount) || 1);
     const payload = {
       action: 'create',
       count,
@@ -450,10 +452,18 @@
     if (res.ok) {
       $('create-panel').hidden = true;
       $('create-topic').value = '';
+      if (isLimit || Number(count) > 1) {
+        $('poll-indicator').hidden = false;
+        if (!state.pollTimer) {
+          state.pollTimer = setInterval(() => loadDrafts(false), 20000);
+        }
+      }
       showToast(
-        count > 1
-          ? `Permintaan ${count} stok draf dikirim ke AI. Setiap draf akan muncul bertahap dan otomatis terjadwal 1 artikel/hari pukul 07.00 WIB.`
-          : 'Permintaan draf baru dikirim ke AI. Biasanya siap dalam 45 sampai 90 detik, klik Muat Ulang untuk mengecek.',
+        isLimit
+          ? 'Produksi terus-menerus dimulai (berhenti otomatis saat limit API tercapai). Draf akan muncul satu per satu di antrean ini.'
+          : count > 1
+            ? `Permintaan ${count} stok draf dikirim ke AI. Setiap draf akan muncul bertahap dan otomatis terjadwal 1 artikel/hari pukul 07.00 WIB.`
+            : 'Permintaan draf baru dikirim ke AI. Biasanya siap dalam 45 sampai 90 detik, klik Muat Ulang untuk mengecek.',
         'ok',
       );
     } else {

@@ -211,12 +211,19 @@ export async function POST(request) {
       if (!['auto', 'nonfiksi', 'fiksi'].includes(kind)) {
         return json({ ok: false, error: "Field 'kind' must be 'auto', 'nonfiksi', or 'fiksi'." }, 400);
       }
-      const rawCount = body.count === undefined || body.count === null || body.count === '' ? 1 : Number(body.count);
-      if (!Number.isInteger(rawCount) || rawCount < 1 || rawCount > 10) {
-        return json({ ok: false, error: "Field 'count' must be an integer between 1 and 10." }, 400);
+      let rawCount = 1;
+      let untilLimit = false;
+      if (typeof body.count === 'string' && body.count.trim().toLowerCase() === 'limit') {
+        rawCount = 100;
+        untilLimit = true;
+      } else if (body.count !== undefined && body.count !== null && body.count !== '') {
+        rawCount = Number(body.count);
+      }
+      if (!Number.isInteger(rawCount) || rawCount < 1 || rawCount > 100) {
+        return json({ ok: false, error: "Field 'count' must be an integer between 1 and 100, or 'limit'." }, 400);
       }
       let scheduledAt = null;
-      if (rawCount === 1 && body.scheduledAt) {
+      if (rawCount === 1 && !untilLimit && body.scheduledAt) {
         scheduledAt = normalizeWibIso(body.scheduledAt);
         if (!scheduledAt) {
           return json({ ok: false, error: "Field 'scheduledAt' must be a valid ISO date/time." }, 400);
@@ -225,7 +232,7 @@ export async function POST(request) {
       const category = typeof body.category === 'string' ? body.category.trim() : '';
       const topic = typeof body.topic === 'string' ? body.topic.trim() : '';
 
-      const clientPayload = { kind, category, topic, model, count: rawCount };
+      const clientPayload = { kind, category, topic, model, count: rawCount, untilLimit };
       if (scheduledAt) clientPayload.scheduledAt = scheduledAt;
 
       await dispatchWorkflow({
@@ -234,7 +241,7 @@ export async function POST(request) {
         clientPayload,
       });
 
-      return json({ ok: true, action: 'create', queued: true, count: rawCount, model }, 202);
+      return json({ ok: true, action: 'create', queued: true, count: rawCount, untilLimit, model }, 202);
     }
 
     const id = typeof body.id === 'string' ? body.id.trim() : '';

@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="review.css?v=2">
-  <script defer src="review.js?v=3"></script>
+  <script defer src="review.js?v=4"></script>
 </head>
 <body>
   <!-- Auth Gate -->
@@ -66,7 +66,7 @@
         <div class="create-head">
           <div>
             <h2 id="create-heading">Buat Stok Draf Artikel</h2>
-            <p class="muted-sm">Buat stok draf kapan saja (1 sampai 10 artikel sekaligus). Setiap draf otomatis masuk slot jadwal terbit 1 artikel per hari pukul 07.00 WIB dan bisa Anda ubah jadwalnya.</p>
+            <p class="muted-sm">Buat stok draf kapan saja, dari 1 artikel sampai produksi terus-menerus hingga batas limit API (maks. 100 per sesi). Setiap draf langsung muncul di sini satu per satu dan dijadwalkan tayang 1 artikel/hari pukul 07.00 WIB.</p>
           </div>
           <button type="button" id="btn-close-create" class="btn-line btn-sm">Tutup</button>
         </div>
@@ -79,6 +79,9 @@
               <option value="3">3 artikel (stok 3 hari)</option>
               <option value="5">5 artikel (stok 5 hari)</option>
               <option value="10">10 artikel (stok 10 hari)</option>
+              <option value="25">25 artikel (stok 25 hari)</option>
+              <option value="50">50 artikel (stok 50 hari)</option>
+              <option value="limit">Produksi terus sampai limit (maks. 100/sesi)</option>
             </select>
           </div>
           <div class="field">

@@ -61,7 +61,7 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'push' || (github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'content: ')) }}
+    if: "${{ github.event_name != 'push' || (github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'content:')) }}"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
