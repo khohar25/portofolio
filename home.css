@@ -527,8 +527,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .cover-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
 }
 .book-tile {
   display: flex;

@@ -93,5 +93,28 @@
     "tocUrl": "buku/batal-sejak-semula/toc.json",
     "pagesCount": 481,
     "chapters": []
+  },
+  {
+    "slug": "cukup-mencatat-1-kursi",
+    "num": "06",
+    "kind": "fiksi",
+    "edition": "web",
+    "title": "Cukup Mencatat, Jilid 1: Kursi",
+    "subtitle": "Suara dari Radio, Tanggal yang Disesuaikan, dan Satu Map di Balik Jaket",
+    "author": "Khohar Muhamad Fatahurrohman",
+    "cover": "cover_cukup_mencatat_1_kursi.webp",
+    "genre": "Satire Politik & Arsip",
+    "genreEn": "Political & Archival Satire",
+    "theme": "Fiksi · Trilogi Naik, Jilid Kesatu",
+    "themeEn": "Fiction · Ascent Trilogy, Volume One",
+    "description": "Harjuna Mahadika, mantan penyiar radio yang suaranya sanggup meninabobokan negeri, maju ke panggung pemilu membawa janji perubahan. Dari balik meja kecilnya di Kantor Arsip Negara, Danu Wirasatya mencatat tanggal yang dimajukan, kuitansi kampanye yang diubah, dan satu map Nota Dinas 001 yang ia selamatkan dari api pemusnahan. Edisi naskah lengkap 494 halaman (Prolog, 32 bab, 2 catatan selingan, Epilog, dengan 100 ilustrasi).",
+    "descriptionEn": "Harjuna Mahadika, a former radio host whose voice could lull a nation to sleep, enters an election promising change. From a modest desk at the State Archives, clerk Danu Wirasatya records backdated stamps, altered campaign receipts, and one secret dossier rescued from destruction. Complete 494-page edition (Prologue, 32 chapters, 2 interludes, Epilogue, with 100 illustrations).",
+    "fizzoUrl": null,
+    "pdfUrl": null,
+    "bookDataUrl": null,
+    "flipbookPdf": "buku/cukup-mencatat-1-kursi/naskah.pdf",
+    "tocUrl": "buku/cukup-mencatat-1-kursi/toc.json",
+    "pagesCount": 494,
+    "chapters": []
   }
 ]
