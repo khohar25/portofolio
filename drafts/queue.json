@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T21:42:08+07:00",
+  "updatedAt": "2026-12-25T21:44:14+07:00",
   "drafts": [
     {
       "id": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
@@ -116,6 +116,79 @@
           "Urutan transisi dari Salakanagara ke Tarumanagara (\"Sesudah itu hadir Kerajaan Tarumanagara\") mengikuti urutan daftar pada Sumber 3; kutipan sumber tidak mencantumkan tahun berdiri maupun runtuhnya Tarumanagara.",
           "Sumber 1 tidak menyebut secara eksplisit nama ibu kota yang ditaklukkan Maulana Yusuf pada 1579; draf sudah tepat dengan hanya menulis \"ibu kotanya\" tanpa menambah klaim lokasi."
         ]
+      }
+    },
+    {
+      "id": "laras-yang-tak-mau-lurus",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T21:44:14+07:00",
+      "updatedAt": "2026-12-25T21:44:14+07:00",
+      "scheduledAt": "2026-12-27T07:00:00+07:00",
+      "autoPublishAt": "2026-12-27T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "laras-yang-tak-mau-lurus",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Laras yang Tak Mau Lurus",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Di pendopo tua pinggiran Sukoharjo, seorang perawat gamelan mempertahankan sedikit kemiringan pada nada saron slendro, sementara anaknya pulang membawa alat ukur untuk meluruskan segalanya. Di antara debu kikir perunggu dan bau malam tawon, keduanya berhadapan dengan luka lama yang selama ini disamarkan sebagai beda telinga.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Tuning That Refuses to Sit Straight",
+        "excerptEn": "In an old pavilion on the outskirts of Sukoharjo, a gamelan caretaker insists on keeping a slight tilt in a slendro saron key, while his son returns home with a tuning meter to set everything straight. Amid bronze filings and the scent of beeswax, both men confront an old grief disguised as a quarrel over pitch.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Hujan sore mulai reda ketika Pak Darman menyandarkan kikir baja di tepi rancakan saron barung. Dari talang seng di belakang pendopo timur, air masih jatuh satu-satu ke dalam genthong tanah liat, berbunyi lirih di sela dengung angin yang melewati rumpun bambu. Udara di atas tegel abu yang dingin berbau campuran aneh: kayu jati basah, debu serbuk perunggu, cengkih dari rokok kretek yang sudah padam, serta aroma hangat malam tawon yang dibentuknya menjadi bola sebesar biji kedelai. Di pangkuannya terbaring satu wilahan perunggu laras slendro bernada ji, logam tua hasil coran tangan kakeknya tujuh puluh tahun silam. Ia mengetuk punggung wilahan itu pelan dengan tabuh kayu. Bunyinya menjalar pendek, bulat, lalu bergetar turun setengah helaan napas sebelum lenyap di bawah kuda-kuda langit-langit.",
+            "textEn": "The late afternoon rain was tapering off when Pak Darman set his steel file against the edge of the wooden trough of the saron barung. From the zinc gutter behind the east pavilion, water still dropped one bead at a time into a clay water jar, tapping quietly beneath the hum of wind moving through the bamboo grove. The air above the cool gray floor tiles carried a strange blend of scents: damp teakwood, bronze filings, clove from a dead kretek cigarette, and the warm smell of beeswax he had rolled into a pellet the size of a soybean. Across his lap lay a single bronze wilahan key of the slendro scale tuned to the note ji, cast by his grandfather seventy years ago. He tapped its spine lightly with a wooden mallet. The sound spread short and round, then shivered downward by half a breath before vanishing beneath the rafters."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di seberang tikar pandan, Bimo duduk bersila dengan kemeja rapi yang lengannya digulung sampai siku. Di atas lututnya tergeletak ponsel yang menayangkan grafik gelombang hijau naik-turun. Anak tunggal berusia tiga puluh dua tahun itu bekerja di perusahaan akustik di Jakarta, dan pulang tiga hari ke pinggiran Sukoharjo katanya hanya untuk menambal talang dapur yang bocor. Padahal keduanya tahu, surat panitia syukuran panen dari balai desa sudah lebih dulu tiba di rumah sebelum Bimo memesan tiket kereta. \"Masih kurang tujuh cent, Pak,\" ujar Bimo sambil menunjuk layar tipis itu. \"Kalau dipukul agak keras di lagu cepat, nada ji malah makin turun. Sementara bilah nem di ujung kanan justru lari naik.\" Pak Darman tidak langsung menjawab. Ia menyeka pelipis dengan ujung sarung batiknya, lalu memiringkan telinga sedikit seolah suara barusan masih menggantung di antara dua tiang soko pendopo.",
+            "textEn": "Across the woven pandan mat, Bimo sat cross-legged in a crisp shirt with the sleeves rolled to his elbows. On his knee rested a phone displaying a thin green wave climbing and dipping across the screen. The thirty-two-year-old only son worked at an acoustic engineering firm in Jakarta, and had come home to the outskirts of Sukoharjo for three days supposedly to patch a leaking kitchen gutter. Both of them knew, however, that the letter from the village hall about the upcoming harvest thanksgiving had arrived well before Bimo booked his train ticket. \"It is still seven cents flat, Father,\" Bimo said, tapping the thin screen. \"When struck harder in a fast passage, ji drops even further. Meanwhile the nem blade at the far end creeps sharp.\" Pak Darman did not answer right away. He wiped his temple with the edge of his batik sarong, tilting his head slightly as if the last tone were still hanging between two carved pillars of the pavilion."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Telinga orang desa tidak pernah bawa penggaris, Le,\" kata Pak Darman tenang. \"Bilah yang kamu bilang miring itu bukan rusak. Setiap perangkat gamelan punya embat sendiri. Kalau jarak antar nadanya diukur pakai mesin lalu disamakan semua, suaranya jadi dingin seperti bel kantor.\" Ia membalik wilahan itu, menunjukkan permukaan bawahnya yang penuh goresan tipis hasil tangan tiga generasi pengrawit. Dengan ibu jari, ia menekan setitik malam tawon di lekuk tengah bilah supaya getarannya sedikit merunduk. \"Perunggu ini ikut bernapas kalau musim hujan datang,\" sambungnya. \"Kalau kamu kikir bagian tepinya sekarang demi mengejar garis hijau itu, besok waktu kemarau tiba, suaranya malah melengking seperti kaleng jatuh.\" Bimo menghela napas panjang, rahangnya mengeras tipis. Ia merasa lelah setiap kali pulang dan menemukan segalanya di rumah ini selalu punya alasan untuk dibiarkan miring, retak setengah, atau disimpan dalam bahasa teka-teki.",
+            "textEn": "\"Village ears never carried a ruler, son,\" Pak Darman said calmly. \"That blade you call crooked is not broken. Every set of gamelan keeps its own embat. If you measure the intervals with a machine and straighten them all out, the voice turns cold like an office bell.\" He turned the wilahan over, showing the underside scored with faint lines left by three generations of players. With his thumb, he pressed a speck of beeswax into the shallow hollow beneath the blade so its vibration dipped slightly. \"This bronze breathes with the rainy season,\" he continued. \"If you file the edges now just to chase that green line, once the dry months come it will ring thin like a dropped tin can.\" Bimo let out a long breath, his jaw tightening. He felt weary every time he came home to find everything in this house armed with an excuse to stay tilted, half-mended, or folded inside riddles."
+          },
+          {
+            "type": "paragraph",
+            "text": "Senja turun tanpa tergesa, mewarnai pelataran luar dengan kelabu lembut sebelum lampu bohlam kuning di sudut pendopo dinyalakan. Cahaya itu menyoroti debu halus yang melayang pelan di sekitar gong suwukan dan kendang ciblon di sisi barat. Tatapan Bimo bergeser ke kotak beludru pudar tempat rebab tua disimpan, dan untuk sesaat suaranya kehilangan ketajaman teknisnya. \"Bapak tahu aku tidak sedang mengejek gamelan Kakek,\" katanya lebih pelan. \"Aku cuma capek melihat apa pun di rumah ini tidak pernah selesai dibereskan. Dulu cangkir teh Ibu dibiarkan di sebelah kendi sampai dua tahun. Sekarang nada ji ini juga dibiarkan miring karena dulu Ibu suka duduk di barisan sinden sambil bersenandung di titik itu. Kita tidak bisa hidup terus di atas sesuatu yang sengaja tidak diluruskan, Pak.\" Kalimat itu jatuh di atas tikar pandan, lebih berat dari bilah perunggu mana pun di ruangan itu.",
+            "textEn": "Dusk slipped in without hurry, washing the courtyard in soft gray before the yellow bulb in the corner of the pavilion flickered on. Its light caught fine dust drifting lazily past the gong suwukan and the ciblon drum along the west wall. Bimo's gaze shifted toward the faded velvet case where an old rebab slept, and for a moment his voice lost its technical edge. \"You know I am not mocking Grandfather's gamelan,\" he said more quietly. \"I am just tired of watching nothing in this house ever get set right. Mother's teacup stayed beside the clay pitcher for two years. Now this ji note stays crooked too because Mother used to sit in the sinden row humming along right there. We cannot keep living on top of something left unfixed on purpose, Father.\" The sentence landed on the pandan mat, heavier than any bar of bronze in the room."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pak Darman meletakkan tabuh kayu di sisi rancakan. Kedua tangannya yang penuh kapalan diam di atas permukaan wilahan, mengitari noda hijau oksidasi yang menua di dekat lubang paku. Lama ia menatap garis-garis kikir halus di logam tersebut sebelum akhirnya membuka suara. \"Kamu salah kira, Le,\" ujarnya tanpa nada marah. \"Bukan karena ingin mengunci kenangan Ibumu aku biarkan nada itu turun. Dua puluh tahun lalu, persis seminggu setelah Kakekmu wafat, aku sendiri pernah mengambil kikir dan meluruskan seluruh bilah saron ini agar rapi seperti perangkat baru. Waktu latihan pertama dimulai, semua pengrawit mendadak berhenti di tengah Ketawang Puspawarna. Bukan karena fals, melainkan karena pendopo ini mendadak terasa seperti rumah orang lain.\" Ia menelan ludah pelan, lalu tersenyum tipis yang nyaris tak kelihatan. \"Malam itu, Ibumu datang membawa sejumput malam tawon, menempelkannya tepat di bawah bilah ji, lalu bilang: kalau semuanya lurus tanpa cela, suara ini jadi milik pabrik, Mas, bukan milik orang yang pernah menangis dan tertawa di sini.\"",
+            "textEn": "Pak Darman laid the wooden mallet beside the trough. His calloused hands stayed still across the bronze bar, framing a dull green patch of oxidation near the peg hole. For a long while he stared at the faint file marks before finally speaking. \"You have it wrong, son,\" he said without anger. \"I did not leave that note flat just to lock your mother's memory in place. Twenty years ago, exactly a week after your grandfather died, I took a file myself and trued every key on this saron so it would sit neat like a new set. At the first rehearsal, every musician abruptly stopped halfway through Ketawang Puspawarna. Not because it sounded out of tune, but because this pavilion suddenly felt like someone else's house.\" He swallowed quietly, letting a faint smile touch the corner of his mouth. \"That night, your mother came out with a pinch of beeswax, pressed it straight beneath the ji blade, and told me: if everything sits perfectly straight, this voice belongs to a factory, not to the people who have wept and laughed inside these walls.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Di luar, tetes hujan di talang seng akhirnya benar-benar berhenti. Hanya suara jangkrik awal malam dan wangi tanah basah bercampur melati liar dari arah pagar bambu yang menyelinap lewat pintu gebyok. Pak Darman mengangkat kikir baja dengan gagang kayu yang sudah licin karena keringat puluhan tahun, lalu menggesernya perlahan ke dekat lutut Bimo. \"Tapi mungkin kamu juga punya alasan sendiri,\" lanjutnya lembut. \"Kadang orang membawa alat ukur bukan karena suara di sini jelek, melainkan karena ia takut sesuatu yang retak bakal membuatnya ikut jatuh. Kalau memang harus lurus supaya kamu lega, kikirnya di situ. Silakan.\" Ruangan kembali hening. Bimo menatap kikir itu lama sekali, kemudian melirik layar ponselnya yang sudah padam dan memantulkan siluet lampu kuning yang muram. Ia tidak jadi mengambil kikir. Pelan-pelan tangannya terulur ke arah tabuh kayu, memegangnya sedikit canggung seperti anak kecil yang lupa cara mengetuk pintu rumah sendiri, lalu memukul bilah ji satu kali, dua kali.",
+            "textEn": "Outside, the dripping from the zinc gutter finally stopped. Only the evening crickets and the scent of wet earth mingling with wild jasmine beyond the bamboo fence slipped through the carved wooden doorway. Pak Darman lifted the steel file, its wooden handle darkened smooth by decades of sweat, and slid it slowly toward Bimo's knee. \"Still, perhaps you have your own reason,\" he added softly. \"Sometimes a man brings a measuring tool not because the music here is poor, but because he fears that anything cracked will pull him down with it. If straightening it brings you peace, the file is right there. Go ahead.\" Silence settled back over the room. Bimo stared at the file for a long time, then glanced at his phone, its screen gone dark and reflecting only the dim halo of the yellow bulb. He did not pick up the file. Slowly he reached for the wooden mallet instead, holding it a little awkwardly like a child who had forgotten how to knock on his own front door, and struck the ji blade once, then twice."
+          },
+          {
+            "type": "paragraph",
+            "text": "Getaran perunggu itu bergulir rendah di udara lembap, menyentuh rusuk kayu pendopo, lalu memudar seperti napas panjang seseorang yang akhirnya berhenti menahan sesak. Tanpa berkata apa-apa, Bimo membalik wilahan di pangkuannya, melihat titik kecil malam tawon yang mulai mengering di lekuk tengahnya. Dengan ujung ibu jari, ia merapikan dan menekan lilin kuning itu kuat-kuat supaya melekat kembali menghadapi malam-malam basah bulan depan, lalu menurunkan bilah perunggu itu ke atas bantalan tawonan di rancakan. Dari arah dapur terdengar bunyi sendok menyentuh gelas tipis saat Pak Darman bangkit menyeduh wedang jahe. Di balik pematang luar, katak sawah mulai sahut-menyahut dalam gelap. Di bawah cahaya lampu kuning yang hangat, sebilah saron tua itu kembali diam, tetap memelihara sedikit kemiringan yang tak pernah mau lurus, tetapi untuk pertama kalinya setelah bertahun-tahun, terdengar utuh seperti rumah yang siap ditinggali lagi.",
+            "textEn": "The bronze shimmer rolled low through the humid air, brushed the timber rafters overhead, and faded like a long exhale from someone who had finally stopped holding their breath. Saying nothing, Bimo flipped the blade over on his lap and studied the tiny bead of beeswax drying at the center of its hollow underside. With the pad of his thumb, he smoothed and pressed the yellow wax firmly into place so it would hold through the damp nights of the coming month, then lowered the bronze key back onto its woven rattan cushions in the trough. From the kitchen came the faint clink of a spoon against thin glass as Pak Darman rose to brew ginger tea. Out beyond the dike, rice-field frogs began calling back and forth in the dark. Beneath the warm yellow bulb, the old saron fell quiet again, still keeping the slight tilt that refused to sit straight, yet sounding for the first time in years whole enough to live in."
+          }
+        ]
+      },
+      "report": {
+        "slug": "laras-yang-tak-mau-lurus",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Laras yang Tak Mau Lurus",
+        "titleEn": "The Tuning That Refuses to Sit Straight",
+        "excerpt": "Di pendopo tua pinggiran Sukoharjo, seorang perawat gamelan mempertahankan sedikit kemiringan pada nada saron slendro, sementara anaknya pulang membawa alat ukur untuk meluruskan segalanya. Di antara debu kikir perunggu dan bau malam tawon, keduanya berhadapan dengan luka lama yang selama ini disamarkan sebagai beda telinga.",
+        "modelUsed": "gemini-helium",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": []
       }
     }
   ]
