@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T21:44:14+07:00",
+  "updatedAt": "2026-12-25T22:33:34+07:00",
   "drafts": [
     {
       "id": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
@@ -119,6 +119,193 @@
       }
     },
     {
+      "id": "hak-darurat-presiden-dan-batas-pengawasan-dpr-atas-perppu",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-26T12:00:00+07:00",
+      "autoPublishAt": "2026-12-26T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "hak-darurat-presiden-dan-batas-pengawasan-dpr-atas-perppu",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Hak Darurat Presiden dan Batas Pengawasan DPR atas Perppu",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Hingga 2017, presiden Indonesia telah menerbitkan 214 Perppu lewat hak darurat Pasal 22 ayat (1) UUD 1945. Kewenangan cepat ini terus menguji keseimbangan antara tindakan eksekutif dan kendali legislatif DPR.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Presidential Emergency Rule and Parliamentary Limits on Perppu",
+        "excerptEn": "Up to 2017, Indonesian presidents issued 214 emergency regulations in lieu of statutes under Article 22(1) of the 1945 Constitution. This fast-track power continuously tests the balance between executive speed and parliamentary oversight.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Peraturan Pemerintah Pengganti Undang-Undang (Indonesia)",
+            "url": "https://id.wikipedia.org/wiki/Peraturan_Pemerintah_Pengganti_Undang-Undang_(Indonesia)"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+            "url": "https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Peraturan perundang-undangan Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Peraturan_perundang-undangan_Indonesia"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sampai tahun 2017, presiden Republik Indonesia tercatat sudah menerbitkan 214 Peraturan Pemerintah Pengganti Undang-Undang atau Perppu. Angka yang besar itu memperlihatkan satu ketegangan klasik dalam praktik ketatanegaraan kita. Di satu sisi, konstitusi membuka jalan pintas legislasi agar kepala pemerintahan mampu bertindak cepat ketika situasi mendesak. Di sisi lain, jalan pintas yang terlalu sering dipakai berisiko menggeser prinsip pembentukan hukum yang partisipatif dan terukur.",
+            "textEn": "Up to 2017, Indonesian presidents had issued 214 Government Regulations in Lieu of Law, known as Perppu. That sizable figure points to a recurring tension in Indonesian constitutional practice. On one hand, the constitution provides a legislative shortcut so the executive can act swiftly during acute emergencies. On the other hand, frequent reliance on that shortcut threatens to sideline deliberate and accountable lawmaking."
+          },
+          {
+            "type": "heading",
+            "text": "Noodverordeningsrecht dalam Naskah Konstitusi",
+            "textEn": "Noodverordeningsrecht in the Constitutional Text"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pijakan kewenangan tersebut berdiri di atas Pasal 22 ayat (1) Undang-Undang Dasar 1945, yang memberi hak kepada Presiden untuk menetapkan peraturan pemerintah sebagai pengganti undang-undang \"dalam hal ihwal kegentingan yang memaksa\". Dalam penjelasan naskah asli UUD 1945, ketentuan ini disebut secara spesifik sebagai noodverordeningsrecht Presiden. Perumus konstitusi menyediakan mekanisme darurat tersebut supaya pemerintah dapat menjamin keselamatan negara secara lekas dan tepat ketika prosedur legislasi biasa tidak memadai.",
+            "textEn": "This authority rests on Article 22(1) of the 1945 Constitution, which empowers the President to issue a government regulation in lieu of a statute in the event of \"compelling exigency.\" The elucidation to the original 1945 constitutional text specifically frames this power as the President's noodverordeningsrecht, or emergency ordinance right. Its framers intended the clause to let the government safeguard the state rapidly and accurately when ordinary legislative channels prove too slow."
+          },
+          {
+            "type": "paragraph",
+            "text": "Menariknya, Pasal 22 tetap bertahan melewati sejarah panjang UUD 1945. Konstitusi yang mulai dirumuskan dalam sidang kedua BPUPK pada 10 Juli 1945 dan diberlakukan resmi oleh PPKI pada 18 Agustus 1945 ini sempat berhenti berlaku selama sembilan tahun pada masa Konstitusi RIS dan UUDS 1950, lalu kembali berlaku melalui Dekret Presiden Soekarno pada 5 Juli 1959. Bahkan setelah melewati empat kali amendemen pada periode reformasi 1999-2002, hak darurat Presiden itu tetap dipertahankan sebagai bagian dari arsitektur hukum tertinggi negara.",
+            "textEn": "Notably, Article 22 endured across the turbulent history of the 1945 Constitution. Drafted during the second BPUPK session starting on 10 July 1945 and formally enacted by PPKI on 18 August 1945, the constitution was suspended for nine years under the Federal RIS Constitution and the 1950 Provisional Constitution before President Soekarno reinstated it by decree on 5 July 1959. Even after four rounds of reform-era amendments between 1999 and 2002, the presidential emergency clause remained intact within the nation's supreme legal framework."
+          },
+          {
+            "type": "heading",
+            "text": "Jalan Pintas di Hadapan Prosedur Legislasi Normal",
+            "textEn": "A Shortcut Beside Ordinary Lawmaking Procedures"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bobot politik Perppu terasa jelas jika disejajarkan dengan alur pembentukan regulasi biasa. Undang-Undang Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan, yang kemudian diubah melalui Undang-Undang Nomor 15 Tahun 2019, Undang-Undang Nomor 13 Tahun 2022, serta perubahan Pasal 15 lewat Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana, mewajibkan lima tahapan berurutan: perencanaan, penyusunan, pembahasan, pengesahan atau penetapan, dan pengundangan. Seluruh proses itu juga terikat pada asas pembentukan peraturan yang baik serta Pancasila sebagai sumber segala sumber hukum negara.",
+            "textEn": "The political weight of a Perppu becomes sharpest when placed beside the standard lawmaking track. Law No. 12 of 2011 on Lawmaking, amended by Law No. 15 of 2019, Law No. 13 of 2022, and an Article 15 revision under Law No. 1 of 2026 on Criminal Adjustments, requires five sequential stages: planning, drafting, deliberation, ratification or enactment, and promulgation. Every statute must likewise comply with principles of sound legislative drafting and conform to Pancasila as the source of all state legal authority."
+          },
+          {
+            "type": "paragraph",
+            "text": "Perppu memotong panjangnya tahap pembahasan bersama di parlemen, tetapi kekuatan mengikatnya langsung setara dengan undang-undang. Karena daya berlakunya seketika menyentuh norma hukum yang mengikat umum, ruang tafsir atas frasa \"kegentingan yang memaksa\" menjadi titik paling rawan. Tanpa disiplin konstitusional yang ketat, instrumen penyelamatan negara mudah berubah menjadi cara instan eksekutif untuk memintas perdebatan politik di gedung parlemen.",
+            "textEn": "A Perppu bypasses protracted parliamentary deliberation while immediately carrying the binding force of a full statute. Because it alters general legal norms overnight, the open-ended phrase \"compelling exigency\" becomes the primary pressure point. Without strict constitutional discipline, a tool designed to protect the state can turn into an executive convenience for dodging legislative debate."
+          },
+          {
+            "type": "heading",
+            "text": "Pengawasan DPR sebagai Katup Pengaman",
+            "textEn": "Parliamentary Approval as the Safety Valve"
+          },
+          {
+            "type": "paragraph",
+            "text": "Penjelasan Pasal 22 naskah asli UUD 1945 sejak awal menegaskan bahwa pemerintah tetap tidak terlepas dari pengawasan Dewan Perwakilan Rakyat. Karena kedudukannya setara undang-undang, setiap Perppu wajib diajukan untuk mendapatkan pengesahan DPR. Di titik inilah kualitas checks and balances diuji secara nyata. Ketika parlemen menjalankan fungsi pengawasan dengan kritis, Perppu tetap berada pada jalurnya sebagai hukum darurat sementara; sebaliknya, ketika pengesahan sekadar menjadi stempel koalisi, batas antara keadaan genting dan kebijakan rutin ikut mengabur.",
+            "textEn": "From the outset, the original elucidation of Article 22 made clear that the executive never escapes scrutiny by the House of Representatives (DPR). Because a Perppu carries statutory rank, it must go before parliament for approval. That requirement is where checks and balances face their real test. When lawmakers scrutinize emergency decrees rigorously, Perppu stays confined to genuine temporary emergencies; when approval becomes a routine coalition rubber stamp, the boundary between crisis rule and ordinary governance fades."
+          }
+        ]
+      },
+      "report": {
+        "slug": "hak-darurat-presiden-dan-batas-pengawasan-dpr-atas-perppu",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Hak Darurat Presiden dan Batas Pengawasan DPR atas Perppu",
+        "titleEn": "Presidential Emergency Rule and Parliamentary Limits on Perppu",
+        "excerpt": "Hingga 2017, presiden Indonesia telah menerbitkan 214 Perppu lewat hak darurat Pasal 22 ayat (1) UUD 1945. Kewenangan cepat ini terus menguji keseimbangan antara tindakan eksekutif dan kendali legislatif DPR.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Peraturan Pemerintah Pengganti Undang-Undang (Indonesia)",
+            "url": "https://id.wikipedia.org/wiki/Peraturan_Pemerintah_Pengganti_Undang-Undang_(Indonesia)"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+            "url": "https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Peraturan perundang-undangan Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Peraturan_perundang-undangan_Indonesia"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "buntelan-kayu-di-pintu-dam-ngawi",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-26T17:00:00+07:00",
+      "autoPublishAt": "2026-12-26T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "buntelan-kayu-di-pintu-dam-ngawi",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Buntelan Kayu di Pintu Dam",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Sebuah buntelan kain mori terselip di gigi besi pintu air saat giliran mengairi sawah memanas di Dusun Kedungrejo. Sebelum ada yang berani membukanya, nama seorang janda tua sudah lebih dulu disebut.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Wooden Bundle at the Irrigation Gate",
+        "excerptEn": "A bundle of unbleached cotton turns up wedged behind an iron sluice gear during dry-season water turns in Kedungrejo. Before anyone dares unwrap it, an elderly widow's name is already in circulation.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Pukul lima lewat seperempat, Darso menemukan buntelan itu terselip di balik roda gigi pintu dam tiga. Ukurannya sebesar kepalan tangan orang dewasa, dibungkus kain putih kusam yang sudah menguning kena lumpur dan diikat benang merah dua lilit. Darso tidak langsung menyentuhnya. Ia menaruh linggis besi di bibir beton, lalu menengok ke arah pematang timur tempat dua orang buruh tani baru turun dari sepeda.",
+            "textEn": "At a quarter past five, Darso found the bundle wedged behind the iron gear of sluice gate three. It was the size of a grown man's fist, wrapped in dull white cloth yellowed by silt and tied twice with red thread. Darso did not touch it right away. He set his iron crowbar on the concrete lip and glanced toward the eastern bund where two farmhands were dismounting their bicycles."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam setengah jam, tujuh orang berdiri mengelilingi bibir saluran sambil menyandarkan cangkul ke bahu masing-masing. Kemarau sudah masuk bulan keempat dan air dari bendung atas hanya cukup dibagi bergilir dua hari sekali. Kemarin sore, Parjo hampir adu pukul dengan anak mantu Pak Bayan gara-gara petak sawahnya baru kebagian basah semata kaki. Pagi ini, mereka berdiri rapat tanpa ada yang bicara soal giliran air.",
+            "textEn": "Within half an hour, seven men stood around the concrete edge with hoes resting against their shoulders. The dry season had entered its fourth month, and water from the upper weir was only enough for alternating two-day turns. The previous afternoon, Parjo had nearly traded blows with the hamlet officer's son-in-law because his plot only received ankle-deep water. This morning, they stood close together and nobody mentioned irrigation turns."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Jangan dipegang pakai tangan kosong, Kang,\" kata Parjo sambil meludah ke parit kering. \"Itu kain mori. Kemarin sore aku lihat Mbah Sarmi jalan pelan di dekat saluran atas, bawa bakul tertutup daun pisang.\"",
+            "textEn": "\"Do not pick it up bare-handed, Kang,\" Parjo said, spitting into the dry ditch. \"That is burial cloth. Yesterday afternoon I saw Mbah Sarmi walking slowly by the upper channel, carrying a basket covered with banana leaves.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Tidak ada yang membantah. Semua orang di dusun tahu sawah mendiang suami Mbah Sarmi dulu dipotong separuh saat penataan saluran tahun sembilan puluhan, dan sejak itu perempuan tua itu jarang datang ke kenduri. Seseorang di belakang mulai menyebut sapi milik Karman yang mendadak mogok makan tiga hari lalu. Yang lain menimpali bahwa ipar kepala dusun juga meriang sejak malam Selasa, padahal sebelumnya sehat waktu ikut kerja bakti. Suara mereka pelan, nyaris datar, seperti orang yang sedang mencocokkan catatan utang di buku warung.",
+            "textEn": "Nobody contradicted him. Everyone in the hamlet knew Mbah Sarmi's late husband had lost half a strip of paddy when the channel was realigned in the nineties, and since then the old woman rarely attended communal feasts. Someone in the back mentioned Karman's cow, which had suddenly stopped eating three days ago. Another added that the hamlet head's brother-in-law had come down with a fever since Monday night, though he had looked fine during village cleanup. Their voices stayed low, almost flat, like people cross-checking debts in a stall ledger."
+          },
+          {
+            "type": "paragraph",
+            "text": "Darso mengambil linggisnya kembali, mencongkel buntelan itu dari celah besi, lalu menjatuhkannya ke atas semen yang retak. Tidak ada bau aneh, hanya bau air parit yang mengendap. \"Ada yang bawa pisau lipat?\" tanyanya. Tidak seorang pun bergerak. Darso akhirnya merogoh saku celana dinasnya yang sudah pudar, mengeluarkan pisau kecil pengupas kabel, lalu berjongkok dan memutus benang merah itu dengan satu tarikan.",
+            "textEn": "Darso picked up his crowbar again, pried the bundle from the iron notch, and dropped it onto the cracked concrete. There was no strange smell, only the odor of stagnant ditch water. \"Anyone carry a pocketknife?\" he asked. Nobody moved. Darso reached into the pocket of his faded work trousers, took out a small wire-stripping blade, crouched down, and sliced the red thread in one pull."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kain basah itu terbuka. Di dalamnya hanya ada sepotong kayu nangka pipih sepanjang empat jari yang ujungnya sudah gepeng bekas dipukul palu. Darso membalik potongan kayu itu dengan ujung pisaunya. \"Ini ganjal papan pintu dam yang longgar minggu lalu,\" katanya sambil mendongak. \"Kainnya sobekan karung tepung, talinya rafia gulung dari ikatan tembakau. Aku sendiri yang suruh si Yanto bungkus biar kayunya tidak gampang meleset kena arus.\"",
+            "textEn": "The wet cloth fell open. Inside was only a flat wedge of jackfruit wood four fingers long, its end flattened from hammer blows. Darso flipped the block over with the tip of his knife. \"This is the shim for the loose sluice plank from last week,\" he said, looking up. \"The cloth is torn flour sacking, and the string is red twine from a tobacco bale. I told Yanto to wrap it myself so the wedge would not slip out in the current.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Tidak ada yang tertawa. Parjo mengangguk pendek, menggeser cangkulnya, lalu berjalan lebih dulu menuju petak sawah selatan tanpa menoleh. Enam orang lainnya menyusul satu per satu sambil membicarakan jadwal penyedotan sumur bor. Namun sore harinya, saat Mbah Sarmi melintas di depan warung Mbok Yem membawa sebungkus garam dapur, dua perempuan yang sedang duduk di bangku bambu tetap menggeser duduk mereka beberapa jengkal ke dalam, lalu menunggu sampai langkah perempuan tua itu hilang di tikungan rumpun bambu sebelum kembali bersuara.",
+            "textEn": "Nobody laughed. Parjo gave a short nod, shifted his hoe, and walked off first toward the southern plots without looking back. The other six followed one by one, talking about the schedule for the borehole pump. Yet that evening, when Mbah Sarmi walked past Mbok Yem's stall carrying a packet of kitchen salt, two women seated on the bamboo bench still shifted a few handspans inward, waiting until the old woman's footsteps cleared the bend by the bamboo clump before speaking again."
+          }
+        ]
+      },
+      "report": {
+        "slug": "buntelan-kayu-di-pintu-dam-ngawi",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Buntelan Kayu di Pintu Dam",
+        "titleEn": "The Wooden Bundle at the Irrigation Gate",
+        "excerpt": "Sebuah buntelan kain mori terselip di gigi besi pintu air saat giliran mengairi sawah memanas di Dusun Kedungrejo. Sebelum ada yang berani membukanya, nama seorang janda tua sudah lebih dulu disebut.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
       "id": "laras-yang-tak-mau-lurus",
       "status": "pending_review",
       "createdAt": "2026-12-25T21:44:14+07:00",
@@ -189,6 +376,1278 @@
         "verifiedSources": [],
         "corrections": [],
         "warnings": []
+      }
+    },
+    {
+      "id": "ketika-mataram-terbelah-di-desa-giyanti",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-27T12:00:00+07:00",
+      "autoPublishAt": "2026-12-27T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "ketika-mataram-terbelah-di-desa-giyanti",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Ketika Mataram Terbelah di Desa Giyanti",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Pada 13 Februari 1755, penandatanganan Perjanjian Giyanti mengakhiri keutuhan Kesultanan Mataram dengan membagi wilayahnya antara Pangeran Mangkubumi dan Sunan Pakubuwana III di bawah bayang-bayang VOC.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "When Mataram Split in Giyanti Village",
+        "excerptEn": "On February 13, 1755, the signing of the Treaty of Giyanti ended the unity of the Mataram Sultanate by dividing its realm between Prince Mangkubumi and Sunan Pakubuwana III under the shadow of the VOC.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Perjanjian Giyanti",
+            "url": "https://id.wikipedia.org/wiki/Perjanjian_Giyanti"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kesunanan Mataram",
+            "url": "https://id.wikipedia.org/wiki/Kesunanan_Mataram"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Hamengkubuwana I",
+            "url": "https://id.wikipedia.org/wiki/Hamengkubuwana_I"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Pada 13 Februari 1755, meja perundingan di Desa Giyanti, yang kini masuk wilayah Dusun Kerten, Kelurahan Jantiharjo, sebelah tenggara Karanganyar, Jawa Tengah, mengubah peta kekuasaan Jawa secara permanen. Pangeran Mangkubumi, Perusahaan Hindia Timur Belanda (VOC), serta Sunan Pakubuwana III bersama sekutunya menandatangani dan meratifikasi Perjanjian Giyanti. Lewat dokumen itu, Kesultanan Mataram yang berdiri sejak Panembahan Senapati dinobatkan pada akhir abad ke-16 resmi dipecah menjadi negara-negara yang lebih kecil.",
+            "textEn": "On February 13, 1755, negotiations in Giyanti Village, now part of Dusun Kerten in Jantiharjo subdistrict southeast of Karanganyar, Central Java, permanently redrew Java's political map. Prince Mangkubumi, the Dutch East India Company (VOC), and Sunan Pakubuwana III with his allies signed and ratified the Treaty of Giyanti. Through that accord, the Mataram Sultanate, established when Panembahan Senapati took the throne in the late sixteenth century, was formally split into smaller states."
+          },
+          {
+            "type": "heading",
+            "text": "Keretakan dari Pemberontakan 1740 hingga Istana Baru di Surakarta",
+            "textEn": "Fractures from the 1740 Uprising to a New Palace in Surakarta"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pembelahan kekuasaan di Giyanti berakar pada krisis panjang jauh sebelum Perang Takhta Jawa Ketiga meletus pada 1749-1757. Tahun 1740, pemberontakan orang-orang Tionghoa pecah di Batavia dan menjalar ke seluruh Jawa. Sunan Pakubuwana II, susuhunan Mataram sekaligus kakak Mangkubumi, semula berpihak pada pemberontakan tersebut melawan Belanda, lalu mengubah haluan begitu menyaksikan posisi VOC lebih unggul.",
+            "textEn": "The partition at Giyanti grew out of a prolonged crisis well before the Third Javanese War of Succession erupted in 1749-1757. In 1740, a rebellion of Chinese communities broke out in Batavia and spread across Java. Sunan Pakubuwana II, the susuhunan of Mataram and older brother of Mangkubumi, initially backed the revolt against the Dutch, then reversed course once he saw the VOC gaining the upper hand."
+          },
+          {
+            "type": "paragraph",
+            "text": "Langkah politik yang gamang itu dibayar mahal oleh istana. Pada 1742, kelompok pemberontak menyerbu Keraton Kartasura hingga memaksa Pakubuwana II membangun istana baru di Surakarta. Pemberontakan memang akhirnya ditumpas oleh VOC bersama Cakraningrat IV dari Madura, tetapi harga pemulihan takhta pada 1743 sangat berat: Sunan terpaksa menyerahkan pantai utara Jawa dan Madura kepada Perusahaan Hindia Timur Belanda.",
+            "textEn": "That vacillation came at a steep price for the court. In 1742, rebel forces stormed the Kartasura Palace, forcing Pakubuwana II to build a new royal seat in Surakarta. Although the uprising was eventually crushed by the VOC alongside Cakraningrat IV of Madura, restoring the throne in 1743 demanded a heavy concession: the Sunan had to cede the northern coast of Java and Madura to the Dutch East India Company."
+          },
+          {
+            "type": "heading",
+            "text": "Rebutan Sukawati dan Naiknya Hamengkubuwana I",
+            "textEn": "The Struggle Over Sukawati and the Rise of Hamengkubuwana I"
+          },
+          {
+            "type": "paragraph",
+            "text": "Di dalam tubuh Wangsa Mataram sendiri, bara konflik tidak kunjung padam. Sisa-sisa pemberontak di bawah Pangeran Sambernyawa, keponakan Pakubuwana II dan Mangkubumi, berhasil menduduki wilayah Sukawati yang kini dikenal sebagai Sragen. Pakubuwana II bahkan sempat mengumumkan sayembara berhadiah tanah seluas 3.000 cacah di tengah upaya meredam situasi tersebut. Ketika Pakubuwana II wafat dan digantikan Sunan Pakubuwana III dengan dukungan Kompeni, raja baru itu langsung menghadapi perlawanan Pangeran Sambernyawa dan, sejak 1749, pamannya sendiri, Pangeran Mangkubumi.",
+            "textEn": "Within the Mataram dynasty itself, internal strife refused to die down. Remnants of the rebels led by Prince Sambernyawa, nephew to both Pakubuwana II and Mangkubumi, seized the territory of Sukawati, now known as Sragen. Pakubuwana II even announced a royal contest offering 3,000 cacah of land amid efforts to contain the crisis. After Pakubuwana II died and Sunan Pakubuwana III ascended the throne with VOC backing, the new ruler immediately faced opposition from Prince Sambernyawa and, starting in 1749, from his own uncle, Prince Mangkubumi."
+          },
+          {
+            "type": "paragraph",
+            "text": "Mangkubumi terlahir dengan nama Bendara Raden Mas Sujana pada Agustus 1717 sebagai putra Amangkurat IV, susuhunan Mataram kedelapan, dari selir bernama Mas Ayu Tejawati. Setelah dewasa ia menyandang gelar Bendara Pangeran Harya Mangkubumi. Perang Takhta Jawa Ketiga memaksa VOC dan pihak keraton berkompromi di Giyanti dengan membagi Mataram antara Mangkubumi dan Pakubuwana. Dari kesepakatan 1755 itu, Mangkubumi mendirikan gelar Hamengkubuwana dan memerintah sebagai Sri Sultan Hamengkubuwana I, raja pertama Kesultanan Yogyakarta sejak 1755 hingga wafatnya pada 24 Maret 1792.",
+            "textEn": "Mangkubumi was born Bendara Raden Mas Sujana in August 1717, the son of Amangkurat IV, eighth susuhunan of Mataram, by a consort named Mas Ayu Tejawati. In adulthood he held the title Bendara Pangeran Harya Mangkubumi. The Third Javanese War of Succession compelled the VOC and the court to compromise at Giyanti by splitting Mataram between Mangkubumi and Pakubuwana. From that 1755 settlement, Mangkubumi established the title Hamengkubuwana and reigned as Sri Sultan Hamengkubuwana I, first king of the Yogyakarta Sultanate from 1755 until his death on March 24, 1792."
+          },
+          {
+            "type": "heading",
+            "text": "Surutnya Imperium Sultan Agung di Bawah Protektorat",
+            "textEn": "The Retreat of Sultan Agung's Realm Under a Protectorate"
+          },
+          {
+            "type": "paragraph",
+            "text": "Besarnya kemerosotan yang disahkan di Giyanti terasa tajam bila dibandingkan dengan kejayaan Mataram pada abad ke-17 di bawah Sultan Agung. Kala itu, wilayah Mataram menyatukan hampir seluruh Jawa, meliputi Jawa Barat kecuali Banten, Jawa Tengah termasuk Yogyakarta, dan Jawa Timur termasuk Madura, serta menjangkau Sukadana di Kalimantan Barat, Makassar di Sulawesi Selatan, hingga Palembang dan Jambi di Sumatra. Kerajaan yang dulu mengatur kutagara, nagaragung, mancanagara, pasisiran, dan berbagai negeri vasal sebagai negara merdeka, bahkan pernah saling mengirim duta besar dagang dengan Kerajaan Belanda, akhirnya menyusut menjadi protektorat sebelum terbelah di desa kecil dekat Karanganyar tersebut.",
+            "textEn": "The scale of the decline formalized at Giyanti stands in stark contrast to Mataram's seventeenth-century peak under Sultan Agung. At that time, Mataram united nearly all of Java, spanning West Java except Banten, Central Java including Yogyakarta, and East Java including Madura, while extending to Sukadana in West Kalimantan, Makassar in South Sulawesi, and Palembang and Jambi in Sumatra. A sovereign realm that once administered its kutagara, nagaragung, mancanagara, pasisiran, and vassal states, and even exchanged trade ambassadors with the Kingdom of the Netherlands, had gradually become a Dutch protectorate before splitting in that small village near Karanganyar."
+          }
+        ]
+      },
+      "report": {
+        "slug": "ketika-mataram-terbelah-di-desa-giyanti",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Ketika Mataram Terbelah di Desa Giyanti",
+        "titleEn": "When Mataram Split in Giyanti Village",
+        "excerpt": "Pada 13 Februari 1755, penandatanganan Perjanjian Giyanti mengakhiri keutuhan Kesultanan Mataram dengan membagi wilayahnya antara Pangeran Mangkubumi dan Sunan Pakubuwana III di bawah bayang-bayang VOC.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Perjanjian Giyanti",
+            "url": "https://id.wikipedia.org/wiki/Perjanjian_Giyanti"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kesunanan Mataram",
+            "url": "https://id.wikipedia.org/wiki/Kesunanan_Mataram"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Hamengkubuwana I",
+            "url": "https://id.wikipedia.org/wiki/Hamengkubuwana_I"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "ilusi-kemandirian-daerah-dan-tarik-menarik-kewenangan-pusat",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-27T17:00:00+07:00",
+      "autoPublishAt": "2026-12-27T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "ilusi-kemandirian-daerah-dan-tarik-menarik-kewenangan-pusat",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ilusi Kemandirian Daerah dan Tarik-Menarik Kewenangan Pusat",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Evaluasi Kementerian Dalam Negeri mencatat sekitar 78 persen dari 205 daerah otonomi baru periode 1999-2009 gagal mandiri dan terus bergantung pada anggaran pusat. Ketimpangan ini memperlihatkan peliknya desain desentralisasi dalam negara kesatuan.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "The Illusion of Regional Autonomy and Central Fiscal Pull",
+        "excerptEn": "A Ministry of Home Affairs evaluation found that roughly 78 percent of the 205 new autonomous regions created between 1999 and 2009 failed to achieve self-reliance and remained dependent on central funds. That record exposes the structural friction of decentralization inside a unitary state.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Otonomi daerah di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Otonomi_daerah_di_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Wilayah administratif khusus di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Wilayah_administratif_khusus_di_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Rencana pemekaran daerah di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Rencana_pemekaran_daerah_di_Indonesia"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Antara 1999 hingga 2009, Indonesia membentuk 205 daerah otonomi baru. Evaluasi Kementerian Dalam Negeri mencatat kenyataan yang getir: sekitar 78 persen di antaranya tidak mampu mandiri karena pemerintahan berjalan kurang maksimal dan terlalu bergantung pada kucuran anggaran pemerintah pusat. Angka ini menampar asumsi lama bahwa memecah wilayah administratif otomatis menghadirkan pelayanan publik yang lebih dekat dan pemerintahan lokal yang berdaya.",
+            "textEn": "Between 1999 and 2009, Indonesia created 205 new autonomous regions. An evaluation by the Ministry of Home Affairs delivered a sobering verdict: roughly 78 percent failed to become self-reliant because local administration underperformed and depended heavily on transfers from the central budget. Those numbers undercut the popular assumption that carving out smaller jurisdictions automatically yields responsive governance and local fiscal strength."
+          },
+          {
+            "type": "heading",
+            "text": "Dari Zelfwetgeving ke Zelfbestuur dalam Negara Kesatuan",
+            "textEn": "From Self-Legislation to Self-Government in a Unitary State"
+          },
+          {
+            "type": "paragraph",
+            "text": "Secara konseptual, otonomi daerah berdiri di atas dua kaki yang saling menopang. Akar kata Yunani autos (sendiri) dan namos (aturan atau undang-undang) mulanya menekankan zelfwetgeving, yakni kewenangan daerah membentuk peraturan daerah sendiri. Dalam perkembangannya, konsep otonomi di Indonesia meluas menjadi zelfbestuur atau pemerintahan sendiri, berupa hak, wewenang, dan kewajiban daerah otonom mengatur urusan pemerintahan serta kepentingan warga setempat dalam koridor peraturan perundang-undangan nasional.",
+            "textEn": "Conceptually, regional autonomy rests on two linked pillars. Its Greek roots, autos (self) and namos (rule or law), initially highlighted zelfwetgeving, the power to enact local bylaws. Over time, Indonesian practice expanded the concept toward zelfbestuur, or self-government, giving autonomous regions the right, authority, and duty to manage governmental affairs and local community interests within the boundaries of national law."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kewenangan yang lebih luas, nyata, dan bertanggung jawab itu dirancang agar daerah sanggup menggali serta memanfaatkan potensi wilayahnya sendiri di tengah tekanan globalisasi. Namun, praktik di lapangan sering meleset dari rancangan hukum. Ketika pendapatan asli daerah lemah dan birokrasi belum siap, kewenangan membentuk perda dan mengelola pemerintahan sendiri tetap terikat erat pada tali fiskal Jakarta.",
+            "textEn": "Broad, concrete, and accountable decentralization was meant to help regions mobilize local economic potential under the pressures of globalization. Practice on the ground frequently falls short of that legal design. When local revenue capacity is thin and administrative institutions remain immature, formal authority to pass bylaws and run local agencies still answers to fiscal lifelines from Jakarta."
+          },
+          {
+            "type": "heading",
+            "text": "Asimetri Pasal 18B dan Celah Definisi UU 23/2014",
+            "textEn": "Asymmetry Under Article 18B and Ambiguity in Law 23/2014"
+          },
+          {
+            "type": "paragraph",
+            "text": "Desain negara kesatuan Indonesia juga tidak menyeragamkan semua provinsi secara kaku. Pasal 18B ayat (1) UUD 1945 secara tegas mengakui dan menghormati satuan pemerintahan daerah yang bersifat khusus atau istimewa yang diatur dengan undang-undang. Payung konstitusional inilah yang memungkinkan daerah seperti Aceh, Yogyakarta, dan Papua memiliki aturan tersendiri yang berbeda dari provinsi lain melalui skema otonomi khusus atau keistimewaan.",
+            "textEn": "Indonesia's unitary framework avoids rigid administrative uniformity across all provinces. Article 18B(1) of the 1945 Constitution explicitly recognizes and respects regional government units of a special or privileged nature regulated by statute. That constitutional umbrella allows regions such as Aceh, Yogyakarta, and Papua to operate under tailored rules distinct from ordinary provinces through special autonomy or privileged status."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kendati demikian, kejelasan normatif di level undang-undang masih menyisakan pekerjaan rumah. Dalam Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah, perbedaan definisi antara daerah khusus dan daerah istimewa tidak disebutkan sama sekali. Batas pengertian keduanya justru harus dibaca dari undang-undang sektoral masing-masing daerah serta pendapat Mahkamah Konstitusi. Kekosongan rumusan tunggal semacam ini memperlihatkan betapa elastisnya relasi hukum antara pemerintah pusat dan daerah di Indonesia.",
+            "textEn": "Yet statutory clarity remains unfinished. Law No. 23 of 2014 on Regional Government omits any explicit definition distinguishing a special region from a privileged region. Their conceptual boundaries must instead be pieced together from region-specific statutes and interpretations by the Constitutional Court. That absence of a unified statutory definition shows how elastic the legal relationship between Jakarta and the regions remains."
+          },
+          {
+            "type": "heading",
+            "text": "Pemekaran Wilayah dan Ujian Tata Kelola",
+            "textEn": "Territorial Proliferation and the Governance Test"
+          },
+          {
+            "type": "paragraph",
+            "text": "Di tengah rapor merah 78 persen daerah otonomi baru periode 1999-2009, usulan Calon Daerah Otonomi Baru ke Kementerian Dalam Negeri terus bermunculan, bahkan disertai rumor liar di ruang publik seperti klaim viral tahun 2022 mengenai sembilan provinsi baru di Pulau Jawa yang tidak jelas sumbernya. UU Nomor 23 Tahun 2014 menempatkan pemekaran provinsi maupun kabupaten dan kota dalam kerangka hukum yang ketat, dan usulan yang serius menuntut kepanitiaan resmi serta dukungan terukur dari daerah maupun pusat. Tanpa konsistensi menegakkan syarat kemandirian tersebut, otonomi daerah akan terus berputar pada tarik-menarik kekuasaan administratif tanpa pernah menuntaskan ketergantungan fiskal.",
+            "textEn": "Despite the sobering track record of 78 percent of new autonomous regions formed from 1999 to 2009, proposals for Prospective New Autonomous Regions keep arriving at the Ministry of Home Affairs, sometimes shadowed by unverified public rumors such as a viral 2022 claim of nine new provinces across Java. Law No. 23 of 2014 subjects territorial splitting of provinces, regencies, and cities to formal statutory requirements, while serious bids require organized committees and documented backing at both local and central levels. Unless those self-reliance standards are enforced consistently, regional autonomy will stay locked in administrative bargaining without resolving fiscal dependence."
+          }
+        ]
+      },
+      "report": {
+        "slug": "ilusi-kemandirian-daerah-dan-tarik-menarik-kewenangan-pusat",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ilusi Kemandirian Daerah dan Tarik-Menarik Kewenangan Pusat",
+        "titleEn": "The Illusion of Regional Autonomy and Central Fiscal Pull",
+        "excerpt": "Evaluasi Kementerian Dalam Negeri mencatat sekitar 78 persen dari 205 daerah otonomi baru periode 1999-2009 gagal mandiri dan terus bergantung pada anggaran pusat. Ketimpangan ini memperlihatkan peliknya desain desentralisasi dalam negara kesatuan.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Otonomi daerah di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Otonomi_daerah_di_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Wilayah administratif khusus di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Wilayah_administratif_khusus_di_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Rencana pemekaran daerah di Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Rencana_pemekaran_daerah_di_Indonesia"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "kulit-kerbau-yang-belum-ditatah",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-28T07:00:00+07:00",
+      "autoPublishAt": "2026-12-28T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "kulit-kerbau-yang-belum-ditatah",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Kulit Kerbau yang Belum Ditatah",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Seorang perantara kolektor dari Jakarta datang ke bengkel tatah sungging Mbah Gito di pinggiran Klaten. Ia menawar selembar bakal wayang Werkudara yang sudah dua puluh empat tahun berhenti pada garis pensil.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Uncarved Buffalo Hide",
+        "excerptEn": "A collector's agent from Jakarta visits Mbah Gito's leather-carving workshop on the outskirts of Klaten. He makes an offer on an unfinished Werkudara figure that has stayed at pencil outlines for twenty-four years.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sedan abu-abu berpelat B itu harus melipat spion kiri agar bisa masuk ke gang rumah Mbah Gito di pinggiran Klaten. Tamunya turun mengenakan kemeja linen krem dan membawa map kulit tipis di ketiak. Ia memperkenalkan diri sebagai Hendra, orang suruhan seorang pemilik galeri di Jakarta yang bulan lalu memborong tiga wayang buatan Mbah Gito dari kios barang antik di Pasar Triwindu, Solo.",
+            "textEn": "The grey sedan with a Jakarta plate had to fold its left mirror to clear the alley leading to Mbah Gito's house on the edge of Klaten. The visitor stepped out in a cream linen shirt with a slim leather folder tucked under his arm. He introduced himself as Hendra, acting for a gallery owner in Jakarta who had bought three of Mbah Gito's figures last month from an antique stall at Triwindu Market in Solo."
+          },
+          {
+            "type": "paragraph",
+            "text": "Mbah Gito menyilakan tamunya duduk di lincak bambu dekat meja kerja yang penuh serbuk tanduk dan bilah tatah baja. Ia sedang merapikan sumping tokoh Arjuna pesanan seorang dalang muda dari Boyolali. Tangannya yang berurat tetap memegang palu kayu sawo sementara matanya melirik ke rak paling belakang, tempat Hendra langsung mengarahkan pandang begitu masuk ke ruang depan.",
+            "textEn": "Mbah Gito invited his guest to sit on the bamboo bench beside a workbench cluttered with horn shavings and steel chisels. He was trimming the ear ornament of an Arjuna ordered by a young puppeteer from Boyolali. His veined hand kept its grip on the sapodilla-wood mallet while his eyes followed Hendra's gaze straight to the back rack."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Saya dengar dari Pak Broto di Triwindu, Mbah masih menyimpan kulit kerbau tua yang sudah dipola Werkudara,\" kata Hendra dengan bahasa Jawa krama yang sopan namun agak kaku di ujung kalimat. \"Bos saya tidak minta diselesaikan. Justru yang masih mentah seperti itu yang dicari untuk dipajang di ruang tamu berpendingin udara.\"",
+            "textEn": "\"I heard from Pak Broto at Triwindu that you still keep an old buffalo hide penciled for a Werkudara,\" Hendra said in polite Javanese that grew slightly stiff at the ends of his sentences. \"My employer does not ask for it to be finished. An unfinished piece like that is exactly what he wants framed in his climate-controlled sitting room.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Hendra mengeluarkan amplop cokelat tebal dari mapnya dan meletakkannya di pinggir meja, jauh dari debu pahatan. Angka yang ia sebut cukup untuk memperbaiki genteng dapur yang bocor sejak musim hujan lalu dan melunasi sisa cicilan motor menantunya. Mbah Gito meletakkan palunya, berdiri pelan, lalu masuk ke belakang untuk mengambil dua gelas teh melati yang sudah hangat kuku dari termos plastik.",
+            "textEn": "Hendra pulled a thick brown envelope from his folder and set it on the edge of the table, clear of the leather dust. The sum he named was enough to replace the kitchen tiles that had leaked since the last rains and pay off the rest of his son-in-law's motorbike installments. Mbah Gito set his mallet down, stood slowly, and went to the back to pour two glasses of lukewarm jasmine tea from a plastic thermos."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bakal Werkudara itu memang tersandar di balik lemari kayu sejak tahun 2002. Mbah Gito menggaris polanya pada bulan yang sama ketika anak sulungnya, Slamet, berangkat ikut kapal kayu ke Kalimantan dan berhenti mengirim kabar setelah lebaran kedua. Waktu itu kulit kerbau yang telah dikerok hingga tembus cahaya tersebut sudah siap ditatah bagian matanya, tetapi Mbah Gito menundanya seminggu, lalu sebulan, sampai akhirnya ujung tatah kuku miliknya tak pernah menyentuh lembar itu sama sekali.",
+            "textEn": "That Werkudara hide had indeed leaned behind the wooden cupboard since 2002. Mbah Gito had drawn its outline the same month his eldest son, Slamet, left on a timber boat for Kalimantan and stopped sending word after the second Eid. Back then the scraped, translucent hide had been ready for the eye-carving chisel, yet Mbah Gito put it off for a week, then a month, until the tip of his smallest curved chisel never touched the sheet at all."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Pak Broto bayar wayang kemarin kontan atau transfer, Mas?\" tanya Mbah Gito sambil mendorong gelas teh ke arah tamunya. Hendra agak terkejut oleh pertanyaan itu, lalu menjawab bahwa ia membayar tunai di kios Solo. Mbah Gito mengangguk, menyesap tehnya sedikit, lalu menggeser kembali amplop cokelat itu ke dekat siku Hendra. \"Kalau Arjuna ini selesai minggu depan, Mas boleh ambil seharga biasa. Yang di belakang itu kulitnya sudah melengkung, nanti jelek kalau kena kaca bingkai.\"",
+            "textEn": "\"Did Pak Broto get paid in cash or bank transfer for those figures, Mas?\" Mbah Gito asked, sliding a glass of tea toward his guest. Slightly caught off guard, Hendra replied that he had paid cash at the Solo stall. Mbah Gito nodded, took a small sip, and pushed the brown envelope back toward Hendra's elbow. \"When this Arjuna is done next week, you can have it at the regular price. The hide in the back has warped; it will sit badly behind framing glass.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Hendra mencoba menaikkan tawaran dua kali lagi, tetapi Mbah Gito hanya menggeleng dan kembali mengambil tatah kecilnya untuk melubangi ukiran bahu Arjuna. Sepuluh menit kemudian, sedan abu-abu itu mundur pelan keluar dari gang. Begitu deru mesinnya menghilang di jalan desa, Mbah Gito bangkit, menarik lembar kulit Werkudara dari balik rak belakang, menaruhnya rata di atas peti jati, lalu menutupnya dengan dua lembar koran lama dan sebuah batu pemberat.",
+            "textEn": "Hendra raised his offer twice more, though Mbah Gito only shook his head and picked up his fine chisel to punch the shoulder pattern of the Arjuna. Ten minutes later, the grey sedan reversed slowly out of the alley. Once the engine faded onto the village road, Mbah Gito stood up, drew the Werkudara hide from behind the back rack, laid it flat atop the teak chest, and covered it with two sheets of old newspaper and a smoothing stone."
+          }
+        ]
+      },
+      "report": {
+        "slug": "kulit-kerbau-yang-belum-ditatah",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Kulit Kerbau yang Belum Ditatah",
+        "titleEn": "The Uncarved Buffalo Hide",
+        "excerpt": "Seorang perantara kolektor dari Jakarta datang ke bengkel tatah sungging Mbah Gito di pinggiran Klaten. Ia menawar selembar bakal wayang Werkudara yang sudah dua puluh empat tahun berhenti pada garis pensil.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "primbon-jawa-simpanan-catatan-leluhur",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-28T12:00:00+07:00",
+      "autoPublishAt": "2026-12-28T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "primbon-jawa-simpanan-catatan-leluhur",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Primbon Jawa, Simpanan Catatan Leluhur yang Masih Ditafsirkan",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Akar kata rimbu yang berarti simpanan catatan lama merangkum watak dasar primbon sebagai pedoman orang Jawa membaca relasi manusia dengan alam semesta, hingga ketegangan tafsirnya masih hidup di layar lebar.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "Javanese Primbon, an Ancestral Archive Still Under Interpretation",
+        "excerptEn": "The Javanese root rimbu, meaning a storehouse of old notes, captures the core character of primbon as a guide for reading the bond between human life and the cosmos, a tension still vivid in modern cinema.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Primbon",
+            "url": "https://id.wikipedia.org/wiki/Primbon"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Primbon (film)",
+            "url": "https://id.wikipedia.org/wiki/Primbon_(film)"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Tafsir (disambiguasi)",
+            "url": "https://id.wikipedia.org/wiki/Tafsir_(disambiguasi)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sebelum dicetak sebagai buku rujukan yang mudah berpindah tangan, primbon lahir sebagai himpunan catatan yang dirawat dan diwariskan lintas generasi di lingkungan masyarakat Jawa. Secara etimologis, istilah primbon atau paririmbon kerap ditautkan dengan kata Jawa \"rimbu\", yang berarti simpanan bermacam-macam catatan orang Jawa pada masa lampau sebelum diturunkan atau disebarluaskan kepada generasi berikutnya. Pandangan lain melacaknya dari kata \"mbon\" atau \"mpon\" yang berarti induk, lalu diberi awalan \"pri\" untuk memperluas maknanya sebagai sumber acuan utama.",
+            "textEn": "Long before it circulated as a printed reference book, primbon took shape as a body of notes preserved and passed down across generations in Javanese society. Etymologically, the word primbon or paririmbon is often traced to the Javanese term \"rimbu\", meaning a storehouse of varied old records compiled by Javanese ancestors and later handed down. Another view links it to \"mbon\" or \"mpon\", meaning source or matrix, paired with the prefix \"pri\" to broaden its sense into a foundational guide."
+          },
+          {
+            "type": "heading",
+            "text": "Rumus Bilangan, Hari Mujur, dan Pedoman Bersikap",
+            "textEn": "Numerical Formulas, Auspicious Days, and Everyday Conduct"
+          },
+          {
+            "type": "paragraph",
+            "text": "Di balik dua pelacakan kebahasaan itu, arah penggunaan primbon cukup konsisten. Kitab warisan leluhur Jawa ini berorientasi pada relasi antara kehidupan manusia dan alam semesta, lalu dipakai sebagai pedoman untuk menentukan sikap dalam mengambil tindakan sehari-hari. Urusan praktis manusia ditempatkan dalam satu tarikan napas dengan pembacaan atas tanda-tanda semesta.",
+            "textEn": "Behind both linguistic explanations, the purpose of primbon remains consistent. This ancestral Javanese compendium focuses on the relationship between human life and the universe, serving as a guide for deciding how to act in daily affairs. Practical choices are placed in direct conversation with cosmic order."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kamus Besar Bahasa Indonesia versi daring milik Badan Pengembangan dan Pembinaan Bahasa, Kementerian Pendidikan dan Kebudayaan Republik Indonesia, memotret keluasan cakupannya secara ringkas. Primbon dirumuskan sebagai kitab berisi ramalan, buku yang menghimpun berbagai pengetahuan kejawaan, memuat rumus ilmu gaib, sistem bilangan yang pelik untuk menghitung hari mujur, serta panduan mengurus berbagai kegiatan penting. Kumpulan pengetahuan semacam itulah yang sejak lama menjadikan primbon rujukan utama bagi banyak orang dari Suku Jawa.",
+            "textEn": "The online edition of the Great Dictionary of the Indonesian Language (KBBI), published by the Language Development and Fostering Agency of the Indonesian Ministry of Education and Culture, captures that breadth succinctly. It defines primbon as a book of divination and collected Javanese knowledge containing esoteric formulas, intricate numerical systems for calculating auspicious days, and guidance for managing important undertakings. That collected archive has long served as a central reference across Javanese communities."
+          },
+          {
+            "type": "heading",
+            "text": "Tafsir Primbon dalam Tradisi Pembacaan Teks",
+            "textEn": "Tafsir Primbon Within Interpretive Traditions"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bekerja dengan primbon jarang berhenti pada pembacaan harfiah. Dalam khazanah istilah penafsiran, dikenal sebutan \"tafsir primbon\", yaitu upaya memaknai kitab warisan leluhur Jawa tersebut untuk menjelaskan relasi antara kehidupan manusia dan alam semesta. Kerja ini berdiri sejajar dengan ragam praktik penafsiran lain, mulai dari tafsir mimpi hingga tafsir alegoris dan tematik yang sama-sama menuntut pembaca menjembatani teks dengan peristiwa nyata.",
+            "textEn": "Using a primbon rarely stops at a literal reading. Within the wider vocabulary of interpretation, \"tafsir primbon\" refers specifically to interpreting this ancestral Javanese text to illuminate the link between human life and the cosmos. The practice sits alongside other interpretive disciplines, from dream interpretation to allegorical and thematic exegesis, all of which require bridging written signs with lived events."
+          },
+          {
+            "type": "paragraph",
+            "text": "Karena bergantung pada penafsiran, primbon selalu menyisakan ruang perselisihan ketika berhadapan dengan situasi yang serba tidak pasti. Sebagian anggota keluarga melihatnya sebagai pegangan pasti untuk mengambil keputusan besar, sementara anggota lain meragukan kesimpulan hitungan kitab saat berbenturan dengan harapan pribadi. Ketegangan itulah yang membuat primbon terus dibicarakan di luar ruang ritual tradisi.",
+            "textEn": "Because it relies on interpretation, primbon always leaves room for disagreement when people confront uncertainty. Some family members treat it as a binding compass for major decisions, while others resist its conclusions when those readings clash with personal conviction. That friction keeps primbon alive far beyond traditional ritual settings."
+          },
+          {
+            "type": "heading",
+            "text": "Keyakinan Keluarga dan Cerminnya di Layar Lebar",
+            "textEn": "Family Conviction Reflected on Screen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Benturan antara kepatuhan pada primbon dan keyakinan personal itu menjadi inti cerita film horor adikodrati Primbon (2023) yang disutradarai Rudi Soedjarwo dan ditulis Lele Laila. Film produksi Cakra Film serta Maxima Pictures yang dibintangi Happy Salma, Nugie, dan Flavio Zaviera ini tayang perdana di bioskop pada 10 Agustus 2023 sebelum hadir di Netflix pada 18 Januari 2024. Alurnya berangkat dari Rana dan sahabatnya Janu yang terpisah saat mendaki gunung di tengah cuaca buruk dan hujan lebat; Janu berhasil pulang, sementara pencarian penduduk desa gagal menemukan Rana. Walau jasadnya belum ditemukan, keluarga yang sangat berpedoman pada primbon menganggap Rana telah meninggal dan kebingungan menentukan tanggal kematiannya, sedangkan sang ibu, Dini, menolak percaya hingga Rana tiba-tiba pulang pada malam tahlilan seminggu kemudian dan disambut gembira oleh Dini, Banyu sang ayah, serta Tari adiknya.",
+            "textEn": "That collision between adherence to primbon and personal belief drives the 2023 Indonesian supernatural horror film Primbon, directed by Rudi Soedjarwo and written by Lele Laila. Produced by Cakra Film and Maxima Pictures and starring Happy Salma, Nugie, and Flavio Zaviera, the film premiered in theaters on August 10, 2023 and streamed on Netflix on January 18, 2024. Its story follows Rana and her friend Janu, who become separated while hiking a mountain in severe weather and heavy rain; Janu makes it back safely, while villagers searching for Rana find no trace of her. Even without a body, relatives guided strictly by primbon presume Rana dead and struggle to fix her date of death, whereas her mother Dini refuses to accept the verdict until Rana unexpectedly walks home a week later during the communal tahlilan prayer, greeted with relief by Dini, her father Banyu, and her younger sister Tari."
+          }
+        ]
+      },
+      "report": {
+        "slug": "primbon-jawa-simpanan-catatan-leluhur",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Primbon Jawa, Simpanan Catatan Leluhur yang Masih Ditafsirkan",
+        "titleEn": "Javanese Primbon, an Ancestral Archive Still Under Interpretation",
+        "excerpt": "Akar kata rimbu yang berarti simpanan catatan lama merangkum watak dasar primbon sebagai pedoman orang Jawa membaca relasi manusia dengan alam semesta, hingga ketegangan tafsirnya masih hidup di layar lebar.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Primbon",
+            "url": "https://id.wikipedia.org/wiki/Primbon"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Primbon (film)",
+            "url": "https://id.wikipedia.org/wiki/Primbon_(film)"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Tafsir (disambiguasi)",
+            "url": "https://id.wikipedia.org/wiki/Tafsir_(disambiguasi)"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "dua-kamar-pengujian-yudisial-dan-batas-kuasa-pengadilan",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-28T17:00:00+07:00",
+      "autoPublishAt": "2026-12-28T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "dua-kamar-pengujian-yudisial-dan-batas-kuasa-pengadilan",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Dua Kamar Pengujian Yudisial dan Batas Kuasa Pengadilan",
+        "publishedAt": "2026-12-25",
+        "excerpt": "UUD 1945 membagi kewenangan pengujian yudisial ke dua lembaga peradilan, berbeda dari model tersebar Amerika Serikat. Di luar jalur uji norma itu, sengketa politik bernuansa ketatanegaraan kerap tetap bermuara ke pengadilan negeri.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Bifurcated Judicial Review and the Limits of Court Power",
+        "excerptEn": "The 1945 Constitution splits judicial review authority between two courts, departing from the decentralized American model. Outside that constitutional review track, politically charged legal disputes still routinely spill into ordinary district courts.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Pengujian yudisial",
+            "url": "https://id.wikipedia.org/wiki/Pengujian_yudisial"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kasus-kasus hukum terkait ijazah Joko Widodo",
+            "url": "https://id.wikipedia.org/wiki/Kasus-kasus_hukum_terkait_ijazah_Joko_Widodo"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Ketika undang-undang atau tindakan pejabat negara dituding melanggar konstitusi, tidak semua pengadilan memiliki palu yang sama untuk membatalkannya. Pengujian yudisial, atau judicial review, berdiri sebagai mekanisme check and balance dalam doktrin pemisahan kekuasaan: pengadilan memeriksa tindakan legislatif, eksekutif, maupun administrasi terhadap konstitusi tertulis, lalu menyatakannya inkonstitusional dan batal apabila terbukti bertentangan. Persoalannya, setiap negara merancang pintu masuk dan batas kewenangan pengadilan secara berbeda.",
+            "textEn": "When a statute or official act is accused of violating the constitution, not every court holds the same gavel to strike it down. Judicial review operates as a check and balance within the separation of powers: judges inspect legislative, executive, and administrative actions against a written constitution and void those that conflict with it. Each constitutional system, however, draws different doors and boundaries for where that power sits."
+          },
+          {
+            "type": "heading",
+            "text": "Dari Marbury v. Madison ke Model Terpusat dan Tersebar",
+            "textEn": "From Marbury v. Madison to Diffused and Centralized Models"
+          },
+          {
+            "type": "paragraph",
+            "text": "Rujukan klasik pengujian yudisial bermula dari perkara Marbury v. Madison pada 1803. Ketua Mahkamah Agung Amerika Serikat John Marshall saat itu menyatakan bahwa Mahkamah Agung berhak membatalkan undang-undang buatan Kongres, meski Konstitusi Amerika Serikat sendiri tidak mencantumkan kewenangan tersebut secara tegas. Dari preseden itu lahir tradisi pengujian tersebar di Amerika Serikat, tempat setiap pengadilan dapat memeriksa dalil inkonstitusionalitas suatu undang-undang.",
+            "textEn": "The classic touchstone of judicial review goes back to Marbury v. Madison in 1803. U.S. Chief Justice John Marshall declared that the Supreme Court could invalidate statutes passed by Congress even though the U.S. Constitution contained no explicit clause granting that power. That precedent anchored the diffused American model, under which any court may hear claims that a statute violates the constitution."
+          },
+          {
+            "type": "paragraph",
+            "text": "Banyak negara lain memilih jalur terpusat demi menjaga kepastian hukum dan keseragaman tafsir konstitusi. Jerman, Prancis, Italia, Korea Selatan, dan Afrika Selatan menyerahkan pemeriksaan dalil inkonstitusionalitas secara eksklusif kepada mahkamah konstitusi yang dibentuk khusus. Pemisahan kamar semacam ini mencegah putusan yang saling bertabrakan antar-pengadilan tingkat bawah ketika menilai keabsahan produk legislasi nasional.",
+            "textEn": "Many other jurisdictions chose a centralized design to preserve legal certainty and uniform constitutional interpretation. Germany, France, Italy, South Korea, and South Africa reserve constitutional challenges exclusively for a dedicated constitutional court. Concentrating that mandate prevents lower courts from issuing conflicting rulings on the validity of national legislation."
+          },
+          {
+            "type": "heading",
+            "text": "Pembagian Dua Lembaga di Indonesia dan Sengketa di Peradilan Umum",
+            "textEn": "Indonesia's Two-Court Split and Litigation in Ordinary Courts"
+          },
+          {
+            "type": "paragraph",
+            "text": "Indonesia menempuh jalan tengah yang khas melalui UUD 1945 dengan membagi kewenangan pengujian peraturan kepada dua lembaga peradilan, dengan Mahkamah Konstitusi sebagai kamar khusus pengujian konstitusionalitas. Desain dua atap ini memisahkan secara tegas antara uji norma hukum terhadap konstitusi atau peraturan di atasnya dengan perkara faktual maupun sengketa perdata dan pidana yang diadili di peradilan umum. Batas kompetensi absolut itu krusial agar pengadilan tidak tumpang tindih atau melampaui mandatnya.",
+            "textEn": "Indonesia adopted a distinct middle path under the 1945 Constitution by dividing regulatory review authority between two judicial institutions, placing the Constitutional Court in charge of specialized constitutional review. This split-roof architecture separates abstract normative review from factual, civil, and criminal disputes handled by ordinary courts. Keeping those jurisdictional lines sharp prevents overlapping rulings and institutional overreach."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di ruang praktik, sengketa yang menyangkut jabatan puncak negara tetap kerap mengalir melalui peradilan umum dan aparat penegak hukum. Rangkaian gugatan terkait keabsahan ijazah Presiden Joko Widodo, yang menyangkut salah satu syarat pencalonan dalam Pemilihan Presiden, memberi gambaran konkret. Gugatan awal diajukan Bambang Tri Mulyono ke Pengadilan Negeri Jakarta Pusat pada 3 Oktober 2022 sebelum sempat mereda, lalu mencuat lagi pada 2024 lewat laporan Eggi Sudjana ke Bareskrim Mabes Polri, hingga berlanjut pada 2025 melalui gugatan di Pengadilan Negeri Surakarta dan Pengadilan Negeri Sleman.",
+            "textEn": "In practice, legal challenges touching the highest executive office still frequently travel through ordinary courts and law enforcement bodies. The recurring lawsuits over President Joko Widodo's academic diploma, tied to a formal eligibility requirement for presidential candidacy, offer a concrete illustration. Bambang Tri Mulyono first filed suit at the Central Jakarta District Court on 3 October 2022 before the dispute temporarily subsided; it resurfaced in 2024 through Eggi Sudjana's report to the National Police Criminal Investigation Agency (Bareskrim) and continued in 2025 with filings at the Surakarta and Sleman District Courts."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kontras antara mekanisme pengujian yudisial dan rangkaian gugatan di pengadilan negeri tersebut memperjelas garis batas hukum tata negara. Pengujian yudisial mengoreksi norma yang bertabrakan dengan konstitusi tertulis, sedangkan peradilan umum memproses klaim faktual atau delik hukum sesuai kewenangannya. Ketertiban warga negara dan aktor politik dalam membaca kamar peradilan yang tepat menentukan apakah pengadilan tetap dihormati sebagai penjaga konstitusi atau terseret menjadi panggung sengketa politik berkepanjangan.",
+            "textEn": "The contrast between constitutional judicial review and those district court filings clarifies a core constitutional boundary. Judicial review strikes down legal norms that clash with the written constitution, whereas ordinary courts adjudicate factual claims or criminal complaints within their jurisdiction. Whether citizens and political actors respect that division shapes whether courts remain credible guardians of constitutional order or get pulled into endless political skirmishes."
+          }
+        ]
+      },
+      "report": {
+        "slug": "dua-kamar-pengujian-yudisial-dan-batas-kuasa-pengadilan",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Dua Kamar Pengujian Yudisial dan Batas Kuasa Pengadilan",
+        "titleEn": "Bifurcated Judicial Review and the Limits of Court Power",
+        "excerpt": "UUD 1945 membagi kewenangan pengujian yudisial ke dua lembaga peradilan, berbeda dari model tersebar Amerika Serikat. Di luar jalur uji norma itu, sengketa politik bernuansa ketatanegaraan kerap tetap bermuara ke pengadilan negeri.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Pengujian yudisial",
+            "url": "https://id.wikipedia.org/wiki/Pengujian_yudisial"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kasus-kasus hukum terkait ijazah Joko Widodo",
+            "url": "https://id.wikipedia.org/wiki/Kasus-kasus_hukum_terkait_ijazah_Joko_Widodo"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "mata-air-di-lereng-cengkeh",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-29T07:00:00+07:00",
+      "autoPublishAt": "2026-12-29T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "mata-air-di-lereng-cengkeh",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Mata Air di Lereng Cengkeh",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Sehari setelah tahlilan seratus hari ibu mereka di Taraju, tiga bersaudara duduk menghadapi draf jual beli kebun cengkeh warisan. Di batas bawah kebun itu ada mata air kecil yang konon mengering bila janji leluhur dilanggar.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Spring on the Clove Slope",
+        "excerptEn": "The day after their mother's hundredth-day memorial in Taraju, three siblings sit down over a draft sale deed for an inherited clove plot. At its lower border runs a small spring said to dry up whenever an old pledge is broken.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Hujan gerimis belum berhenti sejak subuh di Taraju, membuat teras rumah kayu itu bau tanah basah. Di meja ruang tengah, Kang Dadan membentangkan salinan peta ukur dan draf perjanjian jual beli dari seorang calo tanah Bandung. Ia datang paling pagi mengendarai mobil niaga bak terbuka yang dipinjam dari bengkel kenalannya, lalu langsung menaruh map plastik biru itu di samping toples rengginang sisa tahlilan semalam.",
+            "textEn": "A fine drizzle had not let up since dawn in Taraju, bringing the smell of wet earth onto the wooden porch. On the front-room table, Kang Dadan spread out a copy of a rough survey map and a sale agreement drafted by a land broker from Bandung. He had arrived earliest in a pickup borrowed from a mechanic he knew, setting the blue plastic folder beside a jar of rice crackers left over from the previous night's memorial."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Pembelinya cuma mau bagian atas yang menghadap lembah, kira-kira seratus dua puluh tumbak,\" kata Dadan sambil mengetuk garis tinta merah di peta. \"Harga sekarang lagi bagus karena jalan kecamatan baru diaspal. Kalau nunggu tahun depan, bengkelku di Kopo keburu habis modal.\"",
+            "textEn": "\"The buyer only wants the upper section facing the valley, roughly a hundred and twenty tumbak,\" Dadan said, tapping a red ink line on the map. \"Prices are strong right now because the subdistrict road was just paved. If we wait until next year, my repair shop in Kopo will run out of operating cash.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Teh Euis yang duduk di kursi rotan di seberangnya mengangguk cepat. Ia tidak ikut bicara soal peta, tetapi menyebut biaya daftar ulang kuliah anak perempuannya di Garut yang jatuh tempo bulan Agustus. Baginya, kebun cengkeh dan barisan kopi di bawahnya selama lima tahun terakhir nyaris tidak pernah memberi bagi hasil yang jelas selain dua karung biji kering saat panen besar.",
+            "textEn": "Teh Euis, seated on the rattan chair across from him, nodded quickly. She skipped the map altogether and brought up her daughter's college registration fee in Garut, due in August. As she saw it, the clove trees and the coffee rows below them had yielded little visible cash over the past five years beyond two sacks of dried buds during a good harvest."
+          },
+          {
+            "type": "paragraph",
+            "text": "Asep, anak bungsu yang selama ini tinggal merawat ibu dan menyiangi lereng itu, duduk paling dekat dengan pintu dapur. Ia tidak langsung menolak. \"Kalau bagian atas dibeli orang kota, nanti mereka bor sumur dalam buat vila,\" katanya pelan. \"Pipa bambu dari Cinyusu yang mengalir ke empat rumah di bawah pasti susut duluan.\"",
+            "textEn": "Asep, the youngest, who had stayed behind to care for their mother and weed the slope, sat closest to the kitchen door. He did not refuse outright. \"If someone from the city buys the upper half, they will sink a deep borewell for a villa,\" he said quietly. \"The bamboo pipes from the Cinyusu spring feeding the four houses below will drop first.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Dadan mendengus pendek. Ia tahu ke mana arah pembicaraan adiknya. Tahun 1978, kakek mereka pernah berjanji di hadapan sesepuh kampung di pinggir kolam batu Cinyusu bahwa tanah atas itu tidak akan dipagari tembok dan airnya tidak akan ditutup bagi tetangga. Orang-orang tua di lereng itu masih percaya mata air akan surut dalam satu musim bila ada ahli waris yang melanggar ucapan di bibir kolam. \"Itu cuma omongan Aki dulu biar anak cucunya tidak ribut jual tanah, Sep,\" ujar Dadan. \"Air itu urusan hujan dan pipa, bukan urusan sumpah.\"",
+            "textEn": "Dadan let out a short snort. He knew where his younger brother was headed. In 1978, their grandfather had pledged before the hamlet elders beside the stone basin of Cinyusu that the upper slope would never be walled off and its water never cut from the neighbors. Older residents along the ridge still insisted the spring would vanish within one season if an heir broke a vow made at its rim. \"That was just Grandfather trying to keep his grandchildren from squabbling over selling land, Sep,\" Dadan said. \"Water is a matter of rain and pipes, not oaths.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Asep berdiri tanpa menjawab, berjalan ke halaman belakang, lalu menengok pancuran bambu di dekat bak cucian. Meski semalam gerimis turun tipis, arus air dari lereng atas memang hanya sebesar jari telunjuk setelah kemarau panjang kemarin. Dari balik pagar beluntas, Mang Ujang tetangga sebelah sedang menadah ember plastik putih dengan sabar. Asep memperhatikan ember itu sampai setengah penuh, lalu masuk kembali ke rumah dan meninggalkan sandalnya yang belepotan tanah merah di ambang pintu.",
+            "textEn": "Asep stood up without answering, walked out to the backyard, and looked at the bamboo spout above the washing basin. Even after the night's light drizzle, the flow coming down from the upper slope was no thicker than an index finger after the long dry spell. Beyond the hedge, their neighbor Mang Ujang was patiently filling a white plastic bucket. Asep watched the bucket reach halfway, then went back indoors, leaving his red-mudded sandals on the threshold."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ia tidak mengambil pulpen yang disodorkan Dadan. Ia justru masuk ke kamar ibu, mengambil map merah berisi girik lama tahun tujuh puluhan, lalu meletakkannya di tengah meja di antara kakak laki-laki dan kakak perempuannya. \"Kalau Akang dan Teteh mau tanda tangan di kantor desa minggu depan, bawa saja berkasnya,\" kata Asep datar. \"Saya cuma minta waktu sampai panen kopi habis bulan depan buat mindahin saluran air Mang Ujang ke parit bawah.\" Setelah itu ia melangkah ke dapur dan menyalakan kompor untuk merebus air kopi.",
+            "textEn": "He did not pick up the pen Dadan held out. Instead, he went into their mother's bedroom, fetched the red folder holding the old land register papers from the seventies, and placed it in the center of the table between his brother and sister. \"If you two want to sign at the village office next week, take the papers,\" Asep said evenly. \"I only ask until the coffee harvest ends next month to move Mang Ujang's pipe down to the lower ditch.\" Then he walked into the kitchen and lit the stove to boil water for coffee."
+          }
+        ]
+      },
+      "report": {
+        "slug": "mata-air-di-lereng-cengkeh",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Mata Air di Lereng Cengkeh",
+        "titleEn": "The Spring on the Clove Slope",
+        "excerpt": "Sehari setelah tahlilan seratus hari ibu mereka di Taraju, tiga bersaudara duduk menghadapi draf jual beli kebun cengkeh warisan. Di batas bawah kebun itu ada mata air kecil yang konon mengering bila janji leluhur dilanggar.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "sikir-santet-politik-stigma-praktik-gaib-jawa",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-29T12:00:00+07:00",
+      "autoPublishAt": "2026-12-29T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "sikir-santet-politik-stigma-praktik-gaib-jawa",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Sikir, Santet, dan Politik Stigma terhadap Praktik Gaib di Jawa",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Masyarakat Nusantara lama mengenal praktik gaib yang dianggap jahat dengan banyak nama lokal seperti sikir di Jawa, tetapi garis pemisah antara penyembuhan dan ilmu hitam kerap ditentukan oleh kuasa memberi cap.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "Sikir, Santet, and the Politics of Stigma Around Occult Practice in Java",
+        "excerptEn": "Societies across the archipelago have long known malevolent occult practices under local names such as sikir in Java, yet the dividing line between healing and black magic often rests on who holds the power to label.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir hitam",
+            "url": "https://id.wikipedia.org/wiki/Sihir_hitam"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir putih",
+            "url": "https://id.wikipedia.org/wiki/Sihir_putih"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir",
+            "url": "https://id.wikipedia.org/wiki/Sihir"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Di Jawa, praktik gaib yang diarahkan untuk mencelakai orang lain sudah lama dikenal dengan nama sikir, berdampingan dengan sebutan lokal lain di Nusantara seperti teluh di Sunda dan permayo di Rejang. Dalam percakapan sehari-hari yang lebih luas, berbagai nama itu kerap disatukan di bawah istilah santet, tenung, ilmu hitam, atau sihir hitam. Semua istilah tersebut mengarah pada satu anggapan inti: pemanfaatan kekuatan supranatural untuk tujuan jahat dan egois.",
+            "textEn": "In Java, occult practices aimed at harming others have long carried the local name sikir, alongside regional counterparts across the archipelago such as teluh in Sunda and permayo in Rejang. In broader public speech, those names are frequently grouped under santet, tenung, ilmu hitam, or black magic. Every one of these terms points to the same core premise: the use of supernatural power for malicious and selfish ends."
+          },
+          {
+            "type": "heading",
+            "text": "Dikotomi Aliran Kiri dan Praktik Penyembuhan",
+            "textEn": "The Left-Hand Dichotomy and Healing Practices"
+          },
+          {
+            "type": "paragraph",
+            "text": "Cara masyarakat memilah ranah gaib biasanya bertumpu pada dikotomi kiri dan kanan. Sihir hitam diposisikan sebagai aliran \"kiri\" yang merusak, berlawanan langsung dengan sihir putih atau ilmu putih yang memanfaatkan kekuatan gaib untuk kebajikan dan tanpa pamrih. Pembedaan moral ini segera membentuk kedudukan sosial para pelakunya.",
+            "textEn": "Popular thinking about the unseen realm usually leans on a left-and-right moral split. Black magic is cast as the destructive \"left-hand\" path, set directly against white magic, which draws on supernatural power for benevolent and selfless ends. That moral division immediately shapes how practitioners are judged in public life."
+          },
+          {
+            "type": "paragraph",
+            "text": "Orang yang dipercaya mengendalikan santet disebut dukun, yakni sosok yang dianggap memegang kekuatan magis pancaran roh atau jin serta menyimpan pengetahuan supranatural dari dunia lain. Sebaliknya, praktisi sihir putih lebih sering menerima sebutan terhormat seperti orang bijak, penyembuh, atau penyihir putih. Banyak di antara mereka mengaku memperoleh kemampuan itu lewat garis keturunan atau peristiwa tertentu dalam hidup, lalu menjalankannya melalui penyembuhan, berkah, jimat, mantra, doa, dan nyanyian.",
+            "textEn": "A person believed to direct santet is called a dukun, viewed as wielding magical force channeled by spirits or jinn alongside supernatural knowledge drawn from another realm. By contrast, practitioners of white magic tend to receive respected titles such as wise man, wise woman, healer, or white sorcerer. Many claim their abilities through family lineage or a defining event later in life, exercising them through healing, blessings, amulets, incantations, prayers, and chants."
+          },
+          {
+            "type": "heading",
+            "text": "Batas Kabur di Hadapan Agama dan Ilmu Pengetahuan",
+            "textEn": "Blurred Boundaries Before Religion and Science"
+          },
+          {
+            "type": "paragraph",
+            "text": "Secara konseptual, sihir merupakan sistem gagasan tentang kemampuan manusia mengendalikan alam, mencakup kejadian, objek, orang, maupun fenomena fisik, lewat jalan mistik, paranormal, atau adikodrati. Di banyak kebudayaan, gagasan tersebut berada di bawah tekanan serta sering bertentangan dengan ilmu pengetahuan dan agama. Banyak agama mengecam tegas praktik sihir dan ilmu hitam, tetapi batas di lapangan jarang setegas definisi buku.",
+            "textEn": "Conceptually, magic operates as a framework claiming human control over nature, encompassing events, objects, people, and physical phenomena, through mystical, paranormal, or supernatural means. Across many societies, such claims sit under sustained pressure and clash with both science and religion. Many religious traditions condemn magic and black magic outright, yet boundaries on the ground are rarely neat."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kontroversi kerap muncul setiap kali masyarakat harus menentukan apakah sebuah praktik atau kepercayaan tergolong sihir terlarang atau sah secara budaya. Sepanjang sejarah, konotasi sihir bergerak antara kutub negatif dan positif, bahkan tetap memainkan peran yang dianggap penting dalam agama dan pengobatan di banyak kebudayaan hingga kini. Ketidakjelasan batas itulah yang membuat tuduhan ilmu hitam mudah berubah menjadi senjata sosial.",
+            "textEn": "Disputes frequently arise whenever communities try to decide whether a specific ritual or belief counts as illicit magic. Over history, magic has carried both negative and positive connotations, retaining roles regarded as important in religion and medicine across many cultures up to the present. That ambiguity allows accusations of black magic to turn quickly into social weapons."
+          },
+          {
+            "type": "heading",
+            "text": "Cap Ilmu Hitam, Salah Kaprah Populer, dan Peminggiran",
+            "textEn": "Stigma, Popular Misreadings, and Marginalization"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada zaman modern, sebagian kalangan menilai definisi sihir hitam telah diputarbalikkan oleh pihak-pihak yang ingin mendiskreditkan ritual atau praktik tertentu yang mereka tentang, cukup dengan mencapnya sebagai ilmu hitam. Penyeragaman yang keliru juga tampak pada ilustrasi populer yang menampilkan sihir hitam melalui boneka voodoo, padahal voodoo sesungguhnya adalah agama yang berkembang dari tradisi Afrika. Kecenderungan menautkan praktik magis dengan stigma kelas sosial serupa pernah menguat di kalangan intelektual Barat pada akhir abad ke-19 dan awal abad ke-20, ketika sihir dicap sebagai tanda mentalitas primitif dan umumnya dilekatkan pada kelompok orang yang terpinggirkan.",
+            "textEn": "In modern times, some observers argue that the definition of black magic has been twisted by those wishing to discredit rituals they oppose simply by branding them as dark magic. Similar distortion appears in popular illustrations that depict black magic through voodoo dolls, even though voodoo is in fact a religion rooted in African tradition. A comparable pattern of social stigma gained ground among Western intellectuals in the late nineteenth and early twentieth centuries, when magic was framed as a mark of primitive mentality and routinely tied to marginalized groups."
+          }
+        ]
+      },
+      "report": {
+        "slug": "sikir-santet-politik-stigma-praktik-gaib-jawa",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Sikir, Santet, dan Politik Stigma terhadap Praktik Gaib di Jawa",
+        "titleEn": "Sikir, Santet, and the Politics of Stigma Around Occult Practice in Java",
+        "excerpt": "Masyarakat Nusantara lama mengenal praktik gaib yang dianggap jahat dengan banyak nama lokal seperti sikir di Jawa, tetapi garis pemisah antara penyembuhan dan ilmu hitam kerap ditentukan oleh kuasa memberi cap.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir hitam",
+            "url": "https://id.wikipedia.org/wiki/Sihir_hitam"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir putih",
+            "url": "https://id.wikipedia.org/wiki/Sihir_putih"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sihir",
+            "url": "https://id.wikipedia.org/wiki/Sihir"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "komisi-yudisial-etik-hakim-dan-relasi-pengawasan-dengan-parlemen",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-29T17:00:00+07:00",
+      "autoPublishAt": "2026-12-29T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "komisi-yudisial-etik-hakim-dan-relasi-pengawasan-dengan-parlemen",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Komisi Yudisial, Etik Hakim, dan Relasi Pengawasan dengan Parlemen",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Amendemen ketiga UUD 1945 pada 9 November 2001 melahirkan Komisi Yudisial sebagai pengawas etik hakim yang mandiri. Efektivitas mandatnya ikut bergantung pada kualitas koordinasi kelembagaan bersama Komisi III DPR RI.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "The Judicial Commission, Judicial Ethics, and Parliamentary Oversight",
+        "excerptEn": "The Third Amendment to the 1945 Constitution on 9 November 2001 established the Judicial Commission as an independent guardian of judicial ethics. Its institutional reach also depends on how constructively it interacts with House Commission III.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Komisi Yudisial Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Komisi_Yudisial_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Komisi III Dewan Perwakilan Rakyat Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Komisi_III_Dewan_Perwakilan_Rakyat_Republik_Indonesia"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Kemandirian kekuasaan kehakiman sering kali menghadapi dilema klasik: hakim harus kebal dari tekanan politik, tetapi putusan dan perilaku hakim di ruang sidang tidak boleh kebal dari pengawasan etik. Untuk memecahkan kebuntuan itu, Majelis Permusyawaratan Rakyat meratifikasi amendemen ketiga UUD 1945 pada 9 November 2001 dan melahirkan Komisi Yudisial Republik Indonesia. Kehadirannya merupakan jawaban langsung atas tuntutan reformasi 1998 yang menempatkan penegakan supremasi hukum dan penghormatan hak asasi manusia sebagai agenda utama.",
+            "textEn": "Judicial independence carries a perennial dilemma: judges must be shielded from political pressure, yet their courtroom conduct cannot remain beyond ethical scrutiny. To resolve that tension, the People's Consultative Assembly ratified the Third Amendment to the 1945 Constitution on 9 November 2001, creating the Judicial Commission of the Republic of Indonesia. The new body responded directly to the 1998 reformasi agenda, which prioritized the supremacy of law and respect for human rights."
+          },
+          {
+            "type": "heading",
+            "text": "Mandat Konstitusional dan Kemandirian Pengawas Etik",
+            "textEn": "Constitutional Mandate and Ethical Independence"
+          },
+          {
+            "type": "paragraph",
+            "text": "UUD 1945 membekali Komisi Yudisial dengan dua poros kewenangan utama. Pertama, mengusulkan pengangkatan hakim agung guna menyaring integritas sejak pintu masuk peradilan tertinggi. Kedua, menjalankan wewenang lain untuk menjaga serta menegakkan kehormatan, keluhuran martabat, kode etik profesi, dan perilaku hakim. Dalam menjalankan seluruh tugas itu, konstitusi menegaskan bahwa Komisi Yudisial bersifat mandiri serta bebas dari campur tangan atau pengaruh kekuasaan lainnya.",
+            "textEn": "The 1945 Constitution equips the Judicial Commission with two primary mandates. First, it nominates candidates for Supreme Court justices, filtering for integrity at the apex of the judiciary. Second, it exercises authority to uphold the honor, dignity, professional code of ethics, and conduct of judges. In carrying out those duties, the constitution establishes the Commission as an independent state organ free from interference or outside influence."
+          },
+          {
+            "type": "paragraph",
+            "text": "Mandat konstitusional tersebut diterjemahkan ke dalam kerja pengawasan yang bersentuhan langsung dengan pencari keadilan. Komisi Yudisial meninjau keluhan masyarakat mengenai perilaku dan keadilan hakim ketua selama persidangan, membantu perbaikan kinerja hakim, serta memberikan nasihat kepada Dewan Perwakilan Rakyat terkait penunjukan hakim. Tanpa saluran pengaduan publik yang kredibel, keluhuran martabat pengadilan hanya akan tinggal slogan di atas kertas.",
+            "textEn": "That constitutional mandate translates into oversight work closely tied to everyday litigants. The Judicial Commission reviews public complaints regarding the conduct and fairness of presiding judges during trials, supports judicial performance, and advises the House of Representatives on judicial appointments. Without a credible public complaint mechanism, judicial dignity risks becoming an empty phrase."
+          },
+          {
+            "type": "heading",
+            "text": "Titik Temu dengan Komisi III DPR RI",
+            "textEn": "Institutional Intersection with House Commission III"
+          },
+          {
+            "type": "paragraph",
+            "text": "Meski berdiri sebagai lembaga mandiri, Komisi Yudisial tidak bekerja di ruang hampa karena mekanisme pengangkatan hakim dan pengawasan sektor penegakan hukum beririsan dengan parlemen. Di DPR RI, urusan penegakan hukum ditangani oleh Komisi III, salah satu dari tiga belas komisi DPR yang berpijak pada Undang-Undang Nomor 17 Tahun 2014 tentang MPR, DPR, DPD, dan DPRD beserta Peraturan DPR RI Nomor 1 Tahun 2014 jo. Peraturan DPR RI Nomor 3 Tahun 2015 tentang Tata Tertib.",
+            "textEn": "Although structurally independent, the Judicial Commission operates within a wider institutional web where judicial appointments and law enforcement oversight intersect with parliament. Inside the House of Representatives, law enforcement matters fall under Commission III, one of thirteen parliamentary commissions governed by Law No. 17 of 2014 on legislative bodies alongside House Standing Orders Regulation No. 1 of 2014 as amended by Regulation No. 3 of 2015."
+          },
+          {
+            "type": "paragraph",
+            "text": "Fokus kelembagaan parlemen di sektor ini pun mengalami penajaman. Sebelum periode 2024-2029, Komisi III DPR RI menangani cakupan yang lebih lebar di bidang hukum, HAM, dan keamanan, dengan mitra kerja pada masa 2019-2024 antara lain Kementerian Hukum dan HAM serta Kementerian Koordinator Bidang Politik dan Keamanan. Memasuki periode 2024-2029, ruang lingkup Komisi III dipusatkan secara khusus pada bidang penegakan hukum.",
+            "textEn": "Parliament's institutional focus in this arena has also narrowed. Prior to the 2024-2029 term, Commission III covered a broader portfolio spanning law, human rights, and security, partnering during the 2019-2024 period with agencies such as the Ministry of Law and Human Rights and the Coordinating Ministry for Political and Security Affairs. Beginning in the 2024-2029 term, its remit was concentrated specifically on law enforcement."
+          },
+          {
+            "type": "paragraph",
+            "text": "Penajaman fokus Komisi III membuka peluang pengawasan penegakan hukum yang lebih terarah, asalkan batas peran antara lembaga politik dan pengawas etik tetap dijaga. Nasihat Komisi Yudisial atas rekrutmen hakim agung serta pemeriksaan laporan masyarakat terhadap perilaku hakim menuntut dukungan politik yang menghormati objektivitas standar etik. Ketika independensi pengawasan etik berjalan seiring dengan pengawasan parlemen yang transparan, kepercayaan publik terhadap ruang sidang baru bisa bertumbuh secara sehat.",
+            "textEn": "Commission III's tighter law enforcement remit creates an opportunity for more focused oversight, provided the line between political scrutiny and ethical policing stays intact. The Judicial Commission's nominations for Supreme Court seats and its handling of public misconduct complaints require parliamentary engagement that respects objective ethical standards. Public trust in the courtroom grows only when independent ethical oversight works alongside transparent legislative accountability."
+          }
+        ]
+      },
+      "report": {
+        "slug": "komisi-yudisial-etik-hakim-dan-relasi-pengawasan-dengan-parlemen",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Komisi Yudisial, Etik Hakim, dan Relasi Pengawasan dengan Parlemen",
+        "titleEn": "The Judicial Commission, Judicial Ethics, and Parliamentary Oversight",
+        "excerpt": "Amendemen ketiga UUD 1945 pada 9 November 2001 melahirkan Komisi Yudisial sebagai pengawas etik hakim yang mandiri. Efektivitas mandatnya ikut bergantung pada kualitas koordinasi kelembagaan bersama Komisi III DPR RI.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Komisi Yudisial Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Komisi_Yudisial_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Komisi III Dewan Perwakilan Rakyat Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Komisi_III_Dewan_Perwakilan_Rakyat_Republik_Indonesia"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "surat-malam-jumat-di-pos-lintas",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-30T07:00:00+07:00",
+      "autoPublishAt": "2026-12-30T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "surat-malam-jumat-di-pos-lintas",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Surat Malam Jumat di Pos Lintas",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Setiap malam Jumat Kliwon seusai kereta Gajayana melintas ke timur, seorang lelaki tua selalu singgah di pos jaga perlintasan rel antara Geneng dan Barat. Ia hanya menaruh sepucuk amplop biru bertanggal 1984 di bibir jendela lalu menunggu kereta barang lewat.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Thursday Night Letter at the Crossing Box",
+        "excerptEn": "Every Malam Jumat Kliwon after the eastbound Gajayana express passes, an elderly man stops at a rail crossing box between Geneng and Barat. He sets a blue 1984 envelope on the sill and waits until the freight train clears.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Di pos jaga perlintasan antara Geneng dan Barat, tugas malam Parman jarang berubah dari pekan ke pekan. Ia mencatat waktu lintasan kereta di buku bergaris, menyetel radio kecil ke siaran wayang dari Madiun dengan volume rendah, dan merebus air di ceret listrik tiap lewat tengah malam. Satu-satunya kebiasaan yang tidak masuk dalam jadwal dinasnya terjadi setiap tiga puluh lima hari sekali, tepat pada malam Jumat Kliwon pukul satu lewat lima belas.",
+            "textEn": "At the rail crossing box between Geneng and Barat, Parman's night shift seldom varied from week to week. He logged passing trains in a ruled notebook, tuned a small radio to a low-volume wayang broadcast out of Madiun, and boiled water in an electric kettle after midnight. The only routine outside his duty roster came every thirty-five days, on Malam Jumat Kliwon at a quarter past one."
+          },
+          {
+            "type": "paragraph",
+            "text": "Persis sepuluh menit setelah kereta Gajayana melintas cepat ke arah timur, seorang lelaki kurus berjaket kain khaki pudar selalu muncul dari jalan setapak di tepi sawah. Ia tidak pernah mengetuk pintu pos. Ia hanya meletakkan sepucuk amplop pos udara berwarna biru pucat di bibir jendela, duduk di patok beton di luar garis kuning rel, lalu menunggu sampai kereta barang pukul dua lewat lima melintas dengan gerbong-gerbong semen yang berguncang berat. Begitu palang kembali terangkat, ia mengambil amplop itu dan pulang ke arah gelap yang sama.",
+            "textEn": "Exactly ten minutes after the Gajayana express tore eastbound, a thin man in a faded khaki cloth jacket would emerge from the footpath along the rice fields. He never knocked on the box door. He simply placed a pale blue airmail envelope on the windowsill, sat on the concrete bollard outside the yellow rail line, and waited until the 2:05 freight rumbled through with its heavy cement wagons. Once the barrier rose again, he picked up the envelope and walked back into the same dark path."
+          },
+          {
+            "type": "paragraph",
+            "text": "Empat kali Jumat Kliwon berturut-turut, Parman tidak pernah bertanya apa-apa. Ia hanya menyeduh dua gelas teh hitam manis dan menaruh satu gelas di samping amplop biru itu. Kadang tehnya diminum separuh, kadang dibiarkan utuh sampai dingin. Bagi Parman, orang yang mau duduk diam tanpa mengganggu tombol palang jauh lebih enak ditemani daripada pemabuk desa yang kadang berteriak minta pintu dibuka sebelum rangkaian habis lewat.",
+            "textEn": "For four consecutive Jumat Kliwon nights, Parman asked nothing. He brewed two glasses of sweet black tea and set one beside the blue envelope. Sometimes half the glass was drunk, sometimes it sat untouched until cold. To Parman, a man willing to sit quietly away from the barrier switches was far better company than the occasional village drunk shouting for the gate to be lifted before the last car cleared."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada giliran kelima, gerimis deras memaksa lelaki itu berdiri merapat di bawah tritisan seng pos jaga. Dari balik kaca jendela yang terbuka separuh, Parman baru melihat jelas tulisan tinta biru pada amplop yang tidak pernah direkatkan lem itu. Stempel posnya tertera bulan November 1984 dengan alamat tujuan sebuah gang di Surabaya yang kini sudah rata jadi jalur layang. Di pojok kiri atas tertulis nama pengirim yang sebagian tintanya sudah luntur: Siti Rahayu, Saradan.",
+            "textEn": "On the fifth cycle, heavy drizzle forced the man under the narrow zinc awning of the box. Through the half-open window, Parman finally saw the blue ink handwriting on the unsealed envelope clearly. The postmark read November 1984, addressed to an alley in Surabaya that had long since been cleared for a flyover. In the upper left corner was a sender's name with smudged ink: Siti Rahayu, Saradan."
+          },
+          {
+            "type": "paragraph",
+            "text": "\"Kereta barang dari Walikukun malam ini telat dua belas menit, Mbah,\" kata Parman sambil memeriksa catatan di pesawat telepon dinas. Lelaki berjaket khaki itu mengangguk pelan tanpa menatap Parman. \"Tahun delapan empat dulu juga telat,\" sahutnya singkat, suaranya serak seperti jarang dipakai bicara. \"Cukup lama buat bikin orang turun lagi dari peron sebelum lokomotif jalan.\"",
+            "textEn": "\"The freight out of Walikukun is running twelve minutes late tonight, Mbah,\" Parman said, checking the note beside his dispatch phone. The man in the khaki jacket gave a slow nod without looking at Parman. \"It was late in eighty-four too,\" he replied briefly, his voice dry from disuse. \"Long enough for someone to step back off the platform before the engine moved.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Bel perlintasan berdering dan Parman memutar sakelar palang pintu. Saat lampu lokomotif barang menyapu kricak basah, lelaki itu menyelipkan amplop birunya ke saku dalam jaket tanpa menyentuh gelas teh yang masih mengepul tipis. Setelah rangkaian terakhir lewat, ia berjalan menjauh dan tidak pernah datang lagi pada malam Jumat Kliwon berikutnya, maupun tiga putaran setelahnya. Meski begitu, setiap tiga puluh lima hari sekali, Parman tetap menyeduh dua gelas teh lewat tengah malam, lalu menuang gelas kedua ke kerikil pinggir rel begitu azan subuh terdengar dari dusun sebelah.",
+            "textEn": "The crossing bell rang and Parman threw the barrier switch. As the freight headlamp swept across the wet ballast, the man slipped the blue envelope into his inside jacket pocket without touching the faintly steaming glass of tea. After the last wagon cleared, he walked away and did not return on the next Malam Jumat Kliwon, nor on the three cycles after that. Even so, every thirty-five days, Parman still brews two glasses of tea past midnight, and pours the second cup into the gravel along the track bed when the dawn call to prayer carries over from the next hamlet."
+          }
+        ]
+      },
+      "report": {
+        "slug": "surat-malam-jumat-di-pos-lintas",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Surat Malam Jumat di Pos Lintas",
+        "titleEn": "The Thursday Night Letter at the Crossing Box",
+        "excerpt": "Setiap malam Jumat Kliwon seusai kereta Gajayana melintas ke timur, seorang lelaki tua selalu singgah di pos jaga perlintasan rel antara Geneng dan Barat. Ia hanya menaruh sepucuk amplop biru bertanggal 1984 di bibir jendela lalu menunggu kereta barang lewat.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "sumpah-palapa-1336-gagasan-nusantara-sebelum-gajah-mada",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-30T12:00:00+07:00",
+      "autoPublishAt": "2026-12-30T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "sumpah-palapa-1336-gagasan-nusantara-sebelum-gajah-mada",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Sumpah Palapa 1336 dan Gagasan Nusantara Sebelum Gajah Mada",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Ikrar Gajah Mada pada 1336 M sering diperlakukan sebagai titik mula visi penyatuan kepulauan, padahal istilah Nusantara sudah lebih dulu dipakai Raja Kertanegara dari Singhasari delapan dekade sebelumnya.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "The 1336 Palapa Oath and the Idea of Nusantara Before Gajah Mada",
+        "excerptEn": "Gajah Mada's 1336 oath is frequently treated as the origin of archipelagic unity, yet King Kertanegara of Singhasari had already put the term Nusantara into political use eight decades earlier.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sumpah Palapa",
+            "url": "https://id.wikipedia.org/wiki/Sumpah_Palapa"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Gajah Mada",
+            "url": "https://id.wikipedia.org/wiki/Gajah_Mada"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Nusantara",
+            "url": "https://id.wikipedia.org/wiki/Nusantara"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Upacara pengangkatan Gajah Mada sebagai Patih Amangkubhumi Majapahit pada 1258 Saka atau 1336 Masehi melahirkan salah satu ikrar politik paling terkenal dalam sejarah Jawa. Di puncak jabatan baru itu, sang Mahapatih mengucapkan Sumpah Palapa: ia berjanji tidak menikmati palapa, yakni kesenangan duniawi atau waktu beristirahat, sebelum Nusantara berhasil dipersatukan.",
+            "textEn": "Gajah Mada's inauguration as Patih Amangkubhumi of Majapahit in 1258 Saka, or 1336 CE, produced one of the best-known political vows in Javanese history. Stepping into that high office, the grand vizier declared the Palapa Oath, pledging to abstain from palapa, meaning worldly pleasure or rest, until Nusantara was united."
+          },
+          {
+            "type": "heading",
+            "text": "Dari Kropak Pararaton ke Jejak Karier Sang Mahapatih",
+            "textEn": "From the Pararaton Manuscript to the Grand Vizier's Rise"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bunyi Sumpah Palapa sampai kepada pembaca modern melalui kropak Jawa Pertengahan Pararaton beraksara Bali. Pada lembar 43B, teks tersebut merekam pernyataan Gajah Mada yang enggan amukti palapa sebelum Nusantara takluk, sambil menyebut daftar wilayah seberang seperti Gurun, Seran, Tanjungpura, Haru, Pahang, dan Dompo.",
+            "textEn": "The text of the Palapa Oath reaches modern readers through a Middle Javanese palm-leaf manuscript of the Pararaton written in Balinese script. On folio 43B, the passage records Gajah Mada's refusal to enjoy palapa until Nusantara was subdued, naming outlying polities including Gurun, Seran, Tanjungpura, Haru, Pahang, and Dompo."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di balik ketegasan ikrar itu, karier Gajah Mada menunjukkan pendakian panjang di lingkar istana. Panglima perang sekaligus perdana menteri yang hidup sekitar 1290 hingga 1364 dan dikenal pula dengan nama lain Jirnnodhara ini mulai meniti jabatan pada 1313 menurut berbagai kitab, puisi, dan prasasti Jawa Kuno. Namanya menanjak tajam selepas peristiwa pemberontakan Ra Kuti pada masa pemerintahan Sri Jayanagara yang mengangkatnya sebagai Patih, lalu dipercaya menjadi perdana menteri di era Ratu Tribhuwanatunggadewi hingga mendampingi Hayam Wuruk membawa Majapahit ke puncak kejayaannya.",
+            "textEn": "Behind the blunt resolve of the vow lay a long climb through court politics. Living from roughly 1290 to 1364 and also known as Jirnnodhara, the military commander and prime minister began his career in 1313 according to Old Javanese poems, chronicles, and inscriptions. His prominence rose sharply after the Ra Kuti rebellion under Sri Jayanagara, who named him Patih, continued with his appointment as prime minister under Queen Tribhuwanatunggadewi, and lasted into the reign of Hayam Wuruk, when Majapahit reached its height."
+          },
+          {
+            "type": "heading",
+            "text": "Prasasti Mula Malurung dan Visi Kertanegara",
+            "textEn": "The Mula Malurung Inscription and Kertanegara's Vision"
+          },
+          {
+            "type": "paragraph",
+            "text": "Walau Sumpah Palapa melekat erat pada nama Gajah Mada, penyebutan pertama kata Nusantara sebagai kesatuan wilayah sejatinya berasal dari era yang lebih awal. Raja Kertanegara dari Kerajaan Singhasari sudah menggunakannya dalam Prasasti Mula Malurung yang diterbitkan pada 1255 atas perintah ayahnya, Wisnuwardhana, raja Singhasari yang berkuasa pada 1248-1268.",
+            "textEn": "Although the Palapa Oath is closely tied to Gajah Mada, the earliest recorded use of Nusantara as a unified territorial concept belongs to an earlier reign. King Kertanegara of Singhasari had already employed the term in the Mula Malurung Inscription issued in 1255 at the command of his father, Wisnuwardhana, who ruled Singhasari from 1248 to 1268."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam bahasa Jawa Kuno, Nusantara secara harfiah berarti \"pulau-pulau terluar\", yang di Indonesia umumnya dipahami sebagai kepulauan Indonesia, sementara di luar negeri sering dipakai untuk merujuk Kepulauan Melayu atau Asia Tenggara Maritim. Pada 1275, Kertanegara juga memakai istilah Sansekerta Cakravala Mandala Dvipantara untuk menandai aspirasi penyatuan Kepulauan Asia Tenggara di bawah kekuasaan Singhasari. Kata dvipantara bermakna \"pulau-pulau yang berada di tengah-tengah\", bersinonim dengan Nusantara karena dvipa dan nusa sama-sama berarti pulau.",
+            "textEn": "In Old Javanese, Nusantara literally means \"outer islands\"; within Indonesia it generally refers to the Indonesian archipelago, whereas outside the country it is often applied to the Malay Archipelago or Maritime Southeast Asia. In 1275, Kertanegara also introduced the Sanskrit expression Cakravala Mandala Dvipantara to articulate Singhasari's ambition of uniting the islands of Southeast Asia. The term dvipantara means \"islands in between\", paralleling Nusantara because both dvipa and nusa mean island."
+          },
+          {
+            "type": "heading",
+            "text": "Minimnya Catatan Sejarah dan Daya Simbolik Nasional",
+            "textEn": "Scarce Historical Records and Modern National Symbolism"
+          },
+          {
+            "type": "paragraph",
+            "text": "Betapapun besar pengaruh penganut keyakinan Syiwa-Budha ini di panggung Majapahit, catatan sejarah yang merekam diri Gajah Mada secara terperinci tergolong sangat sedikit. Wajah sesungguhnya dari sosok Gajah Mada bahkan masih menuai kontroversi hingga kini. Meski begitu, banyak masyarakat Indonesia masa sekarang memandangnya sebagai pahlawan dan simbol nasionalisme, sementara Sumpah Palapa terus dirujuk sebagai lambang kepemimpinan penuh dedikasi sekaligus landasan pemikiran bagi sila ketiga Pancasila, Persatuan Indonesia.",
+            "textEn": "However central this Shaiva-Buddhist statesman was to Majapahit's political life, surviving historical records about Gajah Mada himself remain remarkably sparse. Even his true likeness is still debated today. Still, many Indonesians view him as a national hero and emblem of unity, while the Palapa Oath continues to be cited as a model of dedicated leadership and an intellectual root of the third principle of Pancasila, the Unity of Indonesia."
+          }
+        ]
+      },
+      "report": {
+        "slug": "sumpah-palapa-1336-gagasan-nusantara-sebelum-gajah-mada",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Sumpah Palapa 1336 dan Gagasan Nusantara Sebelum Gajah Mada",
+        "titleEn": "The 1336 Palapa Oath and the Idea of Nusantara Before Gajah Mada",
+        "excerpt": "Ikrar Gajah Mada pada 1336 M sering diperlakukan sebagai titik mula visi penyatuan kepulauan, padahal istilah Nusantara sudah lebih dulu dipakai Raja Kertanegara dari Singhasari delapan dekade sebelumnya.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Sumpah Palapa",
+            "url": "https://id.wikipedia.org/wiki/Sumpah_Palapa"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Gajah Mada",
+            "url": "https://id.wikipedia.org/wiki/Gajah_Mada"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Nusantara",
+            "url": "https://id.wikipedia.org/wiki/Nusantara"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "seratus-lima-puluh-dua-senator-dalam-parlemen-bikameral-indonesia",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-30T17:00:00+07:00",
+      "autoPublishAt": "2026-12-30T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "seratus-lima-puluh-dua-senator-dalam-parlemen-bikameral-indonesia",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Seratus Lima Puluh Dua Senator dalam Parlemen Bikameral Indonesia",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Sejak 2 Oktober 2024, 152 senator DPD RI mewakili 38 provinsi di sisi 580 anggota DPR RI. Mandat yang terbatas pada usul, saran, dan pertimbangan memperlihatkan ketimpangan kamar dalam sistem bikameral Indonesia.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "One Hundred Fifty-Two Senators in Indonesia's Bicameral Parliament",
+        "excerptEn": "Since 2 October 2024, 152 DPD senators have represented Indonesia's 38 provinces alongside 580 DPR lawmakers. Confined largely to advice, proposals, and recommendations, the upper chamber exposes the asymmetry inside Indonesia's bicameral parliament.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Dewan Perwakilan Daerah Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Dewan_Perwakilan_Daerah_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Dewan Perwakilan Rakyat Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Dewan_Perwakilan_Rakyat_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Politik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Politik_Indonesia"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sejak 2 Oktober 2024, sebanyak 152 senator duduk di Dewan Perwakilan Daerah Republik Indonesia, masing-masing empat wakil independen dari 38 provinsi yang dipilih langsung lewat pemilihan umum. Secara resmi, DPD RI menyandang status majelis tinggi yang bersama 580 anggota Dewan Perwakilan Rakyat membentuk Majelis Permusyawaratan Rakyat dalam arsitektur legislatif dua kamar. Namun, mandat harian para senator berpusat pada pemberian pertimbangan, usul, dan saran kepada DPR, sehingga bobot kuasa kedua kamar terasa timpang sejak awal.",
+            "textEn": "Since 2 October 2024, 152 senators have sat in the Regional Representative Council (DPD RI), with four independent delegates directly elected from each of Indonesia's 38 provinces. Formally, the DPD serves as the upper house that joins the 580-member House of Representatives (DPR) to compose the People's Consultative Assembly in a bicameral legislature. In daily practice, however, senators are mainly tasked with offering considerations, proposals, and advice to the DPR, leaving the two chambers markedly asymmetrical from the start."
+          },
+          {
+            "type": "heading",
+            "text": "Dari Senat RIS dan KNIP menuju Dua Kamar Modern",
+            "textEn": "From the RIS Senate and KNIP to Two Modern Chambers"
+          },
+          {
+            "type": "paragraph",
+            "text": "Gagasan menghadirkan kamar perwakilan wilayah sebenarnya berakar jauh dalam sejarah ketatanegaraan Indonesia. Sebelum DPD dibentuk menggantikan Fraksi Utusan Daerah pada 2004, Indonesia pernah mengenal Senat Republik Indonesia Serikat yang mewakili 16 negara bagian RIS. Pembentukan DPD pasca-kerusuhan Mei 1998 dan pengunduran diri Presiden Soeharto dimaksudkan memberi saluran elektoral langsung bagi kepentingan provinsi melalui amendemen UUD 1945.",
+            "textEn": "The idea of a dedicated territorial chamber has deep precedents in Indonesian constitutional history. Before the DPD replaced the Regional Delegates Faction in 2004, the country had experimented with the Senate of the United States of Indonesia, which represented 16 federal states. Creating the DPD after the May 1998 unrest and President Soeharto's resignation aimed to give provinces direct electoral representation through amendments to the 1945 Constitution."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di kamar sebelah, tradisi parlemen berbasis politik nasional sudah terbentuk sejak masa awal kemerdekaan 1945-1949. Kala lembaga-lembaga UUD 1945 belum terbentuk, Komite Nasional Pusat atau KNIP dibentuk berdasarkan Pasal 4 Aturan Peralihan UUD 1945 dengan keanggotaan yang dicatat 60 orang, atau 103 orang menurut sumber lain. KNIP bersidang enam kali sebagai MPR, sementara Badan Pekerja KNIP menyetujui 133 rancangan undang-undang di samping mosi dan resolusi. Warisan legislasi terpusat itu kini berlanjut pada DPR RI yang berisi wakil partai politik dari 84 daerah pemilihan nasional, bertambah lima kursi dibanding pemilu 2019.",
+            "textEn": "In the adjacent chamber, national political representation took shape during the early independence years of 1945-1949. Before permanent constitutional organs were assembled, the Central National Committee (KNIP) was established under Article 4 of the Transitional Provisions of the 1945 Constitution, recorded at 60 members or 103 members depending on the source. KNIP convened six times as the MPR, while its Working Committee approved 133 bills alongside motions and resolutions. That legislative lineage now runs through the DPR, composed of political party members chosen every five years across 84 national constituencies, five seats larger than in the 2019 election."
+          },
+          {
+            "type": "heading",
+            "text": "Presidensial Multipartai dan Posisi Asimetris Majelis Tinggi",
+            "textEn": "Multiparty Presidentialism and an Asymmetrical Upper House"
+          },
+          {
+            "type": "paragraph",
+            "text": "Ketimpangan antara DPD dan DPR berdiri di dalam sistem pemerintahan yang unik. Indonesia menganut republik demokrasi perwakilan presidensial dengan sistem multipartai, tempat Presiden sekaligus menjabat kepala negara dan kepala pemerintahan serta dipilih langsung bersama Wakil Presiden dalam satu paket untuk masa jabatan lima tahun, maksimal dua periode. UUD 1945 mengatur pemisahan kekuasaan eksekutif, legislatif, dan yudikatif secara terbatas, sementara lembaga yudikatif berdiri independen. Karena dinamika koalisi partai di parlemen sangat menentukan, sistem ini kerap digambarkan sebagai presidensial dengan karakteristik parlementer.",
+            "textEn": "The imbalance between the DPD and the DPR sits inside an unusual governing framework. Indonesia operates as a multiparty presidential representative republic where the President serves as both head of state and head of government, elected directly with the Vice President on a single ticket for a five-year term, capped at two terms. The 1945 Constitution establishes a limited separation among executive, legislative, and judicial branches, with an independent judiciary. Because parliamentary party coalitions heavily shape governance, the system is often described as presidential with parliamentary characteristics."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam konfigurasi presidensial bercorak multipartai semacam itu, pusat gravitasi politik hampir selalu terkumpul di DPR yang dikuasai fraksi-fraksi partai. DPD yang dipimpin satu Ketua dan tiga Wakil Ketua serta berisi figur independen nonpartai memang memiliki legitimasi elektoral tinggi di tiap provinsi. Namun, ketika kewenangan konstitusionalnya berhenti pada pemberian pertimbangan, usul, dan saran kepada DPR, suara 38 provinsi kerap bergantung pada kemauan politik kamar rendah untuk mendengarnya.",
+            "textEn": "Within that multiparty presidential configuration, political gravity gravitates overwhelmingly toward the party-driven DPR. Led by one Chair and three Vice Chairs and filled by nonpartisan provincial figures, the DPD enjoys strong direct electoral legitimacy across every province. Yet when its constitutional tools stop at delivering considerations, proposals, and advice to the DPR, the voice of 38 provinces often depends on the lower house's willingness to listen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di situlah paradoks parlemen bikameral Indonesia bertahan pasca-pemilu 2024. Negara membiayai pemilihan langsung empat senator di setiap provinsi untuk mengimbangi representasi berbasis partai dan populasi di DPR, tetapi tidak membekali majelis tinggi dengan daya tawar legislasi yang setara. Selama desain dua kamar ini dibiarkan timpang, aspirasi daerah akan terus bersaing keras menembus dominasi politik partai di tingkat pusat.",
+            "textEn": "That is where the paradox of Indonesia's bicameral parliament persists after the 2024 election. The state conducts direct elections for four senators per province to counterbalance party-based and population-weighted representation in the DPR, yet denies the upper house comparable legislative leverage. As long as this two-chamber structure remains lopsided, regional interests will keep struggling to break through party dominance in Jakarta."
+          }
+        ]
+      },
+      "report": {
+        "slug": "seratus-lima-puluh-dua-senator-dalam-parlemen-bikameral-indonesia",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Seratus Lima Puluh Dua Senator dalam Parlemen Bikameral Indonesia",
+        "titleEn": "One Hundred Fifty-Two Senators in Indonesia's Bicameral Parliament",
+        "excerpt": "Sejak 2 Oktober 2024, 152 senator DPD RI mewakili 38 provinsi di sisi 580 anggota DPR RI. Mandat yang terbatas pada usul, saran, dan pertimbangan memperlihatkan ketimpangan kamar dalam sistem bikameral Indonesia.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Dewan Perwakilan Daerah Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Dewan_Perwakilan_Daerah_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Dewan Perwakilan Rakyat Republik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Dewan_Perwakilan_Rakyat_Republik_Indonesia"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Politik Indonesia",
+            "url": "https://id.wikipedia.org/wiki/Politik_Indonesia"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "buku-leter-c-di-lemari-kecamatan",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-31T07:00:00+07:00",
+      "autoPublishAt": "2026-12-31T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "buku-leter-c-di-lemari-kecamatan",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Buku Leter C di Lemari Kecamatan",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Saat memindai buku leter C tua di kantor kecamatan pesisir Gresik, Nisa menemukan catatan peralihan tambak tahun 1974 yang bertolak belakang dengan desas-desus pelet yang dipercaya warga kampung selama puluhan tahun.",
+        "categoryEn": "Short Fiction",
+        "titleEn": "The Land Ledger in the Subdistrict Cabinet",
+        "excerptEn": "While digitizing brittle land ledgers at a coastal subdistrict office in Gresik, Nisa uncovers a 1974 fishpond transfer that contradicts a love-charm rumor repeated across the neighborhood for decades.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Angin laut dari muara Bungah membuat pintu lemari besi di ruang arsip kecamatan berkarat di bagian engsel bawah. Nisa, tenaga kontrak berusia dua puluh enam tahun, mendapat tugas memotret dan mencatat ulang sembilan jilid Buku Leter C keluaran 1962 sampai 1988 sebelum tinta birunya habis dimakan lembap. Ia bekerja sendirian di meja panjang dekat jendela, ditemani kipas angin berdiri yang lehernya diikat tali rafia agar tidak menoleh ke kiri.",
+            "textEn": "Sea air off the Bungah estuary had rusted the lower hinges of the steel cabinet in the subdistrict archive room. Nisa, a twenty-six-year-old contract clerk, had been assigned to photograph and re-index nine volumes of village land ledgers from 1962 to 1988 before the damp erased the blue ink altogether. She worked alone at a long table by the window, accompanied by a standing fan whose neck was tied with twine to stop it from oscillating left."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada halaman empat puluh dua jilid Kampung Pesisir, tangannya berhenti di catatan peralihan tiga petak tambak bandeng milik Haji Rusdi pada bulan Mei 1974. Di kolom penerima tercantum nama Maimunah, dengan harga transaksi yang jauh di bawah taksiran sawah tadah hujan sekalipun. Nisa langsung mengenali kedua nama itu. Sejak kecil, ibu-ibu di gang rumahnya selalu menyebut nama Maimunah sambil menurunkan suara setiap kali pembicaraan mampir ke soal guna-guna atau pengasihan.",
+            "textEn": "On page forty-two of the Kampung Pesisir volume, her hand stopped over a May 1974 transfer of three brackish milkfish ponds belonging to Haji Rusdi. In the recipient column sat the name Maimunah, beside a sale price lower than even a rain-fed rice strip. Nisa recognized both names immediately. Since she was a child, women along her alley had lowered their voices whenever Maimunah came up in talk of love charms or sorcery."
+          },
+          {
+            "type": "paragraph",
+            "text": "Menurut cerita yang diulang bertahun-tahun di beranda kampung, Maimunah dulu memikat Haji Rusdi yang baru menduda dengan air basuhan cermin kuningan, sampai juragan tambak itu menyerahkan petak terbaiknya begitu saja dan memutus hubungan dengan keponakannya sendiri, Wak Kholil. Maimunah sudah meninggal sepuluh tahun lalu tanpa meninggalkan anak, sementara Wak Kholil kini berusia tujuh puluh delapan dan menjadi marbot musala dekat pelabuhan kecil.",
+            "textEn": "According to the story repeated for decades on front porches, Maimunah had bewitched the newly widowed Haji Rusdi with water washed over a brass mirror, until the pond owner signed away his finest plots and cut off his own nephew, Wak Kholil. Maimunah had died ten years earlier without children, while Wak Kholil, now seventy-eight, served as caretaker of the small prayer house near the landing pier."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tiga map lebih dalam di rak paling bawah, Nisa menemukan bundel surat keterangan saksi yang dijepit klip besi berkarat. Di dalamnya terselip salinan karbon kuitansi dari pedagang garam dan solar di Surabaya tertanggal Maret 1974, lengkap dengan catatan tangan carik desa saat itu. Haji Rusdi ternyata gagal melunasi pinjaman mesin perahu yang dijamin oleh mendiang ayah Maimunah. Penyerahan tiga petak tambak dengan harga miring itu disepakati di hadapan carik agar juru sita dari kota tidak ikut menyita pekarangan rumah yang ditempati Wak Kholil sekeluarga.",
+            "textEn": "Three folders deeper on the bottom shelf, Nisa found a sheaf of witness statements held together by a rusted metal clip. Tucked inside was a carbon-copy receipt from a salt and diesel wholesaler in Surabaya dated March 1974, along with a handwritten note by the village secretary of that year. Haji Rusdi had defaulted on a boat-engine loan guaranteed by Maimunah's late father. The cut-price transfer of the three ponds had been arranged before the clerk so debt collectors from the city would not also seize the house plot where Wak Kholil and his family lived."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di baris paling bawah surat saksi itu tertera tanda tangan basah Wak Kholil sendiri sebagai pihak kedua yang mengetahui, lengkap dengan cap jempol tipis di sebelah namanya. Kertasnya sudah kecokelatan di pinggir, tetapi angka tanggal dan paraf cariknya masih terbaca jelas di bawah lampu neon kantor.",
+            "textEn": "At the bottom line of the witness sheet sat Wak Kholil's own wet-ink signature as the acknowledging second party, with a faint thumbprint beside his name. The paper had browned along the margins, yet the date and the village secretary's initials remained legible under the office fluorescent tube."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sore itu sepulang kerja, Nisa melewati musala dan melihat Wak Kholil sedang menyapu daun ketapang kering di halaman bersama cucu lelakinya yang masih duduk di bangku sekolah dasar. Nisa mengangguk menyapa, dan orang tua itu membalas sambil mengingatkan agar Nisa hati-hati di jalan karena rob mulai naik ke jembatan. Saat melewati gerbang, Nisa sempat mendengar anak kecil itu menunjuk ke timur tanggul dan bertanya lagi soal tiga petak tambak tua milik paman kakeknya. Wak Kholil hanya menggeser daun kering ke pengki lalu menjawab singkat, \"Itu dulu lain cerita, Le.\"",
+            "textEn": "On her way home that evening, Nisa passed the prayer house and saw Wak Kholil sweeping dry ketapang leaves in the yard with his grade-school grandson. Nisa nodded a greeting, and the old man returned it, reminding her to watch the road since the high tide was creeping up to the bridge. As she passed the gate, she overheard the boy point east of the dike and ask again about the three old milkfish ponds that had belonged to his great-uncle. Wak Kholil pushed a heap of dry leaves onto his dustpan and answered briefly, \"That was another matter altogether, son.\""
+          },
+          {
+            "type": "paragraph",
+            "text": "Besok paginya, Nisa memindai kedua lembar dokumen tahun 1974 itu ke dalam folder arsip digital kecamatan sesuai urutan nomor persil. Ia mengikat kembali punggung kain Buku Leter C yang getas dengan benang katun baru, memasukkannya ke rak paling bawah, lalu mengunci lemari besi itu sebelum menyeduh kopi saset di sudut ruangan.",
+            "textEn": "The next morning, Nisa scanned both 1974 documents into the subdistrict's digital archive folder in parcel order. She retied the brittle cloth spine of the land ledger with fresh cotton string, returned it to the bottom shelf, and locked the steel cabinet before stirring an instant coffee in the corner of the room."
+          }
+        ]
+      },
+      "report": {
+        "slug": "buku-leter-c-di-lemari-kecamatan",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Buku Leter C di Lemari Kecamatan",
+        "titleEn": "The Land Ledger in the Subdistrict Cabinet",
+        "excerpt": "Saat memindai buku leter C tua di kantor kecamatan pesisir Gresik, Nisa menemukan catatan peralihan tambak tahun 1974 yang bertolak belakang dengan desas-desus pelet yang dipercaya warga kampung selama puluhan tahun.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "serat-wedhatama-ajaran-utama-sastra-jawa",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:33:34+07:00",
+      "updatedAt": "2026-12-25T22:33:34+07:00",
+      "scheduledAt": "2026-12-31T12:00:00+07:00",
+      "autoPublishAt": "2026-12-31T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "serat-wedhatama-ajaran-utama-sastra-jawa",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Serat Wedhatama dan Tradisi Ajaran Utama dalam Sastra Jawa",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Tersusun dalam 100 bait tembang macapat pada abad ke-19, Serat Wedhatama memadukan etika sosial dan laku mistik Jawa di dalam arus panjang penulisan wejangan yang terus berganti wujud hingga abad ke-20.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "Serat Wedhatama and the Craft of Moral Instruction in Javanese Literature",
+        "excerptEn": "Composed in 100 macapat stanzas during the nineteenth century, Serat Wedhatama blends Javanese social ethics and mysticism within a long didactic tradition that kept changing form into the twentieth century.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Serat Wedhatama",
+            "url": "https://id.wikipedia.org/wiki/Serat_Wedhatama"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Serat Centhini",
+            "url": "https://id.wikipedia.org/wiki/Serat_Centhini"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Butir-Butir Budaya Jawa",
+            "url": "https://id.wikipedia.org/wiki/Butir-Butir_Budaya_Jawa"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Di jagat kesusastraan Jawa Baru abad ke-19, Serat Wedhatama kerap ditempatkan sebagai salah satu puncak estetika sekaligus panduan moral berkarakter mistik yang kuat. Judulnya secara harfiah berarti tulisan mengenai ajaran utama. Secara formal karya ini dinyatakan ditulis oleh KGPAA Mangkunegara IV, meski pembacaan atas teksnya menyisakan indikasi bahwa penulis di baliknya berjumlah lebih dari satu orang.",
+            "textEn": "Within nineteenth-century New Javanese literature, Serat Wedhatama stands among the aesthetic peaks of moral writing with a strong mystical cast. Its title literally translates as writings on supreme teachings. The work is formally attributed to KGPAA Mangkunegara IV, although textual clues indicate that more than one author may have had a hand in composing it."
+          },
+          {
+            "type": "heading",
+            "text": "Seratus Bait Macapat dan Etika Kebaikan Bersama",
+            "textEn": "One Hundred Macapat Stanzas and the Ethics of Common Good"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bentuk penyajiannya mengikuti kelaziman sastra pada masanya, yakni tembang macapat. Serat Wedhatama terdiri atas 100 pada atau bait yang dibagi ke dalam lima pupuh atau lagu, antara lain Pangkur sebanyak 14 pada, Sinom sebanyak 18 pada, dan Pocung sebanyak 15 pada. Melalui medium tembang tersebut, sifat karya yang moralistis-didaktis serta sedikit dipengaruhi Islam disampaikan sebagai pengingat batin yang mudah dilantunkan.",
+            "textEn": "Its form follows the literary convention of its era, macapat sung verse. Serat Wedhatama consists of 100 pada, or stanzas, arranged into five pupuh or poetic meters, including Pangkur with 14 stanzas, Sinom with 18 stanzas, and Pocung with 15 stanzas. Through sung verse, its moralistic-didactic character and light Islamic influence were shaped to be recited and internalized."
+          },
+          {
+            "type": "paragraph",
+            "text": "Etika yang dibangun di dalamnya mengajarkan orang Jawa untuk berdamai dengan sesama manusia hingga seluruh ciptaan. Manusia yang dalam relasi sosial sehari-hari selalu berpeluang berbuat keliru didorong untuk berefleksi dan memperbaiki hidupnya agar semakin suci. Arah sosialnya tercermin dalam kutipan \"memangun karyo ning tyas sama\", sebagaimana pernah ditulis dalam skripsi Antonius Tugiyatno, yang menuntun manusia memperjuangkan kebaikan bersama atau bonnum comune alih-alih mengejar kebahagiaan diri sendiri semata.",
+            "textEn": "The ethic set out in its verses urges Javanese readers to live in peace with fellow human beings and all creation. Recognizing that everyday social relationships inevitably involve missteps, the text calls for self-reflection and renewal toward a purer life. That civic orientation is captured in the phrase \"memangun karyo ning tyas sama\", cited in Antonius Tugiyatno's thesis, directing human effort toward the common good, or bonnum comune, rather than private happiness alone."
+          },
+          {
+            "type": "heading",
+            "text": "Serat Centhini dan Pelestarian Pengetahuan Keraton",
+            "textEn": "Serat Centhini and the Courtly Preservation of Knowledge"
+          },
+          {
+            "type": "paragraph",
+            "text": "Upaya menghimpun ajaran serta kebudayaan Jawa dalam tembang atau suluk juga tampak pada karya besar lain dari tradisi Jawa Baru, yaitu Serat Centhini yang dikenal pula sebagai Suluk Tambanglaras atau Suluk Tambangraras-Amongraga. Jika Serat Wedhatama memusatkan perhatian pada laku moral dan refleksi batin, Serat Centhini menghimpun berbagai macam ilmu pengetahuan dan kebudayaan Jawa agar terlestarikan dan terhindar dari kepunahan, dengan penulisan yang dikelompokkan menurut jenis lagunya.",
+            "textEn": "The impulse to gather Javanese teachings and cultural lore into sung verse also marks another major work of New Javanese literature, Serat Centhini, also known as Suluk Tambanglaras or Suluk Tambangraras-Amongraga. While Serat Wedhatama concentrates on moral conduct and inner reflection, Serat Centhini compiles wide-ranging Javanese knowledge and cultural traditions to guard them against extinction, organizing its text according to song meters."
+          },
+          {
+            "type": "paragraph",
+            "text": "Riwayat penggubahannya dicatat oleh R.M.A. Sumahatmaka, juru tulis resmi Istana Mangkunegaran pada masa pemerintahan Mangkunegara VII dan Mangkunegara VIII. Menurut keterangannya, Serat Centhini digubah atas kehendak Kanjeng Gusti Pangeran Adipati Anom di Surakarta, putra Sunan Pakubuwana IV yang kelak bertakhta sebagai Sunan Pakubuwana V. Sangkala teks itu berbunyi paksa suci sabda ji, menandai tahun 1742 tahun Jawa atau 1814 Masehi, tepatnya enam tahun menjelang penobatan Pakubuwana V saat Pakubuwana IV masih memegang takhta.",
+            "textEn": "Its origins were recorded by R.M.A. Sumahatmaka, official scribe of the Mangkunegaran Palace during the reigns of Mangkunegara VII and Mangkunegara VIII. According to his account, Serat Centhini was composed at the initiative of Kanjeng Gusti Pangeran Adipati Anom in Surakarta, son of Sunan Pakubuwana IV, who later reigned as Sunan Pakubuwana V. Its chronogram reads paksa suci sabda ji, corresponding to Javanese year 1742 or 1814 CE, six years before Pakubuwana V took the throne while Pakubuwana IV still ruled."
+          },
+          {
+            "type": "heading",
+            "text": "Wejangan Jawa dalam Format Buku Abad Kedua Puluh",
+            "textEn": "Javanese Counsels in a Twentieth-Century Book Format"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tradisi merangkum ajaran kehidupan Jawa berlanjut jauh setelah era tembang istana berlalu, salah satunya lewat buku Butir-Butir Budaya Jawa yang ditulis mantan Presiden RI Soeharto. Menurut kolofonnya, buku tersebut selesai ditulis pada 1983 sebelum terbit pertama kali pada 1987 dengan subjudul Hanggayuh Kasampurnaning Hurip Berbudi Bawaleksana Ngudi Sejatining Becik, yang diterjemahkan secara resmi sebagai Mencapai Kesempurnaan Hidup Berjiwa Besar Mengusahakan Kebaikan Sejati. Formatnya beralih dari tembang menjadi petikan wejangan yang dibagi ke dalam dua bab utama, Pituduh (Bimbingan) dan Wewaler (Larangan), yang masing-masing memuat enam bagian tentang Ketuhanan Yang Mahaesa, Kerohanian, Kemanusiaan, Kebangsaan, Kekeluargaan, dan Kebendaan, dengan setiap butir berbahasa Jawa dicetak beraksara Jawa mulai halaman genap (verso).",
+            "textEn": "The habit of codifying Javanese life counsels continued well past the era of courtly verse, appearing in the book Butir-Butir Budaya Jawa written by former Indonesian President Soeharto. According to its colophon, the manuscript was finished in 1983 before its first publication in 1987 under the subtitle Hanggayuh Kasampurnaning Hurip Berbudi Bawaleksana Ngudi Sejatining Becik, officially rendered in English as In Search of Perfect Life Noble and Generous Mind In Quest of the Essence of Goodness. Stepping away from sung verse, the book arranges its aphorisms into two main chapters, Pituduh (Guidance) and Wewaler (Prohibitions), each divided into six themes covering Belief in One God, Spirituality, Humanity, Nationhood, Family, and Material Matters, with every Javanese maxim printed in Javanese script starting on the even-numbered verso page."
+          }
+        ]
+      },
+      "report": {
+        "slug": "serat-wedhatama-ajaran-utama-sastra-jawa",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Serat Wedhatama dan Tradisi Ajaran Utama dalam Sastra Jawa",
+        "titleEn": "Serat Wedhatama and the Craft of Moral Instruction in Javanese Literature",
+        "excerpt": "Tersusun dalam 100 bait tembang macapat pada abad ke-19, Serat Wedhatama memadukan etika sosial dan laku mistik Jawa di dalam arus panjang penulisan wejangan yang terus berganti wujud hingga abad ke-20.",
+        "modelUsed": "antigravity-editorial",
+        "auditModelUsed": "antigravity-factcheck",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Serat Wedhatama",
+            "url": "https://id.wikipedia.org/wiki/Serat_Wedhatama"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Serat Centhini",
+            "url": "https://id.wikipedia.org/wiki/Serat_Centhini"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Butir-Butir Budaya Jawa",
+            "url": "https://id.wikipedia.org/wiki/Butir-Butir_Budaya_Jawa"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
       }
     }
   ]
