@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T22:33:34+07:00",
+  "updatedAt": "2026-12-25T22:47:58+07:00",
   "drafts": [
     {
       "id": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
@@ -1644,6 +1644,1371 @@
             "url": "https://id.wikipedia.org/wiki/Butir-Butir_Budaya_Jawa"
           }
         ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "nomor-sudah-ada-naskah-belum-di-tangan-kpk",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2026-12-31T17:00:00+07:00",
+      "autoPublishAt": "2026-12-31T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "nomor-sudah-ada-naskah-belum-di-tangan-kpk",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Nomor Sudah Ada, Naskah Belum di Tangan KPK",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Pada Oktober 2019, KPK mendapat kabar bahwa aturan barunya sudah berlaku. Untuk mengetahui bunyi persisnya, lembaga itu masih harus meminta salinan.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "The KPK Had a Law Number but No Official Copy",
+        "excerptEn": "In October 2019 the Corruption Eradication Commission learned that its new law was in force. It still had to ask for a copy to see the exact wording.",
+        "sources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Permintaan KPK atas naskah resmi",
+            "url": "https://www.antaranews.com/berita/1120246/kpk-minta-uu-nomor-19-tahun-2019-segera-dipublikasikan"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Pada 18 Oktober 2019, juru bicara KPK Febri Diansyah sudah bisa menyebut nomor undang-undang yang mengubah cara kerja kantornya. Ia belum bisa memastikan bunyi tiap ketentuannya. Menurut laporan ANTARA, KPK masih menunggu dokumen resmi UU Nomor 19 Tahun 2019.",
+            "textEn": "On 18 October 2019, Febri Diansyah, spokesman for Indonesia’s Corruption Eradication Commission, could give reporters the number of the law changing how his office worked. He could not vouch for the precise wording. ANTARA reported that the commission, known as the KPK, was still waiting for an official copy of Law No. 19 of 2019."
+          },
+          {
+            "type": "heading",
+            "text": "Kabar dari kementerian",
+            "textEn": "Word from the ministry"
+          },
+          {
+            "type": "paragraph",
+            "text": "Lewat komunikasi informal dengan Kementerian Hukum dan HAM, kata Febri, KPK memperoleh kabar bahwa undang-undang itu sudah diundangkan dan berlaku sejak 17 Oktober. Ada selisih sehari yang ganjil. Orang yang hendak menanyakan akibat aturan baru kepada KPK boleh jadi sama tahu dengan petugas yang menerima pertanyaannya.",
+            "textEn": "Febri said informal contacts at the law ministry had told the KPK that the law had been promulgated and had taken effect on 17 October. For a curious day, a caller asking the commission what the new rules meant might have known as much as the official answering the phone."
+          },
+          {
+            "type": "paragraph",
+            "text": "Perdebatan tentang tanda tangan presiden kerap menghabiskan seluruh perhatian kita. Padahal Pasal 20 ayat (5) UUD 1945 sudah memasang batas bagi akibat hukum dari diamnya presiden. Hitungannya bermula ketika DPR dan presiden menyetujui rancangan bersama.",
+            "textEn": "Debate over the presidential signature tends to crowd out other questions. Article 20(5) of the Constitution limits the legal consequences of presidential inaction. The clock starts when the House of Representatives and the president agree on a bill."
+          },
+          {
+            "type": "heading",
+            "text": "Sesudah hari ketiga puluh",
+            "textEn": "After the thirtieth day"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bila dalam tiga puluh hari presiden belum mengesahkan rancangan itu, ia sah menjadi undang-undang dan wajib diundangkan. Dengan begitu, persetujuan yang sudah diberikan di meja pembahasan tak bisa ditarik diam-diam dengan membiarkan berkas tergeletak.",
+            "textEn": "If the president has yet to sign off after thirty days, the bill becomes law and must be promulgated. An agreement reached in deliberations cannot quietly be withdrawn by leaving the paperwork on a desk."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tenggat itu menjawab soal sahnya rancangan. Permintaan Febri menyangkut pekerjaan lain yang amat biasa di kantor pemerintah, mencocokkan kalimat dalam salinan yang beredar dengan kalimat dalam naskah resmi. Satu kata yang luput dapat mengubah siapa yang berwenang bertindak.",
+            "textEn": "That deadline settles the status of the bill. Febri’s request concerned a routine task in government offices, checking a circulating copy against the official text. A single missing word can change who has the authority to act."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ada ukuran sederhana bagi pelayanan negara pada hari pengundangan. Cobalah meminta petugas dan warga yang berdiri di depan loket membuka pasal yang sama. Berapa lama sebelum keduanya dapat menunjuk baris yang sama pula?",
+            "textEn": "There is a simple test of public service on the day a law is promulgated. Ask the clerk and the person across the counter to look up the same provision. How long before both can point to the same line?"
+          }
+        ]
+      },
+      "report": {
+        "slug": "nomor-sudah-ada-naskah-belum-di-tangan-kpk",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Nomor Sudah Ada, Naskah Belum di Tangan KPK",
+        "titleEn": "The KPK Had a Law Number but No Official Copy",
+        "excerpt": "Pada Oktober 2019, KPK mendapat kabar bahwa aturan barunya sudah berlaku. Untuk mengetahui bunyi persisnya, lembaga itu masih harus meminta salinan.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Permintaan KPK atas naskah resmi",
+            "url": "https://www.antaranews.com/berita/1120246/kpk-minta-uu-nomor-19-tahun-2019-segera-dipublikasikan"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "gunungan-keluar-lewat-barat-pagelaran",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-01T07:00:00+07:00",
+      "autoPublishAt": "2027-01-01T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "gunungan-keluar-lewat-barat-pagelaran",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Gunungan Keluar Lewat Barat Pagelaran",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Pada Garebeg Sawal 2023, orang yang menunggu di utara keraton bisa keliru memilih tempat sekalipun hafal jalan arak-arakan lama.",
+        "categoryEn": "Javanese History and Culture",
+        "titleEn": "The Gunungan Took the West Exit",
+        "excerptEn": "At the 2023 Garebeg Sawal, even someone who knew the old procession route by heart could end up waiting in the wrong place.",
+        "sources": [
+          {
+            "label": "Keraton Yogyakarta, Garebeg",
+            "url": "https://kratonjogja.id/hajad-dalem/1-garebeg/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Kembali Digelar Normal, Keraton Yogyakarta Bagikan Tujuh Gunungan Garebeg Sawal",
+            "url": "https://kratonjogja.id/peristiwa/1259-kembali-digelar-normal-keraton-yogyakarta-bagikan-tujuh-gunungan-garebeg-sawal/"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Pada Sabtu, 22 April 2023, tujuh gunungan keluar dalam perayaan Garebeg Sawal di Yogyakarta. Sesudah tiga tahun perayaan terbatas akibat pandemi, prajurit kembali mengiringi gunungan. Ada satu kebiasaan lama yang kurang berguna pagi itu, menanti rombongan melintas di Alun-Alun Utara.",
+            "textEn": "On Saturday, 22 April 2023, seven towering arrangements of food called gunungan went out for Garebeg Sawal in Yogyakarta. After three years of pandemic restrictions, palace troops were escorting them again. One old habit was of little use that morning, waiting for the procession to cross the northern square."
+          },
+          {
+            "type": "heading",
+            "text": "Belokan sesudah Sitihinggil",
+            "textEn": "A turn beyond Sitihinggil"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam keterangan yang dicatat keraton, GKR Maduretno merinci perjalanan dari Pancaniti. Para pembawa yang disebut Kanca Abang melewati Regol Brajanala dan Sitihinggil Lor, lalu Pagelaran. Untuk menuju Masjid Gedhe mereka keluar lewat sisi barat Pagelaran.",
+            "textEn": "In the palace account, GKR Maduretno traced the route from Pancaniti. The bearers, known as Kanca Abang, passed through Regol Brajanala and Sitihinggil Lor to Pagelaran. They left by the west side of Pagelaran to reach the Great Mosque."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada peta kota, selisih kedua lintasan itu barangkali tampak remeh. Bagi penonton yang datang bersama anak kecil, sisi jalan menentukan apa yang sempat dilihat anak itu di sela bahu orang dewasa. Peta upacara punya umur lebih pendek daripada bangunan yang ditandainya.",
+            "textEn": "On a city map the difference might look trivial. For a spectator with a small child, the choice of street determines what the child can glimpse between adult shoulders. A map of a ceremony has a shorter life than the buildings it marks."
+          },
+          {
+            "type": "heading",
+            "text": "Tujuh gunungan, lima rupa",
+            "textEn": "Seven offerings in five forms"
+          },
+          {
+            "type": "paragraph",
+            "text": "Hitungan tujuh juga perlu dibaca dengan peta di tangan. Keraton menyebut lima jenis gunungan, yakni Kakung, Estri atau Wadon, Gepak, Dharat dan Pawuhan. Dua gunungan tambahan sama-sama berjenis Kakung. Masing-masing diantar ke Pura Pakualaman dan kompleks Kepatihan.",
+            "textEn": "A map helps explain the count of seven too. The palace lists five forms, Kakung, Estri or Wadon, Gepak, Dharat and Pawuhan. The two additional offerings were both Kakung. One went to Pura Pakualaman and the other to the Kepatihan complex."
+          },
+          {
+            "type": "paragraph",
+            "text": "Gunungan yang disusun dari hasil bumi dan penganan itu disebut sedekah raja dalam uraian keraton tentang Garebeg. Kata sedekah mudah mengarahkan perhatian ke saat orang berebut bagiannya. Sebelum itu ada keputusan yang lebih dulu membagi sedekah menurut tempat.",
+            "textEn": "The palace describes these arrangements of produce and snacks as the sovereign’s alms. The word draws attention to the scramble for a share. Earlier, a decision has already apportioned the gifts by destination."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sebuah foto yang diambil di halaman masjid bisa penuh sesak oleh manusia dan masih kekurangan dua gunungan. Untuk melengkapi catatan hari itu, fotografer perlu kawan di dua alamat lain.",
+            "textEn": "A photograph of the mosque courtyard could be crowded with people and still be two offerings short. To complete the record of that day, the photographer needed colleagues at two other addresses."
+          }
+        ]
+      },
+      "report": {
+        "slug": "gunungan-keluar-lewat-barat-pagelaran",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Gunungan Keluar Lewat Barat Pagelaran",
+        "titleEn": "The Gunungan Took the West Exit",
+        "excerpt": "Pada Garebeg Sawal 2023, orang yang menunggu di utara keraton bisa keliru memilih tempat sekalipun hafal jalan arak-arakan lama.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Keraton Yogyakarta, Garebeg",
+            "url": "https://kratonjogja.id/hajad-dalem/1-garebeg/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Kembali Digelar Normal, Keraton Yogyakarta Bagikan Tujuh Gunungan Garebeg Sawal",
+            "url": "https://kratonjogja.id/peristiwa/1259-kembali-digelar-normal-keraton-yogyakarta-bagikan-tujuh-gunungan-garebeg-sawal/"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "celana-dinas-pak-karto",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-01T12:00:00+07:00",
+      "autoPublishAt": "2027-01-01T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "celana-dinas-pak-karto",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Celana Dinas Pak Karto",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Setiap menjelang Lebaran, Pak Karto minta celananya dipendekkan. Tahun itu istrinya datang sendiri membawa gunting.",
+        "categoryEn": "Fiction",
+        "titleEn": "Mr Karto’s Uniform Trousers",
+        "excerptEn": "Every year before Eid, Mr Karto had his trousers shortened. That year his wife came alone, carrying scissors.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sudah tiga Lebaran aku memendekkan celana dinas Pak Karto. Tahun pertama dua senti, tahun kedua satu setengah. Tahun ketiga aku menyuruhnya melepas terompah. Kukira kayu terompahnya yang susut dimakan jalan berbatu di kampung kami di sebelah timur Klaten.",
+            "textEn": "For three Eids running I had shortened Mr Karto’s uniform trousers. Two centimetres the first year, one and a half the second. The third year I made him take off his wooden sandals. I thought the stones on our village roads east of Klaten might have worn down the soles."
+          },
+          {
+            "type": "paragraph",
+            "text": "“Wong aku yang memendek,” katanya. Ia senang sekali dengan penemuannya itu. Di warung soto ia menyuruh orang menebak berapa tahun lagi sebelum celananya bisa dipakai pergi main bola.",
+            "textEn": "“It’s me getting shorter,” he said. He was delighted with the discovery. At the soup stall he made people guess how many years it would be before he could wear his trousers to play football."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sesudah pensiun ia masih mengenakannya tiap Senin untuk mengambil uang sewa tiga petak kios di pasar. Kemejanya sudah ganti batik. Uang sewa masuk saku kanan, karcis parkir masuk saku kiri. Pernah ia kembali dari pasar hanya untuk minta saku di sebelah kiri diberi kancing. Karcisnya terbang waktu ia membonceng ojek.",
+            "textEn": "After retiring he still wore them on Mondays to collect rent on three market stalls. He had switched to batik shirts. Rent went in the right pocket, parking stubs in the left. Once he came straight from the market to have me put a button on the left pocket. A stub had flown out on the motorcycle taxi."
+          },
+          {
+            "type": "paragraph",
+            "text": "Lebaran keempat Bu Karto datang membawa celana itu dan gunting seng. Katanya gunting di rumah tinggal itu. Ia mau aku membelah kedua pipa celana sampai ke pinggang. “Kalau bisa nanti ditutup lagi pakai cetetan.”",
+            "textEn": "The fourth Eid Mrs Karto brought the trousers and a pair of tin snips. The only scissors left in the house, she said. She wanted me to slit both legs up to the waist. “Put in snaps so I can close them up again, if you can.”"
+          },
+          {
+            "type": "paragraph",
+            "text": "Aku bertanya sejak kapan Pak Karto sakit. Bu Karto malah menanyakan ongkos satu lusin cetetan. Kami menghitung perlu tiga lusin, lalu sepakat dua lusin cukup kalau di bawah lutut dipasang agak jarang.",
+            "textEn": "I asked how long he had been ill. She asked what a dozen snaps would cost. We worked out that we needed three dozen, then agreed two would do if I spaced them farther apart below the knee."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sore itu aku mengantar celana. Pak Karto berbaring di dipan dekat jendela. Sambil aku memasang cetetan satu demi satu, ia mengawasi ujung celananya. Sampai di mata kaki aku ditegurnya. Masih kepanjangan, katanya.",
+            "textEn": "That afternoon I took the trousers over. Mr Karto lay on a wooden bed by the window. As I did up the snaps one by one he kept his eye on the hems. When I reached his ankles he stopped me. Still too long, he said."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bu Karto mengambilkan jarum. Di atas telapak kakiku yang telanjang ia menaruh gulungan benang supaya tak menggelinding ke kolong dipan.",
+            "textEn": "Mrs Karto fetched a needle. She set the spool of thread on my bare foot to keep it from rolling under the bed."
+          }
+        ]
+      },
+      "report": {
+        "slug": "celana-dinas-pak-karto",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Celana Dinas Pak Karto",
+        "titleEn": "Mr Karto’s Uniform Trousers",
+        "excerpt": "Setiap menjelang Lebaran, Pak Karto minta celananya dipendekkan. Tahun itu istrinya datang sendiri membawa gunting.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "siapa-mengusulkan-pengganti-wakil-presiden",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-01T17:00:00+07:00",
+      "autoPublishAt": "2027-01-01T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "siapa-mengusulkan-pengganti-wakil-presiden",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Siapa Mengusulkan Pengganti Wakil Presiden?",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Jumlah kursi yang kosong menentukan siapa yang boleh mengajukan calon ke MPR dan berapa lama waktu yang tersedia.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Who Nominates a New Vice President?",
+        "excerptEn": "The number of vacancies determines who can nominate candidates to the Assembly and how much time it has.",
+        "sources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA Bali, Pendapat Jimly tentang pengisian jabatan wakil presiden",
+            "url": "https://bali.antaranews.com/amp/berita/418927/pakar-uud-tidak-wajibkan-calon-wapres-dari-partai-pengusung"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Andaikan wakil presiden berhenti besok dan presiden tetap bekerja, bolehkah partai pengusung menagih kembali kursi itu dengan menyodorkan dua nama kepada MPR? Partai tentu bisa mengirim surat. Ketua MPR yang menerimanya masih harus menunggu usul dari alamat lain.",
+            "textEn": "Suppose the vice president leaves office tomorrow and the president stays. Can the party that backed the ticket reclaim the seat by sending two names to the People’s Consultative Assembly? It can certainly send a letter. The Assembly chair would still have to wait for a nomination from elsewhere."
+          },
+          {
+            "type": "heading",
+            "text": "Dua nama dari presiden",
+            "textEn": "Two names from the president"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pasal 8 ayat (2) UUD 1945 menempatkan presiden sebagai pengusul kedua calon. MPR bersidang untuk memilih seorang di antaranya dalam waktu paling lambat enam puluh hari sejak kekosongan terjadi. Hari yang dipakai berunding di antara pimpinan partai ikut memakan jatah itu.",
+            "textEn": "Under Article 8(2) of the Constitution the president proposes both candidates. The Assembly, or MPR, must convene to choose one within sixty days of the vacancy. Days spent bargaining among party leaders count against that allowance."
+          },
+          {
+            "type": "paragraph",
+            "text": "Menurut Jimly Asshiddiqie, sebagaimana dilaporkan ANTARA Bali, penjelasan UU MD3 menyebut asal calon dari partai pengusung. Jimly mempersoalkan pembatasan itu karena Pasal 8 ayat (2) tidak memuatnya. Perdebatan tentang dari mana presiden mengambil nama patut dibedakan dari soal siapa yang mengirim nama ke MPR.",
+            "textEn": "As ANTARA Bali reported, constitutional scholar Jimly Asshiddiqie said the explanatory notes to the law governing legislative bodies, known as MD3, specify candidates from the parties that backed the ticket. He questioned that restriction because Article 8(2) contains no such condition. Where the president finds candidates is a separate question from who submits their names to the MPR."
+          },
+          {
+            "type": "heading",
+            "text": "Bila kedua kursi kosong",
+            "textEn": "When both offices fall vacant"
+          },
+          {
+            "type": "paragraph",
+            "text": "Baru pada ayat (3) partai mendapat tugas mengusulkan pasangan. Syaratnya berat. Presiden dan wakil presiden sekaligus tak dapat menjalankan jabatan dalam keadaan yang disebut ayat itu. Menteri luar negeri, menteri dalam negeri dan menteri pertahanan bersama-sama menjalankan tugas kepresidenan.",
+            "textEn": "Parties acquire a formal role in proposing tickets under paragraph (3). The circumstances are exceptional. Both the president and vice president must be unable to serve at the same time under the conditions specified there. The ministers of foreign affairs, home affairs and defence jointly perform presidential duties."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam tempo paling lama tiga puluh hari, MPR bersidang memilih satu dari dua pasangan untuk sisa masa jabatan. Hak mengajukan pasangan ada pada partai atau gabungan partai yang pasangan calonnya menempati urutan pertama dan kedua pada pemilu sebelumnya.",
+            "textEn": "Within thirty days the MPR convenes to choose between two tickets for the rest of the term. Nominations come from the parties or coalitions whose tickets finished first and second in the previous election."
+          },
+          {
+            "type": "paragraph",
+            "text": "Hasil pemilu lama dengan demikian punya kegunaan yang sangat terbatas dalam soal penggantian ini. Ia menentukan siapa yang berhak mengetuk pintu MPR ketika kedua jabatan kosong. Selama presiden masih di tempat, surat berisi dua nama tadi harus datang dari presiden.",
+            "textEn": "The previous election result thus serves a narrow purpose in these succession rules. It identifies who may approach the Assembly when both offices are vacant. As long as the president remains in office, the letter bearing two names must come from the president."
+          }
+        ]
+      },
+      "report": {
+        "slug": "siapa-mengusulkan-pengganti-wakil-presiden",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Siapa Mengusulkan Pengganti Wakil Presiden?",
+        "titleEn": "Who Nominates a New Vice President?",
+        "excerpt": "Jumlah kursi yang kosong menentukan siapa yang boleh mengajukan calon ke MPR dan berapa lama waktu yang tersedia.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA Bali, Pendapat Jimly tentang pengisian jabatan wakil presiden",
+            "url": "https://bali.antaranews.com/amp/berita/418927/pakar-uud-tidak-wajibkan-calon-wapres-dari-partai-pengusung"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "kamis-petang-ketika-gamelan-sekaten-beristirahat",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-02T07:00:00+07:00",
+      "autoPublishAt": "2027-01-02T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "kamis-petang-ketika-gamelan-sekaten-beristirahat",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Kamis Petang Ketika Gamelan Sekaten Beristirahat",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Di halaman Masjid Gedhe Yogyakarta, sepasang bangunan yang saling berhadapan memberi petunjuk di mana mesti mendengar. Untuk tahu kapan, orang perlu melihat hari.",
+        "categoryEn": "Javanese History and Culture",
+        "titleEn": "The Thursday Evening Pause in Sekaten",
+        "excerptEn": "Two facing pavilions in the courtyard of Yogyakarta’s Great Mosque tell visitors where to listen. For the timing, they need a calendar.",
+        "sources": [
+          {
+            "label": "Keraton Yogyakarta, Syiar Islam Melalui Sekaten",
+            "url": "https://kratonjogja.id/hajad-dalem/12-syiar-islam-melalui-sekaten/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Miyos Gangsa Tandai Sekaten Tahun Dal 1951 J",
+            "url": "https://kratonjogja.id/peristiwa/37-miyos-gangsa-tandai-sekaten-tahun-dal-1951-j/"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Datanglah ke halaman Masjid Gedhe pada Kamis malam di tengah pekan Sekaten. Dua perangkat gamelan keraton bisa sudah berada di sana, lengkap di tempat masing-masing. Orang yang sengaja datang pukul delapan untuk mendengarnya mesti kembali esok hari selepas salat Jumat.",
+            "textEn": "Visit the Great Mosque courtyard on a Thursday evening during Sekaten week. Both palace gamelan ensembles may already be there, each in its appointed place. Anyone arriving expressly for the eight o’clock music will have to come back after Friday prayers the next day."
+          },
+          {
+            "type": "heading",
+            "text": "Dua bangunan berhadapan",
+            "textEn": "Two pavilions face each other"
+          },
+          {
+            "type": "paragraph",
+            "text": "Kiai Gunturmadu menempati Pagongan Kidul di selatan. Di seberangnya, di Pagongan Lor, ada Kiai Nagawilaga. Nama kedua bangunan di halaman masjid itu sekaligus menjadi petunjuk arah bagi pendengar yang ingin mengetahui perangkat mana yang sedang ditabuh.",
+            "textEn": "Kiai Gunturmadu occupies Pagongan Kidul to the south. Opposite it, in Pagongan Lor, stands Kiai Nagawilaga. The names of the two pavilions double as compass directions for a listener trying to identify the instruments being played."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ketika memberitakan Miyos Gangsa pada 2017, Keraton Yogyakarta perlu menjernihkan urutan acara bagi pengunjung. Pasar malam di lapangan utara diadakan untuk menyambut Sekaten. Keluarnya kedua gamelan dari keraton itulah yang menandai permulaan upacara.",
+            "textEn": "In its 2017 account of Miyos Gangsa, the Yogyakarta palace took care to explain the order of events. The fair on the northern square welcomed Sekaten. The ceremony began when the two sets of instruments left the palace."
+          },
+          {
+            "type": "heading",
+            "text": "Sembilan jam yang terbagi tiga",
+            "textEn": "Nine hours in three sittings"
+          },
+          {
+            "type": "paragraph",
+            "text": "Jadwal yang dicatat keraton untuk tanggal 6 sampai 11 Mulud menyediakan tiga kesempatan sehari. Pagi pukul delapan sampai sebelas, siang pukul dua sampai lima, malam pukul delapan sampai sebelas. Tiap kali orang mendapat waktu tiga jam untuk mendengar.",
+            "textEn": "The palace schedule for the sixth through the eleventh of Mulud lists three daily sessions. They run from eight to eleven in the morning, two to five in the afternoon and eight to eleven at night. Each offers three hours of listening."
+          },
+          {
+            "type": "paragraph",
+            "text": "Jeda sejak Kamis petang memotong keteraturan itu. Sesi Kamis malam dan sesi Jumat pagi lepas dari hitungan. Di halaman yang sama, waktu salat berjemaah ikut mengatur jam kerja para penabuh.",
+            "textEn": "The pause beginning on Thursday evening interrupts that regularity. Thursday night and Friday morning drop out of the count. In this shared courtyard, congregational prayer helps set the musicians’ working hours."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pengunjung yang hanya berbekal tanggal pembukaan dan penutupan Sekaten bisa datang pada hari yang betul dan pulang tanpa mendengar satu tabuhan pun. Ada baiknya pengumuman acara menyisakan satu baris untuk waktu istirahat.",
+            "textEn": "Visitors armed only with the opening and closing dates can come on the right day and leave without hearing a single stroke. An announcement would do well to spare a line for the interval."
+          }
+        ]
+      },
+      "report": {
+        "slug": "kamis-petang-ketika-gamelan-sekaten-beristirahat",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Kamis Petang Ketika Gamelan Sekaten Beristirahat",
+        "titleEn": "The Thursday Evening Pause in Sekaten",
+        "excerpt": "Di halaman Masjid Gedhe Yogyakarta, sepasang bangunan yang saling berhadapan memberi petunjuk di mana mesti mendengar. Untuk tahu kapan, orang perlu melihat hari.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Keraton Yogyakarta, Syiar Islam Melalui Sekaten",
+            "url": "https://kratonjogja.id/hajad-dalem/12-syiar-islam-melalui-sekaten/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Miyos Gangsa Tandai Sekaten Tahun Dal 1951 J",
+            "url": "https://kratonjogja.id/peristiwa/37-miyos-gangsa-tandai-sekaten-tahun-dal-1951-j/"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "giliran-menjadi-pengantin",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-02T12:00:00+07:00",
+      "autoPublishAt": "2027-01-02T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "giliran-menjadi-pengantin",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Giliran Menjadi Pengantin",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Di studio foto kecil di Garut, Nining dibayar untuk mencoba kebaya pengantin. Satu foto percobaan sampai ke rumah ibunya.",
+        "categoryEn": "Fiction",
+        "titleEn": "A Turn as the Bride",
+        "excerptEn": "At a small photography studio in Garut, Nining was paid to try on bridal blouses. One test print found its way to her mother.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Ibu datang ke tempat kerjaku di Garut dengan menumpang mobil sayur. Masih ada sehelai daun kol di lipatan payungnya. Dari balik kutang ia mengeluarkan foto pengantinku yang sudah digunting bundar.",
+            "textEn": "Mother came to my workplace in Garut on a vegetable truck. A cabbage leaf was caught in the folds of her umbrella. From inside her bra she took out my bridal portrait, trimmed into a circle."
+          },
+          {
+            "type": "paragraph",
+            "text": "“Mana suamimu, Ning?”",
+            "textEn": "“Where’s your husband, Ning?”"
+          },
+          {
+            "type": "paragraph",
+            "text": "Kusuruh Ibu duduk di kursi pelaminan. Di studio kami cuma itu kursi yang ada sandarannya. Aku sendiri duduk di kaleng biskuit tempat menyimpan kabel. Kukatakan kalau sedang sepi, Ceu Euis suka meminjam aku untuk mencoba kebaya yang hendak disewakan. Sekali ganti baju aku dapat lima ribu di luar gaji menyapu dan mengepel.",
+            "textEn": "I sat her in the bridal chair. It was the only seat in the studio with a back. I sat on the biscuit tin we kept the cables in. I explained that on slow days Ceu Euis borrowed me to try on blouses she meant to rent out. Five thousand rupiah a change on top of my pay for sweeping and mopping."
+          },
+          {
+            "type": "paragraph",
+            "text": "Foto itu rupanya digunting dari kalender tukang rias di Cibatu. Ibu sudah dua bulan menyimpannya. Selama itu pula ia berhenti berbelanja di warung Bi Enok lantaran pernah mengaku kepadanya bahwa kalau aku kawin nanti, Bi Enok yang bakal diserahi urusan nasi.",
+            "textEn": "She had cut the picture out of a beautician’s calendar in Cibatu. She’d had it for two months. All that time she’d kept away from Auntie Enok’s shop because she’d promised her the job of cooking the rice when I married."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ceu Euis datang membawa dua gelas teh. Tanpa diminta ia membuka album. Ada aku berkebaya hijau, ada aku berkebaya ungu. Di halaman belakang ada aku berpakaian pengantin pria sebab Ujang yang biasa jadi pasangan sedang pulang kampung.",
+            "textEn": "Ceu Euis brought two glasses of tea. Without being asked she opened an album. There I was in green, there I was in purple. On the last page I was dressed as the groom because Ujang, my usual partner, had gone home to his village."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ibu lama memandangi yang terakhir itu. Lalu ia minta dicetakkan ukuran kartu pos, dua lembar. Ceu Euis menyuruhku mengambil uang kembalian di laci. Ibu melarang. “Biar dipotong dari gaji Nining.”",
+            "textEn": "Mother spent a long time on that last one. She ordered two postcard prints. Ceu Euis told me to get her change from the drawer. Mother waved me back. “Take it out of Nining’s wages.”"
+          },
+          {
+            "type": "paragraph",
+            "text": "Seminggu kemudian Bi Enok mengirim rengginang dalam kaleng bekas susu. Pada tutupnya, di bawah karet gelang, terselip foto diriku berkumis. Sebelah kumis itu sudah ditambahi dengan bolpoin biru sampai ujungnya melenting ke atas.",
+            "textEn": "A week later Auntie Enok sent rice crackers in an old milk tin. Tucked under the rubber band on the lid was my picture with the moustache. Someone had extended one side in blue ballpoint and given the tip a little upward curl."
+          }
+        ]
+      },
+      "report": {
+        "slug": "giliran-menjadi-pengantin",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Giliran Menjadi Pengantin",
+        "titleEn": "A Turn as the Bride",
+        "excerpt": "Di studio foto kecil di Garut, Nining dibayar untuk mencoba kebaya pengantin. Satu foto percobaan sampai ke rumah ibunya.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "berapa-yang-boleh-dibelanjakan-jika-dpr-menolak-apbn",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-02T17:00:00+07:00",
+      "autoPublishAt": "2027-01-02T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "berapa-yang-boleh-dibelanjakan-jika-dpr-menolak-apbn",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Berapa yang Boleh Dibelanjakan Jika DPR Menolak APBN?",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Angka dalam usul anggaran baru kehilangan daya tawarnya begitu DPR menolak. Batas belanja pemerintah kembali mengacu pada anggaran tahun lalu.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "How Much Can the Government Spend If the House Rejects the Budget?",
+        "excerptEn": "Once the House rejects a budget bill, the proposed figures lose their force. The previous budget sets the spending ceiling.",
+        "sources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "JDIH Kementerian Keuangan, UU Nomor 17 Tahun 2003 tentang Keuangan Negara",
+            "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2003/17TAHUN2003UU.htm"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Misalkan anggaran tahun lalu seratus rupiah. Pemerintah meminta seratus dua puluh untuk tahun depan dan DPR menolak rancangannya. Dari dua puluh rupiah tambahan itu, berapa yang boleh langsung dibelanjakan pemerintah dengan berbekal usulnya sendiri?",
+            "textEn": "Suppose last year’s budget was a hundred rupiah. The government asks for a hundred and twenty for next year and the House rejects the bill. How much of the extra twenty can the government spend on the strength of its proposal alone?"
+          },
+          {
+            "type": "heading",
+            "text": "Angka yang kembali berlaku",
+            "textEn": "The figure that takes effect again"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tak satu rupiah pun. Pasal 23 ayat (3) UUD 1945 mengarahkan pemerintah menjalankan APBN tahun lalu apabila DPR tidak menyetujui rancangan yang diajukan presiden. Ada uang yang masih boleh keluar dari kas negara sekalipun perundingan kandas.",
+            "textEn": "None of it. Under Article 23(3) of the Constitution, if the House rejects the president’s bill, the government operates under the previous year’s state budget. Money can still leave the treasury even when negotiations fail."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pasal 15 ayat (6) UU Nomor 17 Tahun 2003 tentang Keuangan Negara memberi ukuran yang lebih mudah diperiksa. Pengeluaran pemerintah pusat dibatasi sebesar angka APBN tahun anggaran sebelumnya. Dalam contoh kita, seratus rupiah itu batas atas. Pemerintah boleh mengeluarkan kurang dari itu.",
+            "textEn": "Article 15(6) of Law No. 17 of 2003 on State Finances supplies a readily verifiable measure. Central government spending is capped at the previous fiscal year’s budget figure. In our example, a hundred rupiah is the ceiling. The government may spend less."
+          },
+          {
+            "type": "heading",
+            "text": "Harga yang sudah berubah",
+            "textEn": "Prices have moved on"
+          },
+          {
+            "type": "paragraph",
+            "text": "Kini bayangkan barang yang dulu dibeli seharga sepuluh rupiah naik menjadi dua belas. Dengan jatah seratus rupiah, jumlah barang yang bisa dibeli menyusut. Menjalankan anggaran lama pada harga baru memaksa pemerintah menentukan keperluan mana yang didahulukan.",
+            "textEn": "Now imagine that an item once bought for ten rupiah costs twelve. A hundred rupiah buys fewer units. Running the previous budget at today’s prices forces the government to decide which needs come first."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di sinilah ongkos politik penolakan ikut jatuh pada anggota DPR. Mereka yang menolak tambahan dua puluh rupiah perlu menjelaskan kepada pemilih apa yang menurut mereka masih dapat dikerjakan dengan seratus. Menyebut jumlah penghematan saja terlalu murah.",
+            "textEn": "Members of the House bear some of the political cost of rejection. Those who turn down the extra twenty owe voters an account of what they believe a hundred will still buy. Quoting a figure for savings is easy."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pemerintah pun berutang perincian. Berapa dari tambahan yang diminta sekadar untuk membeli jumlah barang yang sama, berapa untuk membiayai pekerjaan baru? Tanpa pemisahan itu, pembaca anggaran sulit menilai apa persisnya yang ditolak wakilnya.",
+            "textEn": "The government owes a breakdown too. How much of the increase would buy the same quantity of goods, and how much would pay for new work? Without that distinction, readers of the budget can hardly tell what their representatives turned down."
+          }
+        ]
+      },
+      "report": {
+        "slug": "berapa-yang-boleh-dibelanjakan-jika-dpr-menolak-apbn",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Berapa yang Boleh Dibelanjakan Jika DPR Menolak APBN?",
+        "titleEn": "How Much Can the Government Spend If the House Rejects the Budget?",
+        "excerpt": "Angka dalam usul anggaran baru kehilangan daya tawarnya begitu DPR menolak. Batas belanja pemerintah kembali mengacu pada anggaran tahun lalu.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "JDIH Kementerian Keuangan, UU Nomor 17 Tahun 2003 tentang Keuangan Negara",
+            "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2003/17TAHUN2003UU.htm"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "selepas-isya-di-dusun-nano-sebelum-mendaki-lawu",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-03T07:00:00+07:00",
+      "autoPublishAt": "2027-01-03T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "selepas-isya-di-dusun-nano-sebelum-mendaki-lawu",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Selepas Isya di Dusun Nano, Sebelum Mendaki Lawu",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Sebelas abdi dalem mulai mendaki pada tengah malam. Perjalanan perlengkapan Labuhan Lawu sudah berlangsung sejak pagi di Karanganyar.",
+        "categoryEn": "Javanese History and Culture",
+        "titleEn": "After Evening Prayers in Nano, Before the Climb up Lawu",
+        "excerptEn": "Eleven palace retainers began climbing at midnight. The ceremonial offerings had been on the move in Karanganyar since morning.",
+        "sources": [
+          {
+            "label": "Keraton Yogyakarta, Hajad Dalem Labuhan",
+            "url": "https://www.kratonjogja.id/hajad-dalem/2-hajad-dalem-labuhan/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Labuhan Parangkusumo dan Labuhan Lawu, Doa dan Tapak Tilas Leluhur Keraton",
+            "url": "https://kratonjogja.id/peristiwa/1374-labuhan-parangkusumo-dan-labuhan-lawu-doa-dan-tapak-tilas-leluhur-keraton/"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sekitar pukul sepuluh pagi pada 30 Januari 2025, perlengkapan Labuhan Lawu sampai di rumah dinas Bupati Karanganyar. Utusan Keraton Yogyakarta menyerahkannya kepada penjabat bupati Timotius Suryadi. Masih ada empat belas jam lagi sebelum rombongan pendaki berangkat.",
+            "textEn": "At about ten on the morning of 30 January 2025, the offerings for Labuhan Lawu reached the official residence of the Karanganyar regent. Envoys from the Yogyakarta palace handed them to acting regent Timotius Suryadi. The climbing party would set off fourteen hours later."
+          },
+          {
+            "type": "heading",
+            "text": "Rumah kedua di Tawangmangu",
+            "textEn": "A second house in Tawangmangu"
+          },
+          {
+            "type": "paragraph",
+            "text": "Catatan keraton membawa pembacanya ke rumah lain pada malam itu. Letaknya di Dusun Nano, Tawangmangu, kediaman pemimpin abdi dalem juru kunci Gunung Lawu. Di sana, selepas Isya, perlengkapan yang telah diterima para juru kunci didoakan dalam upacara Sugengan.",
+            "textEn": "The palace account takes readers to another house that evening. In the hamlet of Nano in Tawangmangu lived the head of the palace custodians of Mount Lawu. There, after evening prayers, the custodians held a Sugengan ceremony to pray over the offerings entrusted to them."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dua rumah itu memberi gambaran yang lebih teliti tentang siapa saja yang mengurus labuhan. Pagi hari ada pejabat kabupaten yang tampil menerima utusan. Malam hari tuan rumahnya orang yang akan menempuh jalan setapak bersama rombongan.",
+            "textEn": "The two houses tell us quite precisely who looks after the ceremony. In the morning a district official receives the envoys. At night the host is the man who will take to the trail with the party."
+          },
+          {
+            "type": "heading",
+            "text": "Delapan jam lebih lewat Mongkongan",
+            "textEn": "Over eight hours by the Mongkongan trail"
+          },
+          {
+            "type": "paragraph",
+            "text": "Tepat tengah malam memasuki Jumat, 31 Januari, sebelas abdi dalem mulai mendaki lewat Mongkongan. Mereka memerlukan sekitar delapan sampai sembilan jam untuk mencapai Petilasan Hargo Dalem. Dalam penanggalan Jawa yang disertakan keraton, hari itu sudah tanggal 1 Ruwah Je 1958.",
+            "textEn": "At midnight as Friday, 31 January began, eleven retainers started up the Mongkongan trail. It took them about eight to nine hours to reach the site known as Hargo Dalem. The palace gives the Javanese date as the first of Ruwah, year Je 1958."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam penuturan keraton, pilihan Lawu berkaitan dengan kepercayaan bahwa Prabu Brawijaya V menyingkir ke gunung itu. Nama raja menjelaskan penghormatan yang hendak disampaikan. Nama kecil seperti Nano membantu kita mengikuti bagaimana penghormatan itu dikerjakan.",
+            "textEn": "In the palace telling, the choice of Lawu rests on the belief that King Brawijaya V sought refuge there. The king’s name explains the homage being paid. A small place name like Nano helps us follow the work of paying it."
+          },
+          {
+            "type": "paragraph",
+            "text": "Jika hari upacara hanya dihitung sejak keberangkatan para pendaki, satu hari kerja nyaris hilang dari catatan. Begitu pula dua kali serah terima dan rumah tempat orang berkumpul sebelum jalan menanjak.",
+            "textEn": "Start the ceremonial day with the departure of the climbers and nearly a day’s work disappears from the record. So do two handovers and the house where people gathered before the ground began to rise."
+          }
+        ]
+      },
+      "report": {
+        "slug": "selepas-isya-di-dusun-nano-sebelum-mendaki-lawu",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Selepas Isya di Dusun Nano, Sebelum Mendaki Lawu",
+        "titleEn": "After Evening Prayers in Nano, Before the Climb up Lawu",
+        "excerpt": "Sebelas abdi dalem mulai mendaki pada tengah malam. Perjalanan perlengkapan Labuhan Lawu sudah berlangsung sejak pagi di Karanganyar.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Keraton Yogyakarta, Hajad Dalem Labuhan",
+            "url": "https://www.kratonjogja.id/hajad-dalem/2-hajad-dalem-labuhan/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Labuhan Parangkusumo dan Labuhan Lawu, Doa dan Tapak Tilas Leluhur Keraton",
+            "url": "https://kratonjogja.id/peristiwa/1374-labuhan-parangkusumo-dan-labuhan-lawu-doa-dan-tapak-tilas-leluhur-keraton/"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "burung-perkutut-di-kelas-lima",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-03T12:00:00+07:00",
+      "autoPublishAt": "2027-01-03T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "burung-perkutut-di-kelas-lima",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Burung Perkutut di Kelas Lima",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Setiap murid boleh membawa seekor binatang ke sekolah. Hanya bapak saya yang ikut duduk sampai bel pulang.",
+        "categoryEn": "Fiction",
+        "titleEn": "A Zebra Dove in Fifth Grade",
+        "excerptEn": "Each pupil could bring an animal to school. Only my father stayed until the final bell.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Waktu saya kelas lima di sebuah SD di Wates, Bu Asih pernah menyuruh kami membawa binatang piaraan. Saya membawa perkutut Bapak. Bapak membawa bangku pendek dan sebungkus kacang rebus.",
+            "textEn": "When I was in fifth grade in Wates, our teacher Bu Asih told us to bring in our pets. I brought Father’s zebra dove. Father brought a low stool and a packet of boiled peanuts."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ia duduk di bawah cantelan peta Pulau Jawa. Semula Bu Asih mempersilakannya menunggu di kantor guru. Bapak menunjuk kucing milik Sri yang kepalanya sudah menyembul dari tas sekolah. Bu Asih mengerti.",
+            "textEn": "He sat beneath the hook for the map of Java. At first Bu Asih invited him to wait in the staff room. Father pointed at Sri’s cat, whose head was already poking out of a schoolbag. Bu Asih understood."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kami mendapat giliran maju menurut abjad. Nama saya Yanto. Sampai waktu istirahat baru Kurniawan yang maju dengan ikan cupang di dalam stoples kopi. Kacang Bapak habis. Dari tempat duduk saya kelihatan ia membalik kulit kacang satu demi satu mencari yang masih berisi.",
+            "textEn": "We went up in alphabetical order. My name is Yanto. By recess we’d only got to Kurniawan and his fighting fish in a coffee jar. Father had finished his peanuts. From my desk I could see him turning the shells over one by one for any he’d missed."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tiba giliran saya, perkutut itu tak mau bunyi. Saya menirukan siulan Bapak di rumah. Anak sebangku saya ikut bersiul. Sebentar kemudian satu kelas bersiul, termasuk Sri yang kalau membaca keras di depan kelas sering menangis.",
+            "textEn": "When my turn came the dove wouldn’t call. I copied the whistle Father used at home. My deskmate joined in. Soon the whole class was whistling, even Sri, who often cried when she had to read aloud."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bu Asih mengetuk meja dengan penghapus. Bapak mengacungkan tangan.",
+            "textEn": "Bu Asih rapped the desk with the board eraser. Father put up his hand."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ia minta izin mencoba. Bu Asih menyuruhnya maju, menyebut nama lengkap dan tempat tinggal seperti yang kami lakukan tadi. Di depan papan tulis Bapak keliru menyebut nomor rumah. Yang disebutnya nomor rumah kami sebelum digusur untuk pelebaran jalan. Saya betulkan dari belakang sangkar.",
+            "textEn": "He asked if he could try. Bu Asih called him up and asked for his full name and address as she’d asked us. At the blackboard Father got our house number wrong. He gave the number we’d had before our house was pulled down to widen the road. I corrected him from behind the cage."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bel berbunyi. Bu Asih mengambil buku nilai dan menanyakan kepada saya bagaimana menulis nama Bapak, pakai huruf u atau oe. Baru kali itu saya tahu Bapak juga harus berpikir dulu untuk menjawabnya.",
+            "textEn": "The bell rang. Bu Asih took out her mark book and asked me how to spell Father’s name, with a u or the old spelling oe. That was the first time I learned that Father, too, had to think before answering."
+          }
+        ]
+      },
+      "report": {
+        "slug": "burung-perkutut-di-kelas-lima",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Burung Perkutut di Kelas Lima",
+        "titleEn": "A Zebra Dove in Fifth Grade",
+        "excerpt": "Setiap murid boleh membawa seekor binatang ke sekolah. Hanya bapak saya yang ikut duduk sampai bel pulang.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "kursi-kosong-ikut-menentukan-nasib-usul-perubahan-uud",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-03T17:00:00+07:00",
+      "autoPublishAt": "2027-01-03T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "kursi-kosong-ikut-menentukan-nasib-usul-perubahan-uud",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Kursi Kosong Ikut Menentukan Nasib Usul Perubahan UUD",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Dua pertiga anggota MPR hadir dan mayoritas di ruangan setuju. Dengan hitungan tertentu, usul perubahan UUD tetap kandas.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Empty Seats Can Decide a Constitutional Amendment",
+        "excerptEn": "Two thirds of the Assembly attend and a majority in the room vote yes. A constitutional amendment can still fail.",
+        "sources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Penjelasan Ketua MPR tentang syarat perubahan konstitusi",
+            "url": "https://www.antaranews.com/berita/2821285/ketua-mpr-minta-tidak-ada-lagi-pembahasan-isu-penundaan-pemilu"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Di sebuah MPR rekaan beranggota 300 orang, tepat 200 anggota datang. Sebanyak 150 mengangkat tangan menyetujui perubahan satu pasal UUD. Pimpinan sidang menghitung sekali lagi. Tiga perempat dari yang hadir sudah setuju, tetapi usul itu kurang satu suara.",
+            "textEn": "In an imaginary Assembly of 300 members, exactly 200 show up. Of those, 150 raise their hands to amend an article of the Constitution. The chair counts again. Three quarters of those present are in favour, yet the motion falls one vote short."
+          },
+          {
+            "type": "heading",
+            "text": "Seratus tanda tangan",
+            "textEn": "A hundred signatures"
+          },
+          {
+            "type": "paragraph",
+            "text": "Ketika menanggapi wacana penundaan pemilu pada 2022, Ketua MPR Bambang Soesatyo mengingatkan adanya beberapa syarat dalam Pasal 37 UUD 1945. Untuk memahami akibatnya, kita bisa mengikuti nasib usul tadi sejak sebelum kursi sidang ditata.",
+            "textEn": "Responding to talk of postponing elections in 2022, Assembly chair Bambang Soesatyo drew attention to the requirements in Article 37. To see how they work, follow our imaginary proposal back to the days before the chairs were set out."
+          },
+          {
+            "type": "paragraph",
+            "text": "Agar usul dapat masuk agenda sidang, sedikitnya sepertiga anggota mesti mengajukannya. Dalam contoh tadi cukup seratus orang. Mereka harus menunjukkan secara tertulis bagian yang hendak diubah beserta alasannya. Dukungan umum untuk meninjau kembali konstitusi masih menyisakan pekerjaan menyusun usul itu.",
+            "textEn": "At least a third of all members must submit the proposal for it to qualify for the agenda. A hundred will do here. They must identify in writing the passage they want changed and give their reasons. General support for revisiting the Constitution still leaves the work of drafting that proposal."
+          },
+          {
+            "type": "heading",
+            "text": "Dua ratus boleh bersidang",
+            "textEn": "Two hundred make a quorum"
+          },
+          {
+            "type": "paragraph",
+            "text": "Untuk mengubah pasal, sidang harus dihadiri sedikitnya dua pertiga dari seluruh anggota. Seratus pengusul tadi, andaikan semuanya hadir, perlu ditemani seratus orang lagi. Lawan usul pun dapat membantu memenuhi kuorum dengan datang dan menduduki kursinya.",
+            "textEn": "An amendment session requires at least two thirds of the entire membership to attend. Even if all hundred sponsors come, they need another hundred colleagues. Opponents can help make a quorum simply by taking their seats."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada saat memutus, Pasal 37 ayat (4) memakai ukuran lima puluh persen ditambah satu anggota dari seluruh anggota MPR. Maka angka yang dicari pimpinan sidang ialah 151. Menambah jumlah hadirin menjadi 250 pun tak menggeser angka itu.",
+            "textEn": "For the decision itself, Article 37(4) requires at least fifty per cent of the entire membership plus one member. The chair is looking for 151 votes. Even raising attendance to 250 would leave that figure unchanged."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam laporan politik, kalimat “mayoritas mendukung” sering terdengar cukup meyakinkan. Redaktur yang menerima berita semacam itu sebaiknya menahan judulnya sebentar. Mayoritas dari mereka yang membubuhkan nama, yang hadir, atau yang berhak hadir?",
+            "textEn": "In political reporting, “a majority in favour” can sound persuasive. An editor might hold that headline for a moment. A majority of the signatories, of those in the room, or of everyone entitled to be there?"
+          }
+        ]
+      },
+      "report": {
+        "slug": "kursi-kosong-ikut-menentukan-nasib-usul-perubahan-uud",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Kursi Kosong Ikut Menentukan Nasib Usul Perubahan UUD",
+        "titleEn": "Empty Seats Can Decide a Constitutional Amendment",
+        "excerpt": "Dua pertiga anggota MPR hadir dan mayoritas di ruangan setuju. Dengan hitungan tertentu, usul perubahan UUD tetap kandas.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Penjelasan Ketua MPR tentang syarat perubahan konstitusi",
+            "url": "https://www.antaranews.com/berita/2821285/ketua-mpr-minta-tidak-ada-lagi-pembahasan-isu-penundaan-pemilu"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "empat-sentimeter-pada-sehelai-parang",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-04T07:00:00+07:00",
+      "autoPublishAt": "2027-01-04T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "empat-sentimeter-pada-sehelai-parang",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Empat Sentimeter pada Sehelai Parang",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Di lingkungan Keraton Yogyakarta, menyebut nama motif saja belum cukup untuk mengetahui siapa yang dahulu boleh mengenakannya.",
+        "categoryEn": "Javanese History and Culture",
+        "titleEn": "Four Centimetres on a Length of Batik",
+        "excerptEn": "At the Yogyakarta court, a pattern name alone could tell you only so much about who was once entitled to wear it.",
+        "sources": [
+          {
+            "label": "Keraton Yogyakarta, Motif Batik Larangan Keraton Yogyakarta",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/12-motif-batik-larangan-keraton-yogyakarta/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Rerupa Batik Parang, Partisipasi Keraton Yogyakarta dalam Pameran Jagaddhita",
+            "url": "https://www.kratonjogja.id/en/peristiwa/1229-rerupa-batik-parang-partisipasi-keraton-yogyakarta-dalam-pameran-jagaddhita/"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Selama lima hari pada Oktober 2022, Keraton Yogyakarta mengundang pengunjung Festival Batik Jagaddhita melihat dari dekat corak yang dahulu dibatasi pemakaiannya. Di muka kain parang rusak itu, ada baiknya orang membawa penggaris.",
+            "textEn": "For five days in October 2022, the Yogyakarta palace invited visitors to the Jagaddhita batik festival to inspect a pattern once subject to restrictions on wear. A ruler would have come in handy in front of that parang rusak cloth."
+          },
+          {
+            "type": "heading",
+            "text": "Ukuran untuk Gendreh dan Klithik",
+            "textEn": "Measuring Gendreh and Klithik"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam uraian keraton mengenai batik larangan, Parang Gendreh dicatat berukuran delapan sentimeter. Parang Klithik empat sentimeter atau kurang. Angka itu menyertai nama corak dalam daftar yang juga memuat kedudukan pemakainya di lingkungan keluarga sultan.",
+            "textEn": "In the palace account of restricted batik, Parang Gendreh is listed at eight centimetres. Parang Klithik measures four centimetres or less. These figures accompany the pattern names in a list that also specifies the wearer’s position in the royal household."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ambil satu hubungan keluarga saja. Selir sultan, yang disebut ampeyan dalem, tercantum di antara pemakai Gendreh. Anak dari ampeyan dalem tercantum dalam daftar Klithik. Dalam satu rumah, ibu dan anak dapat berurusan dengan dua ukuran parang.",
+            "textEn": "Take one family relationship. A secondary consort of the sultan, known as an ampeyan dalem, appears among those entitled to wear Gendreh. Children of an ampeyan dalem appear on the Klithik list. Mother and child in one household could have occasion to wear two different sizes of parang."
+          },
+          {
+            "type": "heading",
+            "text": "Keterangan yang hilang di balik kaca",
+            "textEn": "What a display case leaves out"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada masa Sultan Hamengku Buwono VIII, ketentuan mengenai busana kebesaran itu dimuat dalam Rijksblad van Djokjakarta tahun 1927. Orang yang membaca daftar tersebut bisa membayangkan betapa teliti mata yang diperlukan untuk mengenali kedudukan seseorang ketika banyak kerabat berkumpul.",
+            "textEn": "During the reign of Sultan Hamengku Buwono VIII, rules on court dress appeared in the 1927 Rijksblad van Djokjakarta. Reading the list gives some idea of the eye for detail needed to place a person at a large family gathering."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di ruang pamer, kain terlepas dari tubuh yang dulu memberi keterangan tambahan. Kita leluasa mengagumi goresan malam dan warna soganya. Siapa yang berdiri di samping siapa saat kain dikenakan sudah sukar kita ketahui.",
+            "textEn": "In a gallery, cloth is detached from the body that once supplied further information. We are free to admire the lines drawn in wax and the warm brown dye. It is much harder to know who stood beside whom when the cloth was worn."
+          },
+          {
+            "type": "paragraph",
+            "text": "Karena itu, dua carik contoh Gendreh dan Klithik yang diletakkan berdampingan dengan keterangan ibu dan anak barangkali lebih berguna bagi pengunjung daripada selembar foto yang diperbesar memenuhi dinding. Dalam foto sebesar itu, selisih empat sentimeter mudah sekali lenyap.",
+            "textEn": "Two small samples of Gendreh and Klithik placed side by side with a note about mother and child might therefore serve visitors better than a photograph enlarged to fill a wall. In a picture that big, four centimetres can easily disappear."
+          }
+        ]
+      },
+      "report": {
+        "slug": "empat-sentimeter-pada-sehelai-parang",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Empat Sentimeter pada Sehelai Parang",
+        "titleEn": "Four Centimetres on a Length of Batik",
+        "excerpt": "Di lingkungan Keraton Yogyakarta, menyebut nama motif saja belum cukup untuk mengetahui siapa yang dahulu boleh mengenakannya.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Keraton Yogyakarta, Motif Batik Larangan Keraton Yogyakarta",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/12-motif-batik-larangan-keraton-yogyakarta/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Rerupa Batik Parang, Partisipasi Keraton Yogyakarta dalam Pameran Jagaddhita",
+            "url": "https://www.kratonjogja.id/en/peristiwa/1229-rerupa-batik-parang-partisipasi-keraton-yogyakarta-dalam-pameran-jagaddhita/"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "uang-kembalian-untuk-bu-sumi",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-04T12:00:00+07:00",
+      "autoPublishAt": "2027-01-04T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "uang-kembalian-untuk-bu-sumi",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Uang Kembalian untuk Bu Sumi",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Bu Sumi selalu naik becak dengan uang pecahan besar. Pagi itu Darmin sudah menyiapkan kembalian sampai ke receh terakhir.",
+        "categoryEn": "Fiction",
+        "titleEn": "Change for Bu Sumi",
+        "excerptEn": "Bu Sumi always paid her pedicab fare with a large note. That morning Darmin had the exact change ready.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Darmin menukar selembar seratus ribuan di pompa bensin sebelum menjemput Bu Sumi. Ia mendapat selembar lima puluh ribuan, dua lembar dua puluh ribuan dan sepuluh keping uang seribuan. Uang logam itu ia bagi rata ke dalam dua saku celana supaya kalau mengayuh becak bunyinya bergantian.",
+            "textEn": "Darmin changed a hundred thousand rupiah note at the petrol station before picking up Bu Sumi. He got a fifty, two twenties and ten coins worth a thousand each. He divided the coins between his trouser pockets so they would jingle in turns as he pedalled."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ongkos ke Pasar Gede tujuh belas ribu. Sudah empat kali Bu Sumi membayar dengan seratus ribuan dan empat kali pula Darmin terpaksa meninggalkan becaknya di depan toko jam untuk mencari tukaran. Sekembalinya, selalu ada yang menunggu di tempat duduk penumpang. Kadang sebungkus cabuk rambak, pernah pula sepasang kaus kaki.",
+            "textEn": "The fare to Pasar Gede was seventeen thousand. Four times Bu Sumi had paid with a hundred and four times Darmin had left his pedicab outside the clock shop to find change. Something always awaited him on the passenger seat when he returned. Sometimes a packet of rice cakes in sesame sauce, once a pair of socks."
+          },
+          {
+            "type": "paragraph",
+            "text": "Hari ini ia hendak lekas pulang. Anaknya akan membawa calon mertua dari Boyolali. Darmin kebagian tugas meminjam kursi ke gereja.",
+            "textEn": "Today he wanted to get home early. His daughter was bringing her future in-laws from Boyolali. Darmin had been put in charge of borrowing chairs from the church."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di depan toko jam Bu Sumi mengulurkan uang seperti biasa. Darmin langsung menghitung delapan puluh tiga ribu ke telapak tangannya. Perempuan itu tetap duduk. Di dalam toko, pegawainya baru mulai mengeluarkan jam dinding untuk digantung di tiang teras.",
+            "textEn": "Outside the clock shop Bu Sumi offered the usual note. Darmin promptly counted eighty-three thousand into her palm. She stayed seated. Inside, the clerk had just begun bringing out wall clocks to hang on the veranda posts."
+          },
+          {
+            "type": "paragraph",
+            "text": "“Tunggu sebentar, Min. Aku belum beli apa-apa.”",
+            "textEn": "“Wait a minute, Min. I haven’t bought anything yet.”"
+          },
+          {
+            "type": "paragraph",
+            "text": "Darmin bilang di rumah sudah ada lauk. Bu Sumi turun juga. Ia masuk ke toko jam, berbicara sebentar dengan pegawai tadi, lalu keluar lewat pintu samping. Dari atas sadel Darmin bisa melihatnya duduk di bangku tukang patri di gang sebelah. Tukang patri itu menggeser duduknya. Mereka berdua memandang ke arah becak.",
+            "textEn": "Darmin said there was plenty to eat at home. Bu Sumi got out anyway. She spoke briefly to the clerk and left through the side door. From his saddle Darmin could see her sitting on the tinsmith’s bench in the next alley. The tinsmith moved over. Both looked towards the pedicab."
+          },
+          {
+            "type": "paragraph",
+            "text": "Darmin turun. Ia berjalan ke ujung deretan toko, membeli sebatang rokok ketengan dan menghabiskannya di sana. Waktu kembali ia mendapati tiga buah jeruk di atas jok. Sebuah sudah dikupas.",
+            "textEn": "Darmin dismounted. At the end of the row of shops he bought a single cigarette and smoked it down to the end. When he got back there were three tangerines on the seat. One had been peeled."
+          }
+        ]
+      },
+      "report": {
+        "slug": "uang-kembalian-untuk-bu-sumi",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Uang Kembalian untuk Bu Sumi",
+        "titleEn": "Change for Bu Sumi",
+        "excerpt": "Bu Sumi selalu naik becak dengan uang pecahan besar. Pagi itu Darmin sudah menyiapkan kembalian sampai ke receh terakhir.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "ke-meja-siapa-surat-presiden-tentang-abolisi-dikirim",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-04T17:00:00+07:00",
+      "autoPublishAt": "2027-01-04T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "ke-meja-siapa-surat-presiden-tentang-abolisi-dikirim",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ke Meja Siapa Surat Presiden tentang Abolisi Dikirim?",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Dua surat yang dibahas DPR pada Juli 2025 memperlihatkan pilihan lembaga pemberi pertimbangan dalam Pasal 14 UUD 1945.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Whose Desk Receives a Presidential Request for Advice on Abolition?",
+        "excerptEn": "Two letters discussed by the House in July 2025 illustrate how Article 14 assigns responsibility for advising the president.",
+        "sources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Dasar hukum abolisi dan amnesti",
+            "url": "https://www.antaranews.com/berita/5008145/apa-itu-abolisi-dan-amnesti-ini-pengertian-dan-dasar-hukumnya"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Pada malam 31 Juli 2025, Wakil Ketua DPR Sufmi Dasco Ahmad mengumumkan hasil pembahasan dua surat presiden. Nama Tom Lembong muncul dalam urusan abolisi. Nama Hasto Kristiyanto ada dalam kelompok penerima amnesti yang diusulkan. Kedua surat sampai ke meja yang sama.",
+            "textEn": "On the evening of 31 July 2025, Deputy House Speaker Sufmi Dasco Ahmad announced the outcome of discussions on two presidential letters. One concerned ending proceedings against Tom Lembong through a measure known as abolisi. Hasto Kristiyanto was among those proposed for amnesty. Both letters reached the same desk."
+          },
+          {
+            "type": "heading",
+            "text": "Empat kewenangan dalam satu kalimat",
+            "textEn": "Four powers in one sentence"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam naskah awal UUD 1945, orang dapat membaca seluruh Pasal 14 dalam sekali ucap. Grasi, amnesti, abolisi dan rehabilitasi berderet sebagai kewenangan presiden. Pasal itu sendiri tidak menyebut lembaga mana yang perlu dimintai pendapat.",
+            "textEn": "In the original 1945 Constitution, Article 14 could be read in a single breath. It listed clemency, amnesty, abolition of proceedings and rehabilitation among presidential powers. The article itself named no institution to consult."
+          },
+          {
+            "type": "paragraph",
+            "text": "Perubahan pertama memecah kalimat itu menjadi dua ayat. Untuk grasi dan rehabilitasi, presiden memperhatikan pertimbangan Mahkamah Agung. Untuk amnesti dan abolisi, pertimbangan datang dari DPR. Salah menyebut jenis tindakan dapat membuat orang keliru mencari lembaga yang mesti menjelaskan sikapnya.",
+            "textEn": "The first amendment split that sentence into two paragraphs. For clemency and rehabilitation the president must take account of the Supreme Court’s advice. For amnesty and abolition of proceedings the House advises. Getting the measure wrong can send a reporter to the wrong institution for an explanation."
+          },
+          {
+            "type": "heading",
+            "text": "Dua kata dalam pengumuman DPR",
+            "textEn": "Two words in the House announcement"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam laporan ANTARA tentang surat untuk Tom Lembong, Dasco menggunakan kata pertimbangan dan persetujuan sekaligus. Bagi pembaca berita sidang, keduanya mudah bertukar tempat. Bagi pembaca konstitusi, ada alasan untuk menyalin keduanya secara cermat.",
+            "textEn": "In ANTARA’s account of the letter concerning Tom Lembong, Dasco spoke of both advice and approval. A reader of parliamentary news could easily take the two as interchangeable. A reader of the Constitution has reason to record each carefully."
+          },
+          {
+            "type": "paragraph",
+            "text": "Persetujuan menerangkan sikap yang diambil DPR waktu itu. Pasal 14 ayat (2) memakai kata pertimbangan untuk menyebut peran DPR dan tetap menempatkan tindakan memberi amnesti atau abolisi pada presiden. Jarak antara dua kata itu penting ketika orang hendak menagih alasan keputusan.",
+            "textEn": "Approval describes the position the House took on that occasion. Article 14(2) uses the term advice for the House’s role and leaves the act of granting either measure with the president. The distinction matters when asking for reasons."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kepada DPR, pertanyaan yang patut diajukan ialah apa yang ditimbang sebelum menyatakan setuju. Kepada presiden, bagaimana pertimbangan itu dipakai dalam memutus masing-masing permohonan. Satu konferensi pers di gedung parlemen menyisakan dua pekerjaan bagi wartawan.",
+            "textEn": "What did the House weigh before expressing support? How did the president use that advice in deciding each case? A single press conference at parliament left reporters with two assignments."
+          }
+        ]
+      },
+      "report": {
+        "slug": "ke-meja-siapa-surat-presiden-tentang-abolisi-dikirim",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ke Meja Siapa Surat Presiden tentang Abolisi Dikirim?",
+        "titleEn": "Whose Desk Receives a Presidential Request for Advice on Abolition?",
+        "excerpt": "Dua surat yang dibahas DPR pada Juli 2025 memperlihatkan pilihan lembaga pemberi pertimbangan dalam Pasal 14 UUD 1945.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+            "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+          },
+          {
+            "label": "ANTARA, Dasar hukum abolisi dan amnesti",
+            "url": "https://www.antaranews.com/berita/5008145/apa-itu-abolisi-dan-amnesti-ini-pengertian-dan-dasar-hukumnya"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "anak-yang-membawa-tameng-ke-panggung-srimpi-teja",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-05T07:00:00+07:00",
+      "autoPublishAt": "2027-01-05T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "anak-yang-membawa-tameng-ke-panggung-srimpi-teja",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Anak yang Membawa Tameng ke Panggung Srimpi Teja",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Sebelum Rengganis dan Widaninggar bertempur, ada tugas pendek bagi penari cilik. Waktunya mesti tepat.",
+        "categoryEn": "Javanese History and Culture",
+        "titleEn": "The Children Who Carry Shields on Stage in Srimpi Teja",
+        "excerptEn": "Before Rengganis and Widaninggar fight, young dancers have a brief task that calls for precise timing.",
+        "sources": [
+          {
+            "label": "Keraton Yogyakarta, Srimpi, Tari Klasik Gaya Yogyakarta",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/22-srimpi-tari-klasik-gaya-yogyakarta/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Srimpi Teja",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/33-srimpi-teja/"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Menjelang adegan perang dalam Srimpi Teja, penari anak menyerahkan tameng hitam kepada penari srimpi. Pada tameng yang disebut jebeng itu ada gambar tokoh wayang dan hiasan bulu merak. Sebentar saja perhatian penonton perlu beralih kepada tangan yang mengulurkannya.",
+            "textEn": "Just before the battle in Srimpi Teja, child dancers hand black shields to the srimpi dancers. Each shield, called a jebeng, bears a wayang figure and peacock feathers. For a moment the hands offering the shields deserve the audience’s attention."
+          },
+          {
+            "type": "heading",
+            "text": "Di luar hitungan empat",
+            "textEn": "Beyond the count of four"
+          },
+          {
+            "type": "paragraph",
+            "text": "Uraian Keraton Yogyakarta tentang srimpi menyebut empat penari putri sebagai susunan yang lazim. Keterangan itu mudah diingat dan mudah pula membuat orang berhenti menghitung terlalu pagi. Dalam Srimpi Teja ada pekerjaan khusus bagi penari yang disebut dhudhuk.",
+            "textEn": "The Yogyakarta palace describes four female dancers as the usual formation in srimpi. That is easy to remember and makes it tempting to stop counting too soon. Srimpi Teja also has a specific job for dancers known as dhudhuk."
+          },
+          {
+            "type": "paragraph",
+            "text": "Anak yang mendapat tugas itu harus membawa benda yang kelak dipakai orang lain. Sebelum tameng berpindah tangan, ia mesti cukup dekat agar penari yang menerima dapat meraihnya. Coba perhatikan jarak itu pada sebuah pementasan. Di situ dua orang yang berbeda tinggi badan harus bersepakat tentang satu titik.",
+            "textEn": "A child in that role carries an object someone else will use. Before the shield changes hands, the child must come within reach of the receiving dancer. Watch that distance in a performance. Two people of different heights have to agree on a single point in space."
+          },
+          {
+            "type": "heading",
+            "text": "Perang yang dipetik dari Serat Menak",
+            "textEn": "A battle drawn from the Serat Menak"
+          },
+          {
+            "type": "paragraph",
+            "text": "Petikan cerita Serat Menak yang dipakai dalam tarian ini mempertemukan Dewi Rengganis dari Argapura dengan Dewi Widaninggar dari Tartaripura. Widaninggar hendak membalas kematian saudarinya, Dewi Adaninggar. Keraton mencatat perbedaan gerak, busana dan rias untuk membedakan kedua lawan itu.",
+            "textEn": "The episode drawn from the Serat Menak brings Dewi Rengganis of Argapura face to face with Dewi Widaninggar of Tartaripura. Widaninggar seeks revenge for the death of her sister, Dewi Adaninggar. The palace describes differences in movement, dress and makeup that distinguish the adversaries."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di perpustakaan KHP Kridhomardowo tersimpan pula catatan Srimpi Teja, antara lain dalam naskah berkode BS 10 dan BS 14. Di antara bahan yang bisa dibaca di sana ada lirik vokal dan narasi cerita. Pembaca dapat mencari tahu mengapa dua putri itu sampai berperang.",
+            "textEn": "The KHP Kridhomardowo library also holds records of Srimpi Teja, including manuscripts catalogued as BS 10 and BS 14. The material includes sung verse and spoken narrative. A reader can learn how the two princesses came to fight."
+          },
+          {
+            "type": "paragraph",
+            "text": "Penonton punya kesempatan lain. Ia bisa memilih mengikuti perjalanan tameng sejak masih di tangan anak. Dengan begitu awal perang jatuh beberapa saat lebih dini, ketika kedua putri masih menunggu perlengkapannya.",
+            "textEn": "Spectators have another option. They can follow the shield from the moment it appears in a child’s hands. Seen that way, the battle begins a little earlier, while the princesses are still waiting for their equipment."
+          }
+        ]
+      },
+      "report": {
+        "slug": "anak-yang-membawa-tameng-ke-panggung-srimpi-teja",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Anak yang Membawa Tameng ke Panggung Srimpi Teja",
+        "titleEn": "The Children Who Carry Shields on Stage in Srimpi Teja",
+        "excerpt": "Sebelum Rengganis dan Widaninggar bertempur, ada tugas pendek bagi penari cilik. Waktunya mesti tepat.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Keraton Yogyakarta, Srimpi, Tari Klasik Gaya Yogyakarta",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/22-srimpi-tari-klasik-gaya-yogyakarta/"
+          },
+          {
+            "label": "Keraton Yogyakarta, Srimpi Teja",
+            "url": "https://www.kratonjogja.id/en/kagungan-dalem/33-srimpi-teja/"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "siaran-ulang-dari-dapur",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T22:47:58+07:00",
+      "updatedAt": "2026-12-25T22:47:58+07:00",
+      "scheduledAt": "2027-01-05T12:00:00+07:00",
+      "autoPublishAt": "2027-01-05T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "siaran-ulang-dari-dapur",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Siaran Ulang dari Dapur",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Satu kaset kosong cukup bagi Tati untuk mengirim kabar ke kakaknya di Batam. Yang sulit mencari waktu ketika penghuni rumah mau diam.",
+        "categoryEn": "Fiction",
+        "titleEn": "A Repeat Broadcast from the Kitchen",
+        "excerptEn": "One blank cassette was enough for Tati to send news to her sister in Batam. The trouble was finding a time when the household would keep quiet.",
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Tahun 1996, di rumah kami di Ciamis, satu-satunya stopkontak yang tidak longgar ada di dapur. Kalau hendak merekam suara untuk Teh Yayah di Batam, aku mesti mencabut steker kulkas. Emak memberi waktu sampai es lilin di pintu pembeku mulai bisa ditekuk.",
+            "textEn": "In 1996 the only socket in our house in Ciamis that held a plug firmly was in the kitchen. To make a recording for my sister Yayah in Batam I had to unplug the fridge. Mother gave me until the ice pops in the freezer door began to bend."
+          },
+          {
+            "type": "paragraph",
+            "text": "Aku menulis dulu kabar yang akan kubacakan. Mang Dede sudah bisa berjalan tanpa tongkat. Genting di atas kamar depan sudah diganti. Uang kiriman bulan lalu kurang dua ribu karena dipakai membayar becak dari kantor pos. Bagian terakhir itu dicoret Emak.",
+            "textEn": "I wrote out the news before reading it. Uncle Dede could walk without a stick. The tiles over the front room had been replaced. Last month’s remittance was two thousand short because of the pedicab ride home from the post office. Mother struck out that last item."
+          },
+          {
+            "type": "paragraph",
+            "text": "Baru sampai kabar genting, terdengar Emak memanggil tukang tahu. Kuputar balik kaset dengan pensil. Pada percobaan kedua, tukang tahu datang menagih uangnya. Pada percobaan ketiga Emak dan tukang tahu berselisih tentang jumlah tahu yang kemarin.",
+            "textEn": "I had just reached the roof tiles when Mother called out to the tofu seller. I wound the tape back with a pencil. On the second take he came for his money. On the third he and Mother disagreed about how much tofu she’d bought yesterday."
+          },
+          {
+            "type": "paragraph",
+            "text": "Akhirnya kukirim juga percobaan ketiga itu. Ongkos perangko kutanggung sendiri.",
+            "textEn": "In the end I sent the third take. I paid the postage myself."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tiga minggu kemudian datang surat Teh Yayah dengan kertas bergambar anak anjing. Ia minta lain kali aku merekam agak lama sesudah selesai membaca berita. Katanya kawan sekamarnya yang orang Tasik ikut mendengarkan dan mereka berdua sepakat hitungan tukang tahu yang benar.",
+            "textEn": "Three weeks later Yayah wrote on paper decorated with puppies. Next time, she asked, would I keep the tape running a while after the news? Her roommate from Tasik had listened too. They both agreed the tofu seller had got the figures right."
+          },
+          {
+            "type": "paragraph",
+            "text": "Surat itu kubacakan keras-keras di dapur. Emak menyuruhku mengambil buku utang dari atas lemari. Ia menemukan halaman yang dimaksud, membasahi telunjuknya, lalu menyuruhku menyiapkan kaset baru.",
+            "textEn": "I read the letter aloud in the kitchen. Mother sent me for the credit book on top of the cupboard. She found the page she wanted, wet her forefinger and told me to get a fresh tape ready."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kali ini Emak sendiri yang mencabut steker kulkas. Es lilin sekantong besar diungsikannya ke rumah tetangga.",
+            "textEn": "This time Mother unplugged the fridge herself. She took a whole bag of ice pops next door for safekeeping."
+          }
+        ]
+      },
+      "report": {
+        "slug": "siaran-ulang-dari-dapur",
+        "kind": "fiksi",
+        "category": "Cerita Fiksi",
+        "title": "Siaran Ulang dari Dapur",
+        "titleEn": "A Repeat Broadcast from the Kitchen",
+        "excerpt": "Satu kaset kosong cukup bagi Tati untuk mengirim kabar ke kakaknya di Batam. Yang sulit mencari waktu ketika penghuni rumah mau diam.",
+        "modelUsed": "chatgpt-codex",
+        "auditModelUsed": null,
+        "groundingMode": "none_fiction",
+        "confidence": "fiction",
+        "verifiedSources": [],
         "corrections": [],
         "warnings": [],
         "slopFlagsDetected": [],
