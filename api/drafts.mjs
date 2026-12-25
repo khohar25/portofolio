@@ -29,6 +29,33 @@ function nowWibIso() {
   return new Date(wibMs).toISOString().replace(/\.\d{3}Z$/, '+07:00');
 }
 
+function normalizeWibIso(rawValue) {
+  if (typeof rawValue !== 'string' || !rawValue.trim()) return null;
+  let cleaned = rawValue.trim();
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(cleaned)) {
+    cleaned = `${cleaned}:00+07:00`;
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(cleaned)) {
+    cleaned = `${cleaned}+07:00`;
+  }
+  const ms = Date.parse(cleaned);
+  if (Number.isNaN(ms)) return null;
+  const wibMs = ms + 7 * 60 * 60 * 1000;
+  return new Date(wibMs).toISOString().replace(/\.\d{3}Z$/, '+07:00');
+}
+
+function sortDraftsChronologically(drafts) {
+  return [...drafts].sort((a, b) => {
+    const aMs = Date.parse(a.scheduledAt || a.autoPublishAt || '');
+    const bMs = Date.parse(b.scheduledAt || b.autoPublishAt || '');
+    const aValid = !Number.isNaN(aMs);
+    const bValid = !Number.isNaN(bMs);
+    if (aValid && bValid) return aMs - bMs;
+    if (aValid) return -1;
+    if (bValid) return 1;
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  });
+}
+
 function ghHeaders(token) {
   return {
     Accept: 'application/vnd.github+json',
@@ -184,16 +211,30 @@ export async function POST(request) {
       if (!['auto', 'nonfiksi', 'fiksi'].includes(kind)) {
         return json({ ok: false, error: "Field 'kind' must be 'auto', 'nonfiksi', or 'fiksi'." }, 400);
       }
+      const rawCount = body.count === undefined || body.count === null || body.count === '' ? 1 : Number(body.count);
+      if (!Number.isInteger(rawCount) || rawCount < 1 || rawCount > 10) {
+        return json({ ok: false, error: "Field 'count' must be an integer between 1 and 10." }, 400);
+      }
+      let scheduledAt = null;
+      if (rawCount === 1 && body.scheduledAt) {
+        scheduledAt = normalizeWibIso(body.scheduledAt);
+        if (!scheduledAt) {
+          return json({ ok: false, error: "Field 'scheduledAt' must be a valid ISO date/time." }, 400);
+        }
+      }
       const category = typeof body.category === 'string' ? body.category.trim() : '';
       const topic = typeof body.topic === 'string' ? body.topic.trim() : '';
+
+      const clientPayload = { kind, category, topic, model, count: rawCount };
+      if (scheduledAt) clientPayload.scheduledAt = scheduledAt;
 
       await dispatchWorkflow({
         ...ctx,
         eventType: 'generate_draft',
-        clientPayload: { kind, category, topic, model },
+        clientPayload,
       });
 
-      return json({ ok: true, action: 'create', queued: true, model }, 202);
+      return json({ ok: true, action: 'create', queued: true, count: rawCount, model }, 202);
     }
 
     const id = typeof body.id === 'string' ? body.id.trim() : '';
@@ -266,6 +307,25 @@ export async function POST(request) {
       return json({ ok: true, action: 'revise', id, status: 'revising', model }, 202);
     }
 
+    if (action === 'reschedule') {
+      const scheduledAt = normalizeWibIso(body.scheduledAt);
+      if (!scheduledAt) {
+        return json({ ok: false, error: "Field 'scheduledAt' must be a valid ISO date/time." }, 400);
+      }
+      draft.scheduledAt = scheduledAt;
+      draft.autoPublishAt = scheduledAt;
+      draft.updatedAt = nowIso;
+      queue.data.drafts = sortDraftsChronologically(queue.data.drafts);
+      queue.data.updatedAt = nowIso;
+      await saveDraftQueue({
+        ...ctx,
+        sha: queue.sha,
+        data: queue.data,
+        message: `draft-queue: reschedule ${id}`,
+      });
+      return json({ ok: true, action: 'reschedule', id, scheduledAt }, 200);
+    }
+
     if (action === 'reject') {
       queue.data.drafts = queue.data.drafts.filter((d) => d.id !== id);
       queue.data.updatedAt = nowIso;
@@ -279,7 +339,7 @@ export async function POST(request) {
     }
 
     return json(
-      { ok: false, error: "Unsupported 'action'. Allowed: create, approve, revise, reject." },
+      { ok: false, error: "Unsupported 'action'. Allowed: create, approve, revise, reschedule, reject." },
       400,
     );
   } catch (err) {

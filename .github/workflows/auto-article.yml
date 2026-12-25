@@ -1,4 +1,4 @@
-name: Article Draft Queue & Auto Publish
+name: Article Stock Bank & Scheduled Publish
 
 permissions:
   contents: write
@@ -9,8 +9,7 @@ concurrency:
 
 on:
   schedule:
-    - cron: '0 0 * * *'
-    - cron: '15 * * * *'
+    - cron: '5 * * * *'
   repository_dispatch:
     types:
       - generate_draft
@@ -26,6 +25,11 @@ on:
           - publish_due
         required: true
         default: generate_draft
+      count:
+        description: "Jumlah stok draf yang dibuat sekaligus (1 sampai 10)"
+        type: string
+        required: false
+        default: "1"
       model:
         description: "Model utama (auto-fallback maksimal sampai gemini-4-hydrogen, tidak pernah Flash)"
         type: choice
@@ -37,7 +41,7 @@ on:
         required: true
         default: gemini-4-neon
       kind:
-        description: "Kategori utama tulisan (auto = rotasi harian HTN, Sejarah Jawa, Fiksi)"
+        description: "Kategori utama tulisan (auto = rotasi HTN, Sejarah Jawa, Fiksi)"
         type: choice
         options:
           - auto
@@ -50,14 +54,9 @@ on:
         type: string
         required: false
       topic:
-        description: "Opsional: topik khusus yang ingin ditulis"
+        description: "Opsional: topik khusus (dipakai jika count = 1)"
         type: string
         required: false
-      delay_hours:
-        description: "Jam tunggu sebelum auto-upload bila tidak ada revisi"
-        type: string
-        required: false
-        default: "4"
 
 jobs:
   run:
@@ -67,24 +66,29 @@ jobs:
         id: cfg
         env:
           EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_EXPR: ${{ github.event.schedule }}
           DISPATCH_ACTION: ${{ github.event.action }}
           INPUT_ACTION: ${{ inputs.action }}
-          DELAY_INPUT: ${{ inputs.delay_hours }}
+          RAW_COUNT: ${{ github.event.client_payload.count || inputs.count || '1' }}
         run: |
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
             MODE="$DISPATCH_ACTION"
-          elif [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_EXPR" = "0 0 * * *" ]; then
-            MODE="generate_draft"
           elif [ "$EVENT_NAME" = "schedule" ]; then
             MODE="publish_due"
           else
             MODE="${INPUT_ACTION:-generate_draft}"
           fi
-          DELAY="${DELAY_INPUT:-4}"
+          COUNT=$(python - <<'PY'
+          import os
+          try:
+              n = int(str(os.environ.get("RAW_COUNT", "1")).strip())
+          except ValueError:
+              n = 1
+          print(max(1, min(10, n)))
+          PY
+          )
           echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
-          echo "delay_hours=${DELAY}" >> "$GITHUB_OUTPUT"
-          echo "Selected mode: ${MODE} (delay_hours=${DELAY})"
+          echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
+          echo "Selected mode: ${MODE} (count=${COUNT})"
 
       - name: Checkout main repository
         uses: actions/checkout@v4
@@ -117,7 +121,7 @@ jobs:
             git push origin draft-queue
           fi
 
-      - name: Generate new draft into draft-queue
+      - name: Generate stock draft batch into draft-queue
         if: steps.cfg.outputs.mode == 'generate_draft'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -125,21 +129,55 @@ jobs:
           INPUT_KIND: ${{ github.event.client_payload.kind || inputs.kind || 'auto' }}
           INPUT_CATEGORY: ${{ github.event.client_payload.category || inputs.category || '' }}
           INPUT_TOPIC: ${{ github.event.client_payload.topic || inputs.topic || '' }}
-          DELAY_HOURS: ${{ steps.cfg.outputs.delay_hours }}
+          SCHEDULED_AT: ${{ github.event.client_payload.scheduledAt || '' }}
+          BATCH_COUNT: ${{ steps.cfg.outputs.count }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "ERROR: Secret GEMINI_API_KEY belum diisi."
             exit 1
           fi
-          python scripts/auto-generate-article.py --output-json /tmp/new-draft.json
-          DRAFT_ID=$(python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --delay-hours "$DELAY_HOURS")
-          cd /tmp/dq
-          git add drafts/queue.json
-          git commit -m "draft-queue: add ${DRAFT_ID}"
-          git push origin draft-queue
-          echo "### Draf baru siap ditinjau" >> "$GITHUB_STEP_SUMMARY"
-          echo "- ID Draf: \`${DRAFT_ID}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Buka web review privat: https://khoharrohman.my.id/review.html" >> "$GITHUB_STEP_SUMMARY"
+          WORKDIR="$(pwd)"
+          CREATED=0
+          echo "### Hasil Pembuatan Stok Draf (${BATCH_COUNT} diminta)" >> "$GITHUB_STEP_SUMMARY"
+
+          for i in $(seq 0 $((BATCH_COUNT - 1))); do
+            ITEM_TOPIC=""
+            if [ "$BATCH_COUNT" -eq 1 ]; then
+              ITEM_TOPIC="$INPUT_TOPIC"
+            fi
+            echo "Generating stock item $((i + 1)) of ${BATCH_COUNT}..."
+            if ! INPUT_TOPIC="$ITEM_TOPIC" python "${WORKDIR}/scripts/auto-generate-article.py" \
+              --queue-file /tmp/dq/drafts/queue.json \
+              --slot-offset "$i" \
+              --output-json /tmp/new-draft.json; then
+              echo "Warning: item $((i + 1)) failed verification/generation, skipping."
+              echo "- Item $((i + 1)): gagal verifikasi sumber atau audit fakta (dilewati)." >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            ADD_ARGS=(--queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --publish-hour 7)
+            if [ "$BATCH_COUNT" -eq 1 ] && [ -n "$SCHEDULED_AT" ]; then
+              ADD_ARGS+=(--scheduled-at "$SCHEDULED_AT")
+            fi
+            DRAFT_ID=$(python "${WORKDIR}/scripts/draft-queue.py" "${ADD_ARGS[@]}")
+            CREATED=$((CREATED + 1))
+
+            (
+              cd /tmp/dq
+              git add drafts/queue.json
+              git commit -m "draft-queue: add ${DRAFT_ID}"
+              git push origin draft-queue
+            )
+            echo "- Draf \`${DRAFT_ID}\` masuk antrean jadwal 07.00 WIB." >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Buka ruang tinjau privat: https://khoharrohman.my.id/review.html" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$CREATED" -eq 0 ]; then
+            echo "ERROR: Tidak ada draf yang berhasil dibuat dalam batch ini."
+            exit 1
+          fi
+          echo "Successfully created ${CREATED}/${BATCH_COUNT} stock draft(s)."
 
       - name: Revise existing draft and return to draft-queue
         if: steps.cfg.outputs.mode == 'revise_draft'
@@ -148,7 +186,6 @@ jobs:
           GEMINI_MODEL: ${{ github.event.client_payload.model || vars.GEMINI_MODEL || 'gemini-4-neon' }}
           DRAFT_ID: ${{ github.event.client_payload.id }}
           INPUT_REVISION_NOTES: ${{ github.event.client_payload.notes }}
-          DELAY_HOURS: ${{ steps.cfg.outputs.delay_hours }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "ERROR: Secret GEMINI_API_KEY belum diisi."
@@ -156,7 +193,7 @@ jobs:
           fi
           python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/old-draft.json
           python scripts/auto-generate-article.py --revise-from /tmp/old-draft.json --output-json /tmp/revised-draft.json
-          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json update-revision --id "$DRAFT_ID" --draft-json /tmp/revised-draft.json --notes "$INPUT_REVISION_NOTES" --delay-hours "$DELAY_HOURS"
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json update-revision --id "$DRAFT_ID" --draft-json /tmp/revised-draft.json --notes "$INPUT_REVISION_NOTES" --publish-hour 7
           cd /tmp/dq
           git add drafts/queue.json
           git commit -m "draft-queue: revise ${DRAFT_ID}"
@@ -170,7 +207,7 @@ jobs:
         env:
           DRAFT_ID: ${{ github.event.client_payload.id }}
         run: |
-          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/approved.json
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/approved.json --refresh-published-date
           python scripts/publish-from-payload.py --payload-file /tmp/approved.json
           if [ -n "$(git status --porcelain)" ]; then
             git add berita.json artikel/ index.html sitemap.xml
@@ -185,37 +222,43 @@ jobs:
           echo "### Artikel diterbitkan ke main" >> "$GITHUB_STEP_SUMMARY"
           echo "- Live URL: https://khoharrohman.my.id/artikel/${DRAFT_ID}.html" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Auto-publish due drafts (no revision within review window)
+      - name: Auto-publish due scheduled drafts
         if: steps.cfg.outputs.mode == 'publish_due'
         run: |
           python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json due --out /tmp/due-drafts.json
           python - <<'PY'
+          from datetime import datetime, timedelta, timezone
           import json, pathlib, subprocess, sys
 
+          WIB = timezone(timedelta(hours=7))
+          today_str = datetime.now(WIB).date().isoformat()
           due = json.loads(pathlib.Path("/tmp/due-drafts.json").read_text(encoding="utf-8"))
           if not due:
-              print("No drafts due for auto-publish.")
+              print("No scheduled drafts due for publishing.")
               raise SystemExit(0)
 
           for draft in due:
               draft_id = draft["id"]
+              article = dict(draft["article"])
+              article["publishedAt"] = today_str
+              article.pop("updatedAt", None)
               item_path = pathlib.Path("/tmp/due-item.json")
-              item_path.write_text(json.dumps(draft["article"], ensure_ascii=False), encoding="utf-8")
+              item_path.write_text(json.dumps(article, ensure_ascii=False), encoding="utf-8")
               rc = subprocess.call([sys.executable, "scripts/publish-from-payload.py", "--payload-file", str(item_path)])
               if rc != 0:
                   raise SystemExit(rc)
               rc2 = subprocess.call([sys.executable, "scripts/draft-queue.py", "--queue-file", "/tmp/dq/drafts/queue.json", "remove", "--id", draft_id])
               if rc2 != 0:
                   raise SystemExit(rc2)
-              print(f"Auto-published due draft: {draft_id}")
+              print(f"Published scheduled draft: {draft_id}")
           PY
           if [ -n "$(git status --porcelain)" ]; then
             git add berita.json artikel/ index.html sitemap.xml
-            git commit -m "content: auto-publish reviewed queue"
+            git commit -m "content: publish scheduled article"
             git push origin HEAD:main
             cd /tmp/dq
             git add drafts/queue.json
-            git commit -m "draft-queue: clear auto-published drafts"
+            git commit -m "draft-queue: clear published scheduled drafts"
             git push origin draft-queue
           else
             echo "Nothing due to publish."

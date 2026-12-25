@@ -96,12 +96,12 @@ def build_gemini_endpoint(api_key: str, model: str = DEFAULT_MODEL) -> str:
     return f'https://generativelanguage.googleapis.com/v1beta/models/{cleaned_model}:generateContent'
 
 
-def resolve_rubric(kind_arg: str, category_arg: str, current_date: date) -> tuple[str, str, str]:
+def resolve_rubric(kind_arg: str, category_arg: str, current_date: date, slot_offset: int = 0) -> tuple[str, str, str]:
     kind_clean = (kind_arg or 'auto').strip().lower()
     cat_clean = (category_arg or '').strip()
 
     if kind_clean == 'auto' and not cat_clean:
-        slot = current_date.toordinal() % 3
+        slot = (current_date.toordinal() + int(slot_offset)) % 3
         if slot == 0:
             return ('nonfiksi', 'Hukum Tata Negara', 'Constitutional Law')
         if slot == 1:
@@ -346,7 +346,7 @@ def extract_model_text(response_data: dict) -> str:
 def build_prompt(kind: str, category: str, category_en: str, topic: str, existing_items: list[dict], current_date: str) -> str:
     recent_titles = [
         f"- {item.get('title', '').strip()} (slug: {item.get('slug', '').strip()})"
-        for item in existing_items[:40]
+        for item in existing_items[:80]
         if item.get('title')
     ]
     existing_block = '\n'.join(recent_titles) if recent_titles else '- (belum ada artikel)'
@@ -646,6 +646,8 @@ def generate_article_with_report(
     root: Path = ROOT,
     current_date: date | None = None,
     min_sources: int = DEFAULT_MIN_SOURCES,
+    queue_file: Path | None = None,
+    slot_offset: int = 0,
 ) -> tuple[dict, dict]:
     if not api_key or not api_key.strip():
         raise ValueError('GEMINI_API_KEY is required.')
@@ -653,11 +655,17 @@ def generate_article_with_report(
     model_chain = build_model_chain(model)
     cur_date = current_date or today_wib_date()
     date_str = cur_date.isoformat()
-    kind, category, category_en = resolve_rubric(kind_arg, category_arg, cur_date)
+    kind, category, category_en = resolve_rubric(kind_arg, category_arg, cur_date, slot_offset=slot_offset)
 
     berita_path = root / 'berita.json'
     berita_data = json.loads(berita_path.read_text(encoding='utf-8')) if berita_path.exists() else {'items': []}
-    existing_items = berita_data.get('items') or []
+    existing_items = list(berita_data.get('items') or [])
+    if queue_file and queue_file.exists():
+        q_data = json.loads(queue_file.read_text(encoding='utf-8'))
+        for draft in (q_data.get('drafts') or []):
+            art = draft.get('article') if isinstance(draft, dict) else None
+            if isinstance(art, dict) and art.get('title'):
+                existing_items.insert(0, art)
     existing_slugs = {str(item.get('slug') or '') for item in existing_items}
 
     prompt = build_prompt(kind, category, category_en, topic, existing_items, date_str)
@@ -808,6 +816,8 @@ def main() -> int:
     parser.add_argument('--topic', default=os.environ.get('INPUT_TOPIC') or '')
     parser.add_argument('--model', default=os.environ.get('GEMINI_MODEL') or DEFAULT_MODEL)
     parser.add_argument('--min-sources', type=int, default=DEFAULT_MIN_SOURCES)
+    parser.add_argument('--queue-file', type=Path, default=None, help='Include queued draft titles/slugs for anti-duplicate checks')
+    parser.add_argument('--slot-offset', type=int, default=0, help='Offset for auto rubric rotation during batch stock creation')
     parser.add_argument('--report-file', type=Path, default=None, help='Write JSON audit report to this path')
     parser.add_argument('--output-json', type=Path, default=None, help='Write {article, report} JSON to this path without updating berita.json')
     parser.add_argument('--revise-from', type=Path, default=None, help='Path to existing article JSON to revise')
@@ -841,6 +851,8 @@ def main() -> int:
                 topic=args.topic,
                 root=ROOT,
                 min_sources=args.min_sources,
+                queue_file=args.queue_file,
+                slot_offset=args.slot_offset,
             )
 
         if args.report_file:

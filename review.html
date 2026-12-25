@@ -15,8 +15,8 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="review.css?v=1">
-  <script defer src="review.js?v=2"></script>
+  <link rel="stylesheet" href="review.css?v=2">
+  <script defer src="review.js?v=3"></script>
 </head>
 <body>
   <!-- Auth Gate -->
@@ -65,13 +65,22 @@
       <div class="create-inner">
         <div class="create-head">
           <div>
-            <h2 id="create-heading">Buat Draf Artikel Baru</h2>
-            <p class="muted-sm">Draf akan dibuat lewat Gemini (lantai model minimal Hydrogen, tanpa Flash), dicek sumber resminya, dan masuk ke antrean tinjau ini sebelum tayang.</p>
+            <h2 id="create-heading">Buat Stok Draf Artikel</h2>
+            <p class="muted-sm">Buat stok draf kapan saja (1 sampai 10 artikel sekaligus). Setiap draf otomatis masuk slot jadwal terbit 1 artikel per hari pukul 07.00 WIB dan bisa Anda ubah jadwalnya.</p>
           </div>
           <button type="button" id="btn-close-create" class="btn-line btn-sm">Tutup</button>
         </div>
 
         <form id="create-form" class="create-form">
+          <div class="field">
+            <label for="create-count">Jumlah Stok</label>
+            <select id="create-count">
+              <option value="1">1 artikel</option>
+              <option value="3">3 artikel (stok 3 hari)</option>
+              <option value="5">5 artikel (stok 5 hari)</option>
+              <option value="10">10 artikel (stok 10 hari)</option>
+            </select>
+          </div>
           <div class="field">
             <label for="create-kind">Rubrik</label>
             <select id="create-kind">
@@ -93,9 +102,9 @@
             <label for="create-category">Subkategori (opsional)</label>
             <input id="create-category" type="text" placeholder="Contoh: Hukum Tata Negara">
           </div>
-          <div class="field field-wide">
-            <label for="create-topic">Topik Khusus (opsional)</label>
-            <input id="create-topic" type="text" placeholder="Kosongkan agar AI memilih topik segar terbaru">
+          <div class="field">
+            <label for="create-topic">Topik Khusus (hanya jika 1 artikel)</label>
+            <input id="create-topic" type="text" placeholder="Kosongkan agar AI memilih topik segar">
           </div>
           <div class="create-actions">
             <button type="submit" id="btn-submit-create" class="btn-solid">Kirim ke Generator</button>
@@ -119,8 +128,8 @@
       <!-- Right Preview & Action Canvas -->
       <section id="draft-preview-wrap" class="preview-wrap" aria-live="polite">
         <div id="empty-preview" class="empty-state">
-          <h2>Tidak ada draf yang menunggu tinjauan</h2>
-          <p>Draf baru dibuat otomatis setiap pagi pukul 07.00 WIB, atau klik <strong>+ Buat Draf Baru</strong> di atas untuk membuat artikel kapan saja.</p>
+          <h2>Bank stok draf masih kosong</h2>
+          <p>Klik <strong>+ Buat Draf Baru</strong> di atas untuk membuat 1 sampai 10 stok artikel sekaligus kapan saja. Setiap draf akan dijadwalkan tayang otomatis 1 artikel per hari pukul 07.00 WIB.</p>
         </div>
 
         <article id="draft-detail" class="draft-detail" hidden>
@@ -161,6 +170,14 @@
 
           <!-- Action Dock -->
           <section class="action-dock" aria-label="Aksi Tinjauan">
+            <form id="schedule-form" class="schedule-form">
+              <label for="schedule-input">Atur Jadwal Terbit (WIB)</label>
+              <div class="schedule-row">
+                <input id="schedule-input" type="datetime-local" required>
+                <button type="submit" id="btn-reschedule" class="btn-line btn-sm">Simpan Jadwal</button>
+              </div>
+            </form>
+
             <div class="action-primary-row">
               <button type="button" id="btn-approve" class="btn-solid">Setujui &amp; Terbitkan Sekarang</button>
               <button type="button" id="btn-reject" class="btn-danger">Tolak &amp; Hapus Draf</button>

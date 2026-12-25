@@ -29,18 +29,32 @@
     showToast._t = setTimeout(() => { el.hidden = true; }, 5000);
   }
 
+  function draftSlot(draft) {
+    return draft.scheduledAt || draft.autoPublishAt || '';
+  }
+
   function formatCountdown(isoTarget) {
     if (!isoTarget) return '';
     const targetMs = Date.parse(isoTarget);
     if (Number.isNaN(targetMs)) return '';
     const nowMs = Date.now() + state.serverOffsetMs;
     const diffMs = targetMs - nowMs;
-    if (diffMs <= 0) return 'Siap auto-upload (jadwal berikutnya)';
+    if (diffMs <= 0) return 'Siap tayang (jadwal berikutnya)';
     const totalMin = Math.floor(diffMs / 60000);
-    const hours = Math.floor(totalMin / 60);
+    const days = Math.floor(totalMin / 1440);
+    const hours = Math.floor((totalMin % 1440) / 60);
     const mins = totalMin % 60;
-    if (hours > 0) return `Otomatis tayang dalam ${hours}j ${mins}m`;
-    return `Otomatis tayang dalam ${Math.max(1, mins)}m`;
+    if (days > 0) return `Tayang dalam ${days}h ${hours}j`;
+    if (hours > 0) return `Tayang dalam ${hours}j ${mins}m`;
+    return `Tayang dalam ${Math.max(1, mins)}m`;
+  }
+
+  function toWibInputValue(isoTs) {
+    if (!isoTs) return '';
+    const ms = Date.parse(isoTs);
+    if (Number.isNaN(ms)) return '';
+    const wibMs = ms + 7 * 60 * 60 * 1000;
+    return new Date(wibMs).toISOString().slice(0, 16);
   }
 
   function formatWibShort(isoTs) {
@@ -124,11 +138,12 @@
 
       btn.append(badge, title, meta);
 
-      if (draft.status === 'pending_review' && draft.autoPublishAt) {
+      const slotIso = draftSlot(draft);
+      if (draft.status === 'pending_review' && slotIso) {
         const timer = document.createElement('span');
         timer.className = 'draft-item-timer';
-        timer.dataset.target = draft.autoPublishAt;
-        timer.textContent = formatCountdown(draft.autoPublishAt);
+        timer.dataset.target = slotIso;
+        timer.textContent = `Jadwal: ${formatWibShort(slotIso)} (${formatCountdown(slotIso)})`;
         btn.appendChild(timer);
       }
 
@@ -172,6 +187,7 @@
     badge.className = `status-badge ${st.cls}`;
     badge.textContent = st.label;
 
+    const slotIso = draftSlot(draft);
     const auditStrip = $('audit-strip');
     auditStrip.innerHTML = '';
     appendAuditCell(auditStrip, 'Model Penulis', rep.modelUsed || '-');
@@ -179,9 +195,12 @@
     appendAuditCell(auditStrip, 'Jumlah Revisi', `${draft.revisionCount || 0} kali`);
     appendAuditCell(
       auditStrip,
-      'Auto-Upload',
-      draft.status === 'pending_review' ? formatWibShort(draft.autoPublishAt) : st.label,
+      'Jadwal Terbit',
+      draft.status === 'pending_review' ? formatWibShort(slotIso) : st.label,
     );
+
+    const scheduleInput = $('schedule-input');
+    if (scheduleInput) scheduleInput.value = toWibInputValue(slotIso);
 
     const banner = $('preview-banner');
     if (art.kind === 'fiksi') {
@@ -290,6 +309,8 @@
     $('btn-reject').disabled = isBusy;
     $('btn-revise').disabled = isBusy;
     $('revise-notes').disabled = isBusy;
+    if ($('schedule-input')) $('schedule-input').disabled = isBusy;
+    if ($('btn-reschedule')) $('btn-reschedule').disabled = isBusy;
   }
 
   async function loadDrafts(showFeedback = false) {
@@ -331,7 +352,8 @@
     if (!state.tickTimer) {
       state.tickTimer = setInterval(() => {
         document.querySelectorAll('.draft-item-timer[data-target]').forEach((el) => {
-          el.textContent = formatCountdown(el.dataset.target);
+          const t = el.dataset.target;
+          el.textContent = `Jadwal: ${formatWibShort(t)} (${formatCountdown(t)})`;
         });
       }, 30000);
     }
@@ -414,21 +436,51 @@
   $('create-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('btn-submit-create').disabled = true;
+    const count = Number($('create-count')?.value) || 1;
     const payload = {
       action: 'create',
+      count,
       kind: $('create-kind').value,
       model: $('create-model').value,
       category: $('create-category').value.trim(),
-      topic: $('create-topic').value.trim(),
+      topic: count === 1 ? $('create-topic').value.trim() : '',
     };
     const res = await apiFetch('/api/drafts', { method: 'POST', body: JSON.stringify(payload) });
     $('btn-submit-create').disabled = false;
     if (res.ok) {
       $('create-panel').hidden = true;
       $('create-topic').value = '';
-      showToast('Permintaan draf baru dikirim ke AI. Biasanya siap dalam 45 sampai 90 detik, klik Muat Ulang untuk mengecek.', 'ok');
+      showToast(
+        count > 1
+          ? `Permintaan ${count} stok draf dikirim ke AI. Setiap draf akan muncul bertahap dan otomatis terjadwal 1 artikel/hari pukul 07.00 WIB.`
+          : 'Permintaan draf baru dikirim ke AI. Biasanya siap dalam 45 sampai 90 detik, klik Muat Ulang untuk mengecek.',
+        'ok',
+      );
     } else {
       showToast(res.data?.error || 'Gagal memicu generator.', 'error');
+    }
+  });
+
+  $('schedule-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = state.selectedId;
+    const val = $('schedule-input').value;
+    if (!id || !val) return;
+    $('btn-reschedule').disabled = true;
+    const res = await apiFetch('/api/drafts', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'reschedule',
+        id,
+        scheduledAt: `${val}:00+07:00`,
+      }),
+    });
+    $('btn-reschedule').disabled = false;
+    if (res.ok) {
+      showToast(`Jadwal terbit diperbarui ke ${formatWibShort(res.data.scheduledAt)}.`, 'ok');
+      await loadDrafts(false);
+    } else {
+      showToast(res.data?.error || 'Gagal memperbarui jadwal terbit.', 'error');
     }
   });
 
