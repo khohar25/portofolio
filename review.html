@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Ruang Tinjau Draf</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('siteTheme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="review.css?v=1">
+  <script defer src="review.js?v=1"></script>
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section id="auth-gate" class="auth-gate" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <p class="eyebrow">Akses Privat</p>
+      <h1 id="auth-title">Ruang Tinjau Draf</h1>
+      <p class="auth-desc">Halaman ini disembunyikan dari mesin pencari. Masukkan API Key situs Anda untuk melihat antrean draf, meminta revisi AI, atau menyetujui publikasi.</p>
+
+      <form id="auth-form" class="auth-form">
+        <label for="api-key-input">API Key (<code>ARTICLE_API_KEY</code>)</label>
+        <div class="key-input-row">
+          <input id="api-key-input" type="password" autocomplete="off" placeholder="khr_live_..." required>
+          <button type="button" id="toggle-key-vis" class="btn-line btn-sm" aria-label="Tampilkan atau sembunyikan API Key">Lihat</button>
+        </div>
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" id="auth-submit" class="btn-solid">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Private Workspace -->
+  <div id="workspace" class="workspace" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand">Ruang Tinjau Draf</span>
+        <span class="badge-mono" id="queue-count">0 draf</span>
+        <span class="badge-private">Privat &middot; Noindex</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="btn-toggle-create" class="btn-solid btn-sm">+ Buat Draf Baru</button>
+        <button type="button" id="btn-refresh" class="btn-line btn-sm">Muat Ulang</button>
+        <button type="button" id="btn-theme" class="btn-line btn-sm icon-btn" aria-label="Ganti tema tampilan" title="Terang / Gelap">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5V4.3M10 15.7V17.5M17.5 10H15.7M4.3 10H2.5M15.3 4.7L14 6M6 14L4.7 15.3M15.3 15.3L14 14M6 6L4.7 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 12.4A6.5 6.5 0 0 1 7.6 4.2a6.5 6.5 0 1 0 8.2 8.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="btn-logout" class="btn-line btn-sm">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Create New Draft Panel -->
+    <section id="create-panel" class="create-panel" hidden aria-labelledby="create-heading">
+      <div class="create-inner">
+        <div class="create-head">
+          <div>
+            <h2 id="create-heading">Buat Draf Artikel Baru</h2>
+            <p class="muted-sm">Draf akan dibuat lewat Gemini (lantai model minimal Hydrogen, tanpa Flash), dicek sumber resminya, dan masuk ke antrean tinjau ini sebelum tayang.</p>
+          </div>
+          <button type="button" id="btn-close-create" class="btn-line btn-sm">Tutup</button>
+        </div>
+
+        <form id="create-form" class="create-form">
+          <div class="field">
+            <label for="create-kind">Rubrik</label>
+            <select id="create-kind">
+              <option value="auto">Otomatis (Rotasi Harian)</option>
+              <option value="nonfiksi">Nonfiksi</option>
+              <option value="fiksi">Fiksi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="create-model">Model Gemini</label>
+            <select id="create-model">
+              <option value="gemini-4-neon">gemini-4-neon (Utama)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (Tertinggi)</option>
+              <option value="gemini-helium">gemini-helium</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="create-category">Subkategori (opsional)</label>
+            <input id="create-category" type="text" placeholder="Contoh: Hukum Tata Negara">
+          </div>
+          <div class="field field-wide">
+            <label for="create-topic">Topik Khusus (opsional)</label>
+            <input id="create-topic" type="text" placeholder="Kosongkan agar AI memilih topik segar terbaru">
+          </div>
+          <div class="create-actions">
+            <button type="submit" id="btn-submit-create" class="btn-solid">Kirim ke Generator</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <main class="review-layout">
+      <!-- Left Queue Sidebar -->
+      <aside class="queue-sidebar" aria-label="Antrean Draf">
+        <div class="sidebar-head">
+          <h2>Antrean Tinjau</h2>
+          <span id="poll-indicator" class="poll-note" hidden>Memperbarui otomatis...</span>
+        </div>
+        <div id="draft-list" class="draft-list"></div>
+      </aside>
+
+      <!-- Right Preview & Action Canvas -->
+      <section id="draft-preview-wrap" class="preview-wrap" aria-live="polite">
+        <div id="empty-preview" class="empty-state">
+          <h2>Tidak ada draf yang menunggu tinjauan</h2>
+          <p>Draf baru dibuat otomatis setiap pagi pukul 07.00 WIB, atau klik <strong>+ Buat Draf Baru</strong> di atas untuk membuat artikel kapan saja.</p>
+        </div>
+
+        <article id="draft-detail" class="draft-detail" hidden>
+          <div class="preview-toolbar">
+            <div class="seg-group" role="tablist" aria-label="Bahasa pratinjau">
+              <button type="button" class="seg-btn is-active" data-preview-lang="id" role="tab" aria-selected="true">Bahasa Indonesia</button>
+              <button type="button" class="seg-btn" data-preview-lang="en" role="tab" aria-selected="false">English</button>
+            </div>
+            <span id="detail-status-badge" class="status-badge"></span>
+          </div>
+
+          <!-- Audit Metadata Strip -->
+          <dl id="audit-strip" class="audit-strip"></dl>
+
+          <!-- Full Article Preview -->
+          <div class="article-paper">
+            <div id="preview-banner" class="classification-banner"></div>
+            <p id="preview-category" class="preview-category"></p>
+            <h1 id="preview-title" class="preview-title"></h1>
+            <p id="preview-excerpt" class="preview-excerpt"></p>
+            <div id="preview-body" class="preview-body"></div>
+
+            <div id="preview-sources-wrap" class="preview-sources" hidden>
+              <h2>Sumber Terverifikasi (Live HTTP Check)</h2>
+              <ul id="preview-sources-list"></ul>
+            </div>
+
+            <div id="audit-notes-wrap" class="audit-notes" hidden>
+              <h2>Catatan Audit Fakta</h2>
+              <ul id="audit-notes-list"></ul>
+            </div>
+
+            <div id="revision-history-wrap" class="revision-history" hidden>
+              <h2>Riwayat Revisi</h2>
+              <ul id="revision-history-list"></ul>
+            </div>
+          </div>
+
+          <!-- Action Dock -->
+          <section class="action-dock" aria-label="Aksi Tinjauan">
+            <div class="action-primary-row">
+              <button type="button" id="btn-approve" class="btn-solid">Setujui &amp; Terbitkan Sekarang</button>
+              <button type="button" id="btn-reject" class="btn-danger">Tolak &amp; Hapus Draf</button>
+            </div>
+
+            <form id="revise-form" class="revise-form">
+              <label for="revise-notes">Kembalikan untuk Revisi AI</label>
+              <textarea id="revise-notes" rows="3" placeholder="Tulis arahan revisi, misalnya: perjelas dasar pasal di paragraf kedua, kurangi kalimat yang terlalu kaku, atau tambahkan konteks sejarah tahun 1999." required></textarea>
+              <div class="revise-bottom-row">
+                <select id="revise-model" aria-label="Model untuk revisi">
+                  <option value="gemini-4-neon">gemini-4-neon</option>
+                  <option value="gemini-4-carbon">gemini-4-carbon</option>
+                  <option value="gemini-helium">gemini-helium</option>
+                  <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                </select>
+                <button type="submit" id="btn-revise" class="btn-line">Kirim Revisi ke AI</button>
+              </div>
+            </form>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

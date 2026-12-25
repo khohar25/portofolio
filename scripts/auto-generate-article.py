@@ -493,6 +493,150 @@ def audit_nonfiksi_draft(
     return (sanitize_value(revised), audit_info)
 
 
+def build_revision_prompt(existing_article: dict, revision_notes: str, current_date: str) -> str:
+    article_json = json.dumps(existing_article, indent=2, ensure_ascii=False)
+    kind = existing_article.get('kind', 'nonfiksi')
+    if kind == 'nonfiksi':
+        grounding_rule = (
+            'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan, tanggal, dan nama tokoh yang terverifikasi '
+            'melalui pencarian Google Search dan sumber resmi. Jangan menambahkan URL palsu ke `sources`.'
+        )
+    else:
+        grounding_rule = 'Pertahankan sebagai karya fiksi sastra imajinatif berlatar Jawa/Sunda dan biarkan `sources` kosong ([]).'
+
+    return (
+        f'Anda adalah editor dan penulis utama untuk laman resmi khoharrohman.my.id. Tanggal: {current_date}.\n\n'
+        f'Berikut draf artikel saat ini yang diminta untuk direvisi oleh penulis:\n{article_json}\n\n'
+        f'CATATAN REVISI DARI PENULIS (WAJIB diikuti dengan tepat):\n"{revision_notes.strip()}"\n\n'
+        f'Aturan revisi wajib:\n'
+        f'1. Terapkan semua arahan revisi penulis secara menyeluruh sambil menjaga keselarasan dwibahasa (Bahasa Indonesia + Bahasa Inggris).\n'
+        f'2. {grounding_rule}\n'
+        f'3. Pertahankan nilai `slug`, `kind`, dan `category` yang sama.\n'
+        f'4. DILARANG memakai tanda em-dash atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n'
+        f'5. Hindari klise AI seperti "di era digital saat ini", "tidak bisa dipungkiri", "menarik untuk dicermati", "sebagai kesimpulan".\n\n'
+        'Keluarkan HANYA 1 objek JSON valid tanpa teks pengantar dan tanpa markdown fence tambahan, dengan skema persis sama seperti draf di atas.'
+    )
+
+
+def revise_article_with_report(
+    api_key: str,
+    model: str,
+    existing_article: dict,
+    revision_notes: str,
+    root: Path = ROOT,
+    current_date: date | None = None,
+    min_sources: int = DEFAULT_MIN_SOURCES,
+) -> tuple[dict, dict]:
+    if not api_key or not api_key.strip():
+        raise ValueError('GEMINI_API_KEY is required.')
+    if not revision_notes or not revision_notes.strip():
+        raise ValueError('Revision notes are required.')
+
+    model_chain = build_model_chain(model)
+    cur_date = current_date or today_wib_date()
+    date_str = cur_date.isoformat()
+
+    kind = str(existing_article.get('kind') or 'nonfiksi').strip().lower()
+    if kind not in ('nonfiksi', 'fiksi'):
+        raise ValueError("Existing draft 'kind' must be 'nonfiksi' or 'fiksi'.")
+    category = str(existing_article.get('category') or ('Cerita Fiksi' if kind == 'fiksi' else 'Hukum Tata Negara')).strip()
+    category_en = str(existing_article.get('categoryEn') or CATEGORY_TRANSLATIONS.get(category, '')).strip()
+    slug = str(existing_article.get('slug') or '').strip()
+    published_at = str(existing_article.get('publishedAt') or date_str).strip()
+
+    prompt = build_revision_prompt(existing_article, revision_notes, date_str)
+    stage1_resp, model_used = call_gemini_with_fallback(
+        api_key=api_key,
+        model_chain=model_chain,
+        prompt=prompt,
+        kind=kind,
+        temperature=0.35 if kind == 'nonfiksi' else 0.75,
+        require_grounding=(kind == 'nonfiksi'),
+    )
+    draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+
+    if kind == 'nonfiksi':
+        # Combine newly grounded chunks with existing verified sources, then re-verify live HTTP status
+        combined_chunks = extract_raw_grounded_chunks(stage1_resp)
+        for prev_src in (existing_article.get('sources') or []):
+            if isinstance(prev_src, dict) and prev_src.get('label') and prev_src.get('url'):
+                combined_chunks.append({'label': str(prev_src['label']), 'url': str(prev_src['url'])})
+        verified_sources = collect_verified_grounded_sources(combined_chunks, max_sources=6)
+        if len(verified_sources) < min_sources:
+            raise RuntimeError(
+                f'Strict grounding gate failed during revision: only {len(verified_sources)} live verified source(s) '
+                f'found (minimum required: {min_sources}).'
+            )
+
+        revised_article, audit_info = audit_nonfiksi_draft(
+            api_key=api_key,
+            model_used=model_used,
+            model_chain=model_chain,
+            draft_payload=draft_raw,
+            verified_sources=verified_sources,
+            current_date=date_str,
+        )
+        article_raw = revised_article
+        final_sources = verified_sources
+    else:
+        article_raw = draft_raw
+        final_sources = []
+        audit_info = {
+            'auditModelUsed': None,
+            'confidence': 'fiction',
+            'corrections': [],
+            'warnings': [],
+        }
+
+    pub_mod = load_module('publish_from_payload', root / 'scripts' / 'publish-from-payload.py')
+    raw_title = str(article_raw.get('title') or existing_article.get('title') or '').strip()
+    if not raw_title:
+        raise ValueError('Revised article is missing title.')
+
+    fixed_slug = pub_mod.validate_slug(slug or article_raw.get('slug'), raw_title)
+    payload: dict = {
+        'slug': fixed_slug,
+        'kind': kind,
+        'category': category,
+        'title': raw_title,
+        'excerpt': str(article_raw.get('excerpt') or '').strip(),
+        'publishedAt': published_at,
+        'paragraphs': article_raw.get('paragraphs'),
+        'upsert': True,
+    }
+    if category_en:
+        payload['categoryEn'] = category_en
+    if str(article_raw.get('titleEn') or '').strip():
+        payload['titleEn'] = str(article_raw['titleEn']).strip()
+    if str(article_raw.get('excerptEn') or '').strip():
+        payload['excerptEn'] = str(article_raw['excerptEn']).strip()
+    if final_sources:
+        payload['sources'] = final_sources
+
+    entry, _, _ = pub_mod.prepare_entry(payload, existing_item=existing_article)
+    # Remove updatedAt on unpublished drafts if equal to publishedAt
+    if entry.get('updatedAt') == entry.get('publishedAt'):
+        entry.pop('updatedAt', None)
+    clean_entry = sanitize_value(entry)
+
+    report = sanitize_value({
+        'slug': clean_entry['slug'],
+        'kind': clean_entry['kind'],
+        'category': clean_entry['category'],
+        'title': clean_entry['title'],
+        'titleEn': clean_entry.get('titleEn', ''),
+        'excerpt': clean_entry['excerpt'],
+        'modelUsed': model_used,
+        'auditModelUsed': audit_info['auditModelUsed'],
+        'confidence': audit_info['confidence'],
+        'verifiedSources': final_sources,
+        'corrections': audit_info['corrections'],
+        'warnings': audit_info['warnings'],
+        'revisionNotesApplied': revision_notes.strip(),
+    })
+    return (clean_entry, report)
+
+
 def generate_article_with_report(
     api_key: str,
     model: str = DEFAULT_MODEL,
@@ -665,6 +809,9 @@ def main() -> int:
     parser.add_argument('--model', default=os.environ.get('GEMINI_MODEL') or DEFAULT_MODEL)
     parser.add_argument('--min-sources', type=int, default=DEFAULT_MIN_SOURCES)
     parser.add_argument('--report-file', type=Path, default=None, help='Write JSON audit report to this path')
+    parser.add_argument('--output-json', type=Path, default=None, help='Write {article, report} JSON to this path without updating berita.json')
+    parser.add_argument('--revise-from', type=Path, default=None, help='Path to existing article JSON to revise')
+    parser.add_argument('--revision-notes', default=os.environ.get('INPUT_REVISION_NOTES') or '', help='Revision notes when using --revise-from')
     parser.add_argument('--dry-run', action='store_true', help='Validate and print generated JSON without saving or publishing')
     parser.add_argument('--via-api', action='store_true', help='Send generated article to POST /api/publish instead of writing locally')
     args = parser.parse_args()
@@ -674,19 +821,40 @@ def main() -> int:
         if not api_key:
             raise ValueError('GEMINI_API_KEY environment variable is not set.')
 
-        entry, report = generate_article_with_report(
-            api_key=api_key,
-            model=args.model,
-            kind_arg=args.kind,
-            category_arg=args.category,
-            topic=args.topic,
-            root=ROOT,
-            min_sources=args.min_sources,
-        )
+        if args.revise_from is not None:
+            existing_data = json.loads(args.revise_from.read_text(encoding='utf-8'))
+            existing_article = existing_data.get('article') if isinstance(existing_data, dict) and 'article' in existing_data else existing_data
+            entry, report = revise_article_with_report(
+                api_key=api_key,
+                model=args.model,
+                existing_article=existing_article,
+                revision_notes=args.revision_notes,
+                root=ROOT,
+                min_sources=args.min_sources,
+            )
+        else:
+            entry, report = generate_article_with_report(
+                api_key=api_key,
+                model=args.model,
+                kind_arg=args.kind,
+                category_arg=args.category,
+                topic=args.topic,
+                root=ROOT,
+                min_sources=args.min_sources,
+            )
 
         if args.report_file:
             args.report_file.parent.mkdir(parents=True, exist_ok=True)
             args.report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+        if args.output_json:
+            args.output_json.parent.mkdir(parents=True, exist_ok=True)
+            args.output_json.write_text(
+                json.dumps({'article': entry, 'report': report}, indent=2, ensure_ascii=False) + '\n',
+                encoding='utf-8',
+            )
+            print(f"Wrote draft '{entry['slug']}' ({report['modelUsed']}, confidence={report['confidence']}) -> {args.output_json}")
+            return 0
 
         if args.dry_run:
             print(json.dumps({'article': entry, 'report': report}, indent=2, ensure_ascii=False))

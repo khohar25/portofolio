@@ -1,0 +1,311 @@
+import crypto from 'node:crypto';
+
+const SITE_URL = 'https://khoharrohman.my.id';
+const QUEUE_BRANCH = 'draft-queue';
+const QUEUE_PATH = 'drafts/queue.json';
+const ALLOWED_MODELS = new Set([
+  'gemini-4-neon',
+  'gemini-4-carbon',
+  'gemini-helium',
+  'gemini-4-hydrogen',
+]);
+
+function corsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': process.env.CORS_ORIGIN || SITE_URL,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-API-Key, Authorization',
+  };
+}
+
+function json(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      ...corsHeaders(),
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+function sha256(value) {
+  return crypto.createHash('sha256').update(String(value), 'utf8').digest();
+}
+
+function extractApiKey(request) {
+  const headerKey = request.headers.get('x-api-key');
+  if (headerKey && headerKey.trim()) return headerKey.trim();
+  const authHeader = request.headers.get('authorization');
+  if (authHeader) {
+    const match = /^Bearer\s+(.+)$/i.exec(authHeader.trim());
+    if (match && match[1].trim()) return match[1].trim();
+  }
+  return '';
+}
+
+function verifyApiKey(request, expectedKey) {
+  const providedKey = extractApiKey(request);
+  if (!providedKey || !expectedKey) return false;
+  return crypto.timingSafeEqual(sha256(providedKey), sha256(expectedKey));
+}
+
+function nowWibIso() {
+  const wibMs = Date.now() + 7 * 60 * 60 * 1000;
+  return new Date(wibMs).toISOString().replace(/\.\d{3}Z$/, '+07:00');
+}
+
+function ghHeaders(token) {
+  return {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'khoharrohman-draft-api',
+  };
+}
+
+async function loadDraftQueue({ owner, repo, token }) {
+  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${QUEUE_PATH}?ref=${encodeURIComponent(QUEUE_BRANCH)}`;
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: ghHeaders(token),
+    cache: 'no-store',
+  });
+  if (res.status === 404) {
+    return {
+      exists: false,
+      sha: null,
+      data: { updatedAt: null, drafts: [] },
+    };
+  }
+  if (!res.ok) {
+    console.error('loadDraftQueue failed:', res.status);
+    throw new Error(`GitHub queue read failed (${res.status}).`);
+  }
+  const meta = await res.json();
+  const decoded = Buffer.from(String(meta.content || '').replace(/\s+/g, ''), 'base64').toString('utf8');
+  const data = decoded.trim() ? JSON.parse(decoded) : { updatedAt: null, drafts: [] };
+  if (!Array.isArray(data.drafts)) data.drafts = [];
+  return {
+    exists: true,
+    sha: meta.sha || null,
+    data,
+  };
+}
+
+async function saveDraftQueue({ owner, repo, token, sha, data, message }) {
+  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${QUEUE_PATH}`;
+  const encoded = Buffer.from(`${JSON.stringify(data, null, 2)}\n`, 'utf8').toString('base64');
+  const body = {
+    message,
+    content: encoded,
+    branch: QUEUE_BRANCH,
+    ...(sha ? { sha } : {}),
+  };
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    console.error('saveDraftQueue failed:', res.status);
+    throw new Error(`GitHub queue write failed (${res.status}).`);
+  }
+  return res.json();
+}
+
+async function dispatchWorkflow({ owner, repo, token, eventType, clientPayload }) {
+  const url = `https://api.github.com/repos/${owner}/${repo}/dispatches`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      event_type: eventType,
+      client_payload: clientPayload,
+    }),
+  });
+  if (!res.ok) {
+    console.error('dispatchWorkflow failed:', eventType, res.status);
+    throw new Error(`GitHub dispatch '${eventType}' failed (${res.status}).`);
+  }
+}
+
+export async function OPTIONS() {
+  return new Response(null, { status: 204, headers: corsHeaders() });
+}
+
+function checkAuthAndConfig(request) {
+  const apiKey = process.env.ARTICLE_API_KEY;
+  const githubToken = process.env.GITHUB_TOKEN;
+  if (!apiKey || !githubToken) {
+    console.error('Missing ARTICLE_API_KEY or GITHUB_TOKEN for /api/drafts.');
+    return {
+      error: json(
+        { ok: false, error: 'Server environment variables (ARTICLE_API_KEY / GITHUB_TOKEN) are not configured.' },
+        503,
+      ),
+    };
+  }
+  if (!verifyApiKey(request, apiKey)) {
+    return {
+      error: json({ ok: false, error: 'Unauthorized: invalid or missing API key.' }, 401),
+    };
+  }
+  return {
+    owner: process.env.GITHUB_OWNER || 'khohar25',
+    repo: process.env.GITHUB_REPO || 'portofolio',
+    token: githubToken,
+  };
+}
+
+export async function GET(request) {
+  const ctx = checkAuthAndConfig(request);
+  if (ctx.error) return ctx.error;
+
+  try {
+    const queue = await loadDraftQueue(ctx);
+    return json({
+      ok: true,
+      serverTime: new Date().toISOString(),
+      updatedAt: queue.data.updatedAt || null,
+      total: queue.data.drafts.length,
+      drafts: queue.data.drafts,
+    });
+  } catch (err) {
+    console.error('GET /api/drafts error:', err);
+    return json({ ok: false, error: err.message || 'Failed to load draft queue.' }, 502);
+  }
+}
+
+export async function POST(request) {
+  const ctx = checkAuthAndConfig(request);
+  if (ctx.error) return ctx.error;
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: 'Invalid JSON body.' }, 400);
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return json({ ok: false, error: 'Payload must be a JSON object.' }, 400);
+  }
+
+  const action = String(body.action || '').trim().toLowerCase();
+
+  try {
+    if (action === 'create') {
+      const model = String(body.model || 'gemini-4-neon').trim().toLowerCase();
+      if (!ALLOWED_MODELS.has(model)) {
+        return json(
+          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen.` },
+          400,
+        );
+      }
+      const kind = String(body.kind || 'auto').trim().toLowerCase();
+      if (!['auto', 'nonfiksi', 'fiksi'].includes(kind)) {
+        return json({ ok: false, error: "Field 'kind' must be 'auto', 'nonfiksi', or 'fiksi'." }, 400);
+      }
+      const category = typeof body.category === 'string' ? body.category.trim() : '';
+      const topic = typeof body.topic === 'string' ? body.topic.trim() : '';
+
+      await dispatchWorkflow({
+        ...ctx,
+        eventType: 'generate_draft',
+        clientPayload: { kind, category, topic, model },
+      });
+
+      return json({ ok: true, action: 'create', queued: true, model }, 202);
+    }
+
+    const id = typeof body.id === 'string' ? body.id.trim() : '';
+    if (!id) {
+      return json({ ok: false, error: "Field 'id' is required." }, 400);
+    }
+
+    const queue = await loadDraftQueue(ctx);
+    const idx = queue.data.drafts.findIndex((d) => d.id === id);
+    if (idx === -1) {
+      return json({ ok: false, error: `Draft '${id}' not found.` }, 404);
+    }
+    const draft = queue.data.drafts[idx];
+    const nowIso = nowWibIso();
+
+    if (action === 'approve') {
+      draft.status = 'publishing';
+      draft.updatedAt = nowIso;
+      queue.data.updatedAt = nowIso;
+      await saveDraftQueue({
+        ...ctx,
+        sha: queue.sha,
+        data: queue.data,
+        message: `draft-queue: mark ${id} publishing`,
+      });
+      await dispatchWorkflow({
+        ...ctx,
+        eventType: 'approve_draft',
+        clientPayload: { id },
+      });
+      return json(
+        {
+          ok: true,
+          action: 'approve',
+          id,
+          status: 'publishing',
+          articleUrl: `${SITE_URL}/artikel/${draft.article?.slug || id}.html`,
+        },
+        202,
+      );
+    }
+
+    if (action === 'revise') {
+      const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
+      if (!notes) {
+        return json({ ok: false, error: "Field 'notes' is required for revision." }, 400);
+      }
+      const model = String(body.model || 'gemini-4-neon').trim().toLowerCase();
+      if (!ALLOWED_MODELS.has(model)) {
+        return json(
+          { ok: false, error: `Model '${model}' is not allowed. Choose: gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen.` },
+          400,
+        );
+      }
+      draft.status = 'revising';
+      draft.lastRevisionNotes = notes;
+      draft.updatedAt = nowIso;
+      queue.data.updatedAt = nowIso;
+      await saveDraftQueue({
+        ...ctx,
+        sha: queue.sha,
+        data: queue.data,
+        message: `draft-queue: mark ${id} revising`,
+      });
+      await dispatchWorkflow({
+        ...ctx,
+        eventType: 'revise_draft',
+        clientPayload: { id, notes, model },
+      });
+      return json({ ok: true, action: 'revise', id, status: 'revising', model }, 202);
+    }
+
+    if (action === 'reject') {
+      queue.data.drafts = queue.data.drafts.filter((d) => d.id !== id);
+      queue.data.updatedAt = nowIso;
+      await saveDraftQueue({
+        ...ctx,
+        sha: queue.sha,
+        data: queue.data,
+        message: `draft-queue: reject and remove ${id}`,
+      });
+      return json({ ok: true, action: 'reject', id, removed: true }, 200);
+    }
+
+    return json(
+      { ok: false, error: "Unsupported 'action'. Allowed: create, approve, revise, reject." },
+      400,
+    );
+  } catch (err) {
+    console.error('POST /api/drafts error:', action, err);
+    return json({ ok: false, error: err.message || 'Draft operation failed.' }, 502);
+  }
+}

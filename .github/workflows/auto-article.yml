@@ -1,8 +1,7 @@
-name: Auto Generate & Publish Article
+name: Article Draft Queue & Auto Publish
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: publish-article
@@ -11,10 +10,24 @@ concurrency:
 on:
   schedule:
     - cron: '0 0 * * *'
+    - cron: '15 * * * *'
+  repository_dispatch:
+    types:
+      - generate_draft
+      - revise_draft
+      - approve_draft
   workflow_dispatch:
     inputs:
+      action:
+        description: "Aksi yang dijalankan"
+        type: choice
+        options:
+          - generate_draft
+          - publish_due
+        required: true
+        default: generate_draft
       model:
-        description: "Model utama (auto-fallback maksimal turun sampai gemini-4-hydrogen, tidak pernah pakai Flash)"
+        description: "Model utama (auto-fallback maksimal sampai gemini-4-hydrogen, tidak pernah Flash)"
         type: choice
         options:
           - gemini-4-neon
@@ -40,20 +53,40 @@ on:
         description: "Opsional: topik khusus yang ingin ditulis"
         type: string
         required: false
-      publish_mode:
-        description: "direct_main = langsung tayang otomatis ke main (default); draft_pr = buat Pull Request draf dulu"
-        type: choice
-        options:
-          - direct_main
-          - draft_pr
-        required: true
-        default: direct_main
+      delay_hours:
+        description: "Jam tunggu sebelum auto-upload bila tidak ada revisi"
+        type: string
+        required: false
+        default: "4"
 
 jobs:
-  generate-and-publish:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Determine workflow mode
+        id: cfg
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_EXPR: ${{ github.event.schedule }}
+          DISPATCH_ACTION: ${{ github.event.action }}
+          INPUT_ACTION: ${{ inputs.action }}
+          DELAY_INPUT: ${{ inputs.delay_hours }}
+        run: |
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            MODE="$DISPATCH_ACTION"
+          elif [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_EXPR" = "0 0 * * *" ]; then
+            MODE="generate_draft"
+          elif [ "$EVENT_NAME" = "schedule" ]; then
+            MODE="publish_due"
+          else
+            MODE="${INPUT_ACTION:-generate_draft}"
+          fi
+          DELAY="${DELAY_INPUT:-4}"
+          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
+          echo "delay_hours=${DELAY}" >> "$GITHUB_OUTPUT"
+          echo "Selected mode: ${MODE} (delay_hours=${DELAY})"
+
+      - name: Checkout main repository
         uses: actions/checkout@v4
         with:
           ref: main
@@ -64,123 +97,126 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Check GEMINI_API_KEY secret
+      - name: Prepare isolated draft-queue branch checkout
+        run: |
+          rm -rf /tmp/dq
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin draft-queue >/dev/null 2>&1; then
+            git fetch origin draft-queue:refs/remotes/origin/draft-queue
+            git worktree add -B draft-queue /tmp/dq origin/draft-queue
+          else
+            git worktree add --detach /tmp/dq
+            cd /tmp/dq
+            git checkout --orphan draft-queue
+            git rm -rf . >/dev/null 2>&1 || true
+            mkdir -p drafts
+            printf '{\n  "updatedAt": null,\n  "drafts": []\n}\n' > drafts/queue.json
+            git add drafts/queue.json
+            git commit -m "chore: initialize isolated draft-queue branch"
+            git push origin draft-queue
+          fi
+
+      - name: Generate new draft into draft-queue
+        if: steps.cfg.outputs.mode == 'generate_draft'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ github.event.client_payload.model || inputs.model || vars.GEMINI_MODEL || 'gemini-4-neon' }}
+          INPUT_KIND: ${{ github.event.client_payload.kind || inputs.kind || 'auto' }}
+          INPUT_CATEGORY: ${{ github.event.client_payload.category || inputs.category || '' }}
+          INPUT_TOPIC: ${{ github.event.client_payload.topic || inputs.topic || '' }}
+          DELAY_HOURS: ${{ steps.cfg.outputs.delay_hours }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "ERROR: Secret GEMINI_API_KEY belum diisi."
-            echo "Tambahkan di GitHub > Settings > Secrets and variables > Actions > New repository secret."
             exit 1
           fi
+          python scripts/auto-generate-article.py --output-json /tmp/new-draft.json
+          DRAFT_ID=$(python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json add --draft-json /tmp/new-draft.json --delay-hours "$DELAY_HOURS")
+          cd /tmp/dq
+          git add drafts/queue.json
+          git commit -m "draft-queue: add ${DRAFT_ID}"
+          git push origin draft-queue
+          echo "### Draf baru siap ditinjau" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ID Draf: \`${DRAFT_ID}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Buka web review privat: https://khoharrohman.my.id/review.html" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Generate, ground-verify, and audit article
+      - name: Revise existing draft and return to draft-queue
+        if: steps.cfg.outputs.mode == 'revise_draft'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || 'gemini-4-neon' }}
-          INPUT_KIND: ${{ inputs.kind || 'auto' }}
-          INPUT_CATEGORY: ${{ inputs.category || '' }}
-          INPUT_TOPIC: ${{ inputs.topic || '' }}
-        run: python scripts/auto-generate-article.py --report-file /tmp/article-report.json
-
-      - name: Prepare PR summary metadata
-        id: meta
+          GEMINI_MODEL: ${{ github.event.client_payload.model || vars.GEMINI_MODEL || 'gemini-4-neon' }}
+          DRAFT_ID: ${{ github.event.client_payload.id }}
+          INPUT_REVISION_NOTES: ${{ github.event.client_payload.notes }}
+          DELAY_HOURS: ${{ steps.cfg.outputs.delay_hours }}
         run: |
-          python - <<'PY'
-          import json, os, pathlib
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "ERROR: Secret GEMINI_API_KEY belum diisi."
+            exit 1
+          fi
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/old-draft.json
+          python scripts/auto-generate-article.py --revise-from /tmp/old-draft.json --output-json /tmp/revised-draft.json
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json update-revision --id "$DRAFT_ID" --draft-json /tmp/revised-draft.json --notes "$INPUT_REVISION_NOTES" --delay-hours "$DELAY_HOURS"
+          cd /tmp/dq
+          git add drafts/queue.json
+          git commit -m "draft-queue: revise ${DRAFT_ID}"
+          git push origin draft-queue
+          echo "### Draf berhasil direvisi AI" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ID Draf: \`${DRAFT_ID}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Buka web review privat: https://khoharrohman.my.id/review.html" >> "$GITHUB_STEP_SUMMARY"
 
-          report = json.loads(pathlib.Path("/tmp/article-report.json").read_text(encoding="utf-8"))
-          slug = report["slug"]
-          title = report["title"].replace("\n", " ").strip()
-          kind = report["kind"]
-          category = report["category"]
-          model_used = report.get("modelUsed") or "-"
-          audit_model = report.get("auditModelUsed") or "tidak diperlukan (fiksi)"
-          confidence = report.get("confidence") or "-"
-          excerpt = report.get("excerpt") or ""
-          sources = report.get("verifiedSources") or []
-          corrections = report.get("corrections") or []
-          warnings = report.get("warnings") or []
-
-          lines = [
-              f"## Draf Artikel Baru: {title}",
-              "",
-              f"- **Kategori:** `{kind}` / {category}",
-              f"- **Slug:** `{slug}`",
-              f"- **Model Penulis:** `{model_used}`",
-              f"- **Model Audit Fakta:** `{audit_model}`",
-              f"- **Tingkat Keyakinan Audit:** `{confidence}`",
-              f"- **Calon URL Live:** `https://khoharrohman.my.id/artikel/{slug}.html`",
-              "",
-              "### Ringkasan",
-              excerpt,
-              "",
-          ]
-
-          if sources:
-              lines.append("### Sumber Terverifikasi (Live HTTP Check)")
-              for s in sources:
-                  lines.append(f"- [{s['label']}]({s['url']})")
-              lines.append("")
-
-          if corrections:
-              lines.append("### Koreksi dari Tahap Fact-Check")
-              for c in corrections:
-                  lines.append(f"- {c}")
-              lines.append("")
-
-          if warnings:
-              lines.append("### Catatan untuk Dicek Manual")
-              for w in warnings:
-                  lines.append(f"- {w}")
-              lines.append("")
-
-          lines.extend([
-              "### Checklist Sebelum Tayang",
-              "- [ ] Judul, isi, dan nada tulisan sudah sesuai gaya khoharrohman.my.id",
-              "- [ ] Nomor regulasi/putusan/tanggal dan link sumber di atas sudah benar (untuk Nonfiksi)",
-              "- [ ] Klik **Merge pull request** untuk menayangkan otomatis via Vercel",
-          ])
-
-          pathlib.Path("/tmp/pr-body.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as gh_out:
-              gh_out.write(f"slug={slug}\n")
-              gh_out.write(f"title={title}\n")
-          PY
-
-      - name: Publish draft Pull Request or direct commit
+      - name: Approve and publish single draft to main
+        if: steps.cfg.outputs.mode == 'approve_draft'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PUBLISH_MODE: ${{ inputs.publish_mode || 'direct_main' }}
-          ARTICLE_SLUG: ${{ steps.meta.outputs.slug }}
-          ARTICLE_TITLE: ${{ steps.meta.outputs.title }}
+          DRAFT_ID: ${{ github.event.client_payload.id }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit."
-            exit 0
-          fi
-
-          if [ "$PUBLISH_MODE" = "direct_main" ]; then
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json get --id "$DRAFT_ID" --out /tmp/approved.json
+          python scripts/publish-from-payload.py --payload-file /tmp/approved.json
+          if [ -n "$(git status --porcelain)" ]; then
             git add berita.json artikel/ index.html sitemap.xml
-            git commit -m "content: auto-publish daily article"
+            git commit -m "content: publish reviewed article ${DRAFT_ID}"
             git push origin HEAD:main
-            cat /tmp/pr-body.md >> "$GITHUB_STEP_SUMMARY"
-            echo "Published directly to main."
-            exit 0
           fi
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json remove --id "$DRAFT_ID"
+          cd /tmp/dq
+          git add drafts/queue.json
+          git commit -m "draft-queue: remove published ${DRAFT_ID}"
+          git push origin draft-queue
+          echo "### Artikel diterbitkan ke main" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Live URL: https://khoharrohman.my.id/artikel/${DRAFT_ID}.html" >> "$GITHUB_STEP_SUMMARY"
 
-          BRANCH="draft/article-${ARTICLE_SLUG}"
-          git checkout -B "$BRANCH"
-          git add berita.json artikel/ index.html sitemap.xml
-          git commit -m "draft: ${ARTICLE_TITLE}"
-          git push --force-with-lease origin "$BRANCH"
+      - name: Auto-publish due drafts (no revision within review window)
+        if: steps.cfg.outputs.mode == 'publish_due'
+        run: |
+          python scripts/draft-queue.py --queue-file /tmp/dq/drafts/queue.json due --out /tmp/due-drafts.json
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
 
-          if ! gh pr create --base main --head "$BRANCH" --title "Draf Artikel: ${ARTICLE_TITLE}" --body-file /tmp/pr-body.md; then
-            echo "Branch ${BRANCH} berhasil di-push, tetapi pembuatan PR otomatis gagal (aktifkan izin 'Allow GitHub Actions to create and approve pull requests' di Settings > Actions > General)."
-            echo "Buka link ini untuk membuat PR dengan 1 klik:"
-            echo "https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+          due = json.loads(pathlib.Path("/tmp/due-drafts.json").read_text(encoding="utf-8"))
+          if not due:
+              print("No drafts due for auto-publish.")
+              raise SystemExit(0)
+
+          for draft in due:
+              draft_id = draft["id"]
+              item_path = pathlib.Path("/tmp/due-item.json")
+              item_path.write_text(json.dumps(draft["article"], ensure_ascii=False), encoding="utf-8")
+              rc = subprocess.call([sys.executable, "scripts/publish-from-payload.py", "--payload-file", str(item_path)])
+              if rc != 0:
+                  raise SystemExit(rc)
+              rc2 = subprocess.call([sys.executable, "scripts/draft-queue.py", "--queue-file", "/tmp/dq/drafts/queue.json", "remove", "--id", draft_id])
+              if rc2 != 0:
+                  raise SystemExit(rc2)
+              print(f"Auto-published due draft: {draft_id}")
+          PY
+          if [ -n "$(git status --porcelain)" ]; then
+            git add berita.json artikel/ index.html sitemap.xml
+            git commit -m "content: auto-publish reviewed queue"
+            git push origin HEAD:main
+            cd /tmp/dq
+            git add drafts/queue.json
+            git commit -m "draft-queue: clear auto-published drafts"
+            git push origin draft-queue
+          else
+            echo "Nothing due to publish."
           fi
