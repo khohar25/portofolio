@@ -1,4 +1,122 @@
 {
-  "updatedAt": null,
-  "drafts": []
+  "updatedAt": "2026-12-25T21:42:08+07:00",
+  "drafts": [
+    {
+      "id": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
+      "status": "pending_review",
+      "createdAt": "2026-12-25T21:42:08+07:00",
+      "updatedAt": "2026-12-25T21:42:08+07:00",
+      "scheduledAt": "2026-12-26T07:00:00+07:00",
+      "autoPublishAt": "2026-12-26T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Jejak Kerajaan Sunda: Dari Warisan Tarumanagara hingga Runtuhnya Ibu Kota pada 1579",
+        "publishedAt": "2026-12-25",
+        "excerpt": "Menelusuri lintasan sejarah Kerajaan Sunda antara tahun 932 dan 1579 Masehi, mulai dari akar kerajaan di Tatar Pasundan, penyatuan Sunda dan Galuh, kesaksian Tome Pires, hingga penaklukan ibu kota oleh Maulana Yusuf.",
+        "categoryEn": "Javanese Cultural History",
+        "titleEn": "The Legacy of the Sunda Kingdom: From Tarumanagara's Heritage to the Fall of the Capital in 1579",
+        "excerptEn": "Tracing the historical arc of the Sunda Kingdom between 932 and 1579 CE, from its roots in Tatar Pasundan and the union of Sunda and Galuh to Tome Pires' account and the conquest of its capital by Maulana Yusuf.",
+        "sources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan Sunda",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan_Sunda"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan Sunda Galuh",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan_Sunda_Galuh"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan-kerajaan di Tanah Sunda",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan-kerajaan_di_Tanah_Sunda"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Kerajaan Sunda, atau Karajaan Sunda dalam bahasa Sunda, adalah kerajaan bercorak Hindu yang pernah berdiri antara tahun 932 dan 1579 Masehi di bagian barat Pulau Jawa. Wilayahnya mencakup daerah yang kini menjadi bagian dari Provinsi Banten, DKI Jakarta, Jawa Barat, sebagian wilayah barat Provinsi Jawa Tengah, serta sebagian wilayah selatan Pulau Sumatra. Kehadirannya menjadi salah satu babak penting dalam rangkaian kerajaan di Tatar Pasundan pada masa sebelum berdirinya Republik Indonesia pada tahun 1945.",
+            "textEn": "The Sunda Kingdom, known as Karajaan Sunda in Sundanese, was a Hindu kingdom that existed between 932 and 1579 CE in the western part of Java. Its territory spanned areas that today form part of Banten Province, DKI Jakarta, West Java, the western portion of Central Java, and parts of southern Sumatra. Its presence marked one of the central chapters in the sequence of kingdoms in Tatar Pasundan prior to the founding of the Republic of Indonesia in 1945."
+          },
+          {
+            "type": "heading",
+            "text": "Akar Sejarah Tatar Pasundan dan Penyatuan Sunda-Galuh",
+            "textEn": "Historical Roots in Tatar Pasundan and the Sunda-Galuh Union"
+          },
+          {
+            "type": "paragraph",
+            "text": "Untuk memahami kemunculan Kerajaan Sunda, konteks sejarah Tatar Pasundan perlu dibaca sejak era kerajaan yang lebih awal. Menurut naskah \"Pustaka Rayja-rayja I Bhumi Nusantara\", kerajaan yang disebut Salakanagara (berarti \"negara perak\") didirikan pada tahun 52 Saka atau 130/131 Masehi. Lokasinya dipercaya berada di Teluk Lada, Kota Pandeglang, daerah yang dikenal akan hasil logamnya; dalam bahasa Sunda, Pandeglang berasal dari singkatan \"panday\" dan \"geulang\" yang berarti pembuat gelang. Sejarawan Sunda Dr. Edi S. Ekajati memperkirakan letak ibu kota kerajaan tersebut berada di wilayah yang kini menjadi Kota Merak, sebab \"merak\" dalam bahasa Sunda bermakna \"membuat perak\". Sesudah itu hadir Kerajaan Tarumanagara yang bercorak Hindu dan Buddha, dengan ibu kota di Chandrabhaga atau Bekasi serta Sundapura.",
+            "textEn": "Understanding the emergence of the Sunda Kingdom requires reading Tatar Pasundan's history from its earlier polities. According to the manuscript \"Pustaka Rayja-rayja I Bhumi Nusantara\", Salakanagara (meaning \"silver country\") was founded in 52 Saka, or 130/131 CE. Its location is believed to have been at Teluk Lada in Pandeglang, an area known for its metalwork; in Sundanese, Pandeglang is a contraction of \"panday\" and \"geulang\", meaning bracelet maker. Sundanese historian Dr. Edi S. Ekajati estimated that its capital lay in what is now the city of Merak, as \"merak\" in Sundanese means \"to make silver\". Thereafter came Tarumanagara, a Hindu and Buddhist kingdom with capitals at Chandrabhaga, or Bekasi, and Sundapura."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kerajaan Sunda tercatat sebagai penerus Tarumanagara. Dalam berbagai sumber sejarah, entitas ini juga disebut Kerajaan Sunda Galuh atau Kerajaan Pasundan, yaitu penyatuan dua kerajaan besar pecahan Tarumanagara yang saling terkait erat: Kerajaan Pajajaran dan Kerajaan Galuh atau Kandiawan. Kerajaan Galuh dipimpin Raja Sri Wrentikandayun, cucu raja Medangkamulan saat berpusat di Kediri, yang diutus kakeknya untuk memimpin wilayah Pasundan. Berdasarkan prasasti dan naskah kuno, ibu kota Kerajaan Sunda berada di wilayah yang kini menjadi Kota Bogor, sedangkan ibu kota Kerajaan Galuh terletak di Kawali, Kabupaten Ciamis. Secara keseluruhan, catatan mengenai kerajaan-kerajaan Tanah Sunda menyebut ibu kota Kerajaan Sunda berada di Pakuan Pajajaran, Saunggalah, dan Kawali, dan banyak peninggalan sejarah menyebut perpaduan keduanya cukup dengan nama Kerajaan Sunda. Sekitar abad ke-14, kerajaan ini diketahui telah beribu kota di Kawali.",
+            "textEn": "The Sunda Kingdom is recorded as the successor to Tarumanagara. Across historical sources, it is also referred to as the Sunda Galuh Kingdom or Pasundan Kingdom, representing the union of two closely linked realms that split from Tarumanagara: Pajajaran and Galuh, also called Kandiawan. Galuh was led by King Sri Wrentikandayun, the grandson of the king of Medangkamulan when it was centered in Kediri, dispatched by his grandfather to govern the Pasundan region. Based on inscriptions and ancient manuscripts, the capital of Sunda lay in what is now the city of Bogor, while the capital of Galuh was Kawali in Ciamis Regency. Over time, historical accounts of the kingdoms in the Sunda lands list Pakuan Pajajaran, Saunggalah, and Kawali as capitals of the Sunda Kingdom, and many sources refer to the combined polity simply as the Sunda Kingdom. By around the 14th century, the kingdom was recorded as having its capital in Kawali."
+          },
+          {
+            "type": "heading",
+            "text": "Ingatan Kolektif dan Catatan Pelancong",
+            "textEn": "Collective Memory and Travelers' Accounts"
+          },
+          {
+            "type": "paragraph",
+            "text": "Jejak keberadaan Kerajaan Sunda terekam melalui ingatan masyarakat maupun kesaksian tertulis. Di kalangan masyarakat Sunda, ingatan kolektif tentang masa-masa keemasan kerajaan ini dijaga secara tradisional lewat tradisi lisan Pantun. Di sisi lain, catatan perjalanan turut memberi gambaran mengenai jangkauan wilayahnya. Terdapat kisah perjalanan pertama Prabu Jaya Pakuan (Bujangga Manik) mengelilingi Pulau Jawa. Dalam catatan perjalanannya, Tome Pires (1513) dalam karyanya \"Summa Oriental (1513-1515)\" menuliskan bahwa Kerajaan Sunda menempati setengah bagian dari seluruh Pulau Jawa, sementara pihak lain yang dinilai lebih berwenang menyatakan wilayahnya mencakup sepertiga bagian pulau tersebut.",
+            "textEn": "Traces of the Sunda Kingdom survive through both communal memory and written observation. Among the Sundanese people, collective memory of the kingdom's golden eras has traditionally been preserved in the oral tradition of Pantun. Written travel records also shed light on its geographical extent. There is the account of the first journey around Java undertaken by Prabu Jaya Pakuan (Bujangga Manik). In his travel account, Tome Pires (1513) wrote in \"Summa Oriental (1513-1515)\" that the Sunda Kingdom occupied half of the entire island of Java, while others accorded greater authority held that it comprised a third part of the island."
+          },
+          {
+            "type": "heading",
+            "text": "Pelabuhan Utama dan Berakhirnya Kerajaan pada 1579",
+            "textEn": "Main Ports and the End of the Kingdom in 1579"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pada sekitar abad ke-14, ketika ibu kota berada di Kawali, Kerajaan Sunda memiliki dua kawasan pelabuhan utama, yakni Sunda Kalapa dan Banten. Pergeseran kekuasaan di pesisir terjadi pada tahun 1527 ketika kedua pelabuhan utama tersebut berhasil dikuasai oleh Kesultanan Demak. Dalam peristiwa itu, Kalapa ditaklukkan oleh Fatahillah, sedangkan Banten ditaklukkan oleh Maulana Hasanuddin.",
+            "textEn": "Around the 14th century, when its capital stood at Kawali, the Sunda Kingdom held two primary port areas: Sunda Kalapa and Banten. Control over these key coastal sites shifted in 1527 when the Sultanate of Demak seized both ports. In that campaign, Kalapa was conquered by Fatahillah, while Banten was conquered by Maulana Hasanuddin."
+          },
+          {
+            "type": "paragraph",
+            "text": "Setelah kehilangan dua pelabuhan utamanya pada tahun 1527, riwayat Kerajaan Sunda baru berakhir ketika ibu kotanya ditaklukkan oleh Maulana Yusuf pada tahun 1579. Dalam bentang panjang sejarah Tatar Pasundan sebelum tahun 1945, berakhirnya Kerajaan Sunda tidak berdiri sendiri, melainkan menjadi bagian dari kesinambungan sejarah kawasan tersebut bersama kerajaan-kerajaan lain yang tercatat dalam sumber rujukan, yakni Salakanagara, Tarumanagara, Kesultanan Banten, Kesultanan Cirebon, dan Kerajaan Sumedang Larang.",
+            "textEn": "After losing its two principal ports in 1527, the Sunda Kingdom endured until its capital was conquered by Maulana Yusuf in 1579. Within the broader sweep of Tatar Pasundan history before 1945, the fall of the Sunda Kingdom did not stand in isolation, but formed part of a longer regional lineage alongside the other polities noted in historical records: Salakanagara, Tarumanagara, the Sultanate of Banten, the Sultanate of Cirebon, and the Kingdom of Sumedang Larang."
+          }
+        ]
+      },
+      "report": {
+        "slug": "jejak-kerajaan-sunda-tarumanagara-hingga-1579",
+        "kind": "nonfiksi",
+        "category": "Sejarah & Budaya Jawa",
+        "title": "Jejak Kerajaan Sunda: Dari Warisan Tarumanagara hingga Runtuhnya Ibu Kota pada 1579",
+        "titleEn": "The Legacy of the Sunda Kingdom: From Tarumanagara's Heritage to the Fall of the Capital in 1579",
+        "excerpt": "Menelusuri lintasan sejarah Kerajaan Sunda antara tahun 932 dan 1579 Masehi, mulai dari akar kerajaan di Tatar Pasundan, penyatuan Sunda dan Galuh, kesaksian Tome Pires, hingga penaklukan ibu kota oleh Maulana Yusuf.",
+        "modelUsed": "gemini-4-helium",
+        "auditModelUsed": "gemini-4-helium",
+        "groundingMode": "live_web_sources",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan Sunda",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan_Sunda"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan Sunda Galuh",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan_Sunda_Galuh"
+          },
+          {
+            "label": "Wikipedia Bahasa Indonesia: Kerajaan-kerajaan di Tanah Sunda",
+            "url": "https://id.wikipedia.org/wiki/Kerajaan-kerajaan_di_Tanah_Sunda"
+          }
+        ],
+        "corrections": [
+          "Paragraf 4 (bagian Tome Pires): frasa \"Dari luar Nusantara,\" (EN: \"From abroad,\") diubah menjadi \"Dalam catatan perjalanannya,\" (EN: \"In his travel account,\") karena asal/kewarganegaraan Tome Pires tidak disebutkan secara eksplisit dalam kutipan bahan referensi terverifikasi."
+        ],
+        "warnings": [
+          "Klaim mengenai Raja Sri Wrentikandayun sebagai cucu raja Medangkamulan saat berpusat di Kediri sesuai persis dengan kutipan Sumber 2 (Wikipedia Kerajaan Sunda Galuh), tetapi kutipan tersebut tidak merinci rujukan prasasti atau naskah primer pendukungnya.",
+          "Ejaan \"Pustaka Rayja-rayja I Bhumi Nusantara\" dipertahankan sesuai ejaan persis pada kutipan Sumber 3.",
+          "Urutan transisi dari Salakanagara ke Tarumanagara (\"Sesudah itu hadir Kerajaan Tarumanagara\") mengikuti urutan daftar pada Sumber 3; kutipan sumber tidak mencantumkan tahun berdiri maupun runtuhnya Tarumanagara.",
+          "Sumber 1 tidak menyebut secara eksplisit nama ibu kota yang ditaklukkan Maulana Yusuf pada 1579; draf sudah tepat dengan hanya menulis \"ibu kotanya\" tanpa menambah klaim lokasi."
+        ]
+      }
+    }
+  ]
 }
