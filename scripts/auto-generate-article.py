@@ -841,6 +841,149 @@ def extract_model_text(response_data: dict) -> str:
     return combined
 
 
+SLOP_TITLE_PATTERNS = (
+    (r':\s*dari\s+.+?\s+hingga\b', 'judul template "X: Dari Y hingga Z"'),
+    (r':\s*from\s+.+?\s+to\b', 'template English title "X: From Y to Z"'),
+    (r'^(?:jejak|menelusuri|menguak|dinamika|tantangan\s+dan\s+peluang)\b', 'pembuka judul template AI'),
+    (r'^(?:tracing|delving|unveiling|navigating|the\s+tapestry\s+of)\b', 'English AI title opener'),
+)
+
+SLOP_EXCERPT_PATTERNS = (
+    (r'^(?:menelusuri|mengulas|membahas|artikel\s+ini)\b', 'ringkasan dibuka kata kerja/meta template'),
+    (r'^(?:exploring|delving|tracing|this\s+article)\b', 'English template excerpt opener'),
+    (r'di\s+antara\s+.+?\s+dan\s+.+?,\s+keduanya\s+berhadapan\s+dengan', 'ringkasan fiksi template "Di antara X dan Y, keduanya berhadapan dengan..."'),
+)
+
+SLOP_ID_PATTERNS = (
+    (r'di\s+era\s+digital', 'klise "di era digital"'),
+    (r'(?:tidak|tak)\s+(?:dapat|bisa)\s+dipungkiri', 'klise "tidak dapat dipungkiri"'),
+    (r'menarik\s+untuk\s+dicermati', 'klise "menarik untuk dicermati"'),
+    (r'sebagai\s+kesimpulan', 'klise "sebagai kesimpulan"'),
+    (r'hal\s+ini\s+menjadi\s+sorotan', 'klise "hal ini menjadi sorotan"'),
+    (r'bukan\s+(?:sekadar|hanya|karena)\s+[^.!?]{2,80},?\s+(?:melainkan|tetapi)', 'pola paralelisme negatif "Bukan sekadar/karena X, melainkan Y"'),
+    (r'menelusuri\s+lintasan', 'frasa template "menelusuri lintasan"'),
+    (r'babak\s+penting\s+dalam', 'klise "babak penting dalam"'),
+    (r'untuk\s+memahami\s+[^.!?]{2,60},\s+konteks', 'transisi kaku "Untuk memahami X, konteks..."'),
+    (r'tak\s+lekang\s+oleh\s+waktu', 'klise "tak lekang oleh waktu"'),
+    (r'menghela\s+napas\s+panjang', 'klise fiksi LLM "menghela napas panjang"'),
+    (r'rahang(?:nya)?\s+mengeras', 'klise fiksi LLM "rahangnya mengeras"'),
+    (r'menelan\s+ludah', 'klise fiksi LLM "menelan ludah"'),
+    (r'tersenyum\s+tipis\s+yang\s+nyaris', 'klise fiksi LLM "tersenyum tipis yang nyaris..."'),
+    (r'hening\s+menyelimuti', 'klise fiksi LLM "hening menyelimuti"'),
+    (r'lebih\s+berat\s+dari\s+[^.!?]{2,50}\s+mana\s+pun', 'metafora klise "lebih berat dari ... mana pun"'),
+    (r'berhadapan\s+dengan\s+luka\s+lama', 'klise terapi "berhadapan dengan luka lama"'),
+    (r'\bsecara\s+keseluruhan,', 'transisi buku teks "Secara keseluruhan,"'),
+)
+
+SLOP_EN_PATTERNS = (
+    (r'\bdelv(?:e|es|ing)\b', 'English AI cliché "delve"'),
+    (r'\btapestry\b', 'English AI cliché "tapestry"'),
+    (r'\btestament\s+to\b', 'English AI cliché "testament to"'),
+    (r'\bunderscor(?:e|es|ing)\b', 'English AI cliché "underscore"'),
+    (r'\bnavigat(?:e|ing)\s+the\b', 'English AI cliché "navigating the"'),
+    (r'\bpivotal\b', 'English AI cliché "pivotal"'),
+    (r'\bmyriad\b', 'English AI cliché "myriad"'),
+    (r'\bit\s+is\s+worth\s+noting\b', 'English AI cliché "it is worth noting"'),
+    (r'\bmore\s+than\s+just\b', 'English AI cliché "more than just"'),
+    (r'\bnot\s+(?:just|only|merely)\s+[^.!?]{2,80},?\s+but\b', 'English negative parallelism "not just X, but Y"'),
+    (r'\bjaw\s+tightened\b', 'English fiction cliché "jaw tightened"'),
+    (r'\bswallowed\s+hard\b', 'English fiction cliché "swallowed hard"'),
+    (r'\bhung\s+heavy\s+in\s+the\s+air\b', 'English fiction cliché "hung heavy in the air"'),
+    (r'\bin\s+today\'?s\b', 'English AI cliché "in today\'s"'),
+    (r'\bin\s+conclusion\b', 'English AI cliché "in conclusion"'),
+    (r'\bfaint\s+smile\b', 'English fiction cliché "faint smile"'),
+)
+
+WIKI_OPENING_PATTERNS = (
+    (r'^[^.]{3,55},\s+atau\s+[^.]{2,45}\s+dalam\s+bahasa\s+', 'pembuka ensiklopedia ala Wikipedia "X, atau Y dalam bahasa Z, ..."'),
+    (r'\badalah\s+(?:sebuah\s+)?(?:kerajaan|lembaga|organisasi|sistem)\s+[^.]{0,30}\s+yang\s+pernah\s+berdiri', 'pembuka definisi Wikipedia "...adalah ... yang pernah berdiri"'),
+)
+
+
+def detect_ai_slop(article: dict) -> list[str]:
+    """Deterministically detect Indonesian & English AI-slop tells, template titles,
+    Wikipedia-copy openings, and LLM fiction clichés. Returns deduplicated messages (max 12).
+    """
+    if not isinstance(article, dict):
+        return []
+
+    findings: list[str] = []
+    seen: set[str] = set()
+
+    def add_flag(label: str, sample: str = '') -> None:
+        key = label.lower()
+        if key in seen:
+            return
+        seen.add(key)
+        clean_sample = re.sub(r'\s+', ' ', sample).strip()
+        if clean_sample:
+            findings.append(f'{label}: "{clean_sample[:70]}"')
+        else:
+            findings.append(label)
+
+    kind = str(article.get('kind') or 'nonfiksi').strip().lower()
+    title_id = str(article.get('title') or '').strip()
+    title_en = str(article.get('titleEn') or '').strip()
+    excerpt_id = str(article.get('excerpt') or '').strip()
+    excerpt_en = str(article.get('excerptEn') or '').strip()
+
+    for pat, label in SLOP_TITLE_PATTERNS:
+        if title_id and re.search(pat, title_id, flags=re.I):
+            add_flag(label, title_id)
+        if title_en and re.search(pat, title_en, flags=re.I):
+            add_flag(label, title_en)
+
+    for pat, label in SLOP_EXCERPT_PATTERNS:
+        if excerpt_id and re.search(pat, excerpt_id, flags=re.I):
+            add_flag(label, excerpt_id)
+        if excerpt_en and re.search(pat, excerpt_en, flags=re.I):
+            add_flag(label, excerpt_en)
+
+    id_chunks: list[str] = [title_id, excerpt_id]
+    en_chunks: list[str] = [title_en, excerpt_en]
+    first_para_id = ''
+
+    for block in (article.get('paragraphs') or []):
+        if isinstance(block, str):
+            id_chunks.append(block)
+            if not first_para_id and block.strip():
+                first_para_id = block.strip()
+        elif isinstance(block, dict):
+            btype = block.get('type', 'paragraph')
+            txt_id = str(block.get('text') or '').strip()
+            txt_en = str(block.get('textEn') or '').strip()
+            if txt_id:
+                id_chunks.append(txt_id)
+                if btype == 'paragraph' and not first_para_id:
+                    first_para_id = txt_id
+            if txt_en:
+                en_chunks.append(txt_en)
+
+    id_blob = '\n'.join(c for c in id_chunks if c)
+    en_blob = '\n'.join(c for c in en_chunks if c)
+
+    if '\u2014' in id_blob or '\u2013' in id_blob or '\u2014' in en_blob or '\u2013' in en_blob:
+        add_flag('mengandung em-dash atau en-dash terlarang')
+
+    if kind == 'nonfiksi' and first_para_id:
+        for pat, label in WIKI_OPENING_PATTERNS:
+            m = re.search(pat, first_para_id, flags=re.I)
+            if m:
+                add_flag(label, m.group(0))
+
+    for pat, label in SLOP_ID_PATTERNS:
+        m = re.search(pat, id_blob, flags=re.I)
+        if m:
+            add_flag(label, m.group(0))
+
+    for pat, label in SLOP_EN_PATTERNS:
+        m = re.search(pat, en_blob, flags=re.I)
+        if m:
+            add_flag(label, m.group(0))
+
+    return findings[:12]
+
+
 def build_prompt(
     kind: str,
     category: str,
@@ -864,10 +1007,22 @@ def build_prompt(
 
     evidence_section = ''
     if kind == 'nonfiksi':
+        voice_rules = (
+            'GAYA ANTI-AI-SLOP (WAJIB): Tulis seperti esais atau kolumnis cetak Indonesia yang tajam (gaya kolom Kompas, Tempo, atau Tirto), '
+            'BUKAN ringkasan Wikipedia dan BUKAN penjelasan bot AI. '
+            'Mulai paragraf pertama langsung dari peristiwa konkret, ketegangan hukum, konsekuensi politik/sejarah, atau pengamatan spesifik dari bahan sumber. '
+            'DILARANG membuka dengan definisi ensiklopedia seperti "X, atau Y dalam bahasa Z, adalah..." atau "...yang pernah berdiri...". '
+            'DILARANG memakai judul formula ber-titik dua seperti "Jejak X: Dari Y hingga Z", "Tradisi X dan Ujian Y", atau "Dinamika...". '
+            'DILARANG membuka ringkasan (excerpt) dengan "Menelusuri...", "Mengulas...", "Membahas...", atau "Artikel ini...". '
+            'DILARANG memakai subjudul generik seperti "Akar Sejarah...", "Ingatan Kolektif...", atau "Tantangan dan Peluang"; pakai subjudul spesifik yang membawa informasi. '
+            'DILARANG memakai paralelisme negatif ("Bukan sekadar X, melainkan Y" / "Not just X, but Y") dan transisi buku teks ("Untuk memahami...", "Secara keseluruhan,", "babak penting dalam"). '
+            'Variasikan panjang kalimat secara alami (padukan kalimat pendek tajam 7-12 kata dengan kalimat sedang 15-24 kata). '
+            'Untuk versi Bahasa Inggris (titleEn, excerptEn, textEn), hindari kata AI slop seperti delve, tapestry, testament to, pivotal, underscores, navigating the, myriad, more than just, in today\'s, in conclusion.'
+        )
         if grounded_evidence.strip():
             style_guide = (
-                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan mudah dibaca untuk publik Indonesia. '
-                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul (type: "heading"). '
+                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan enak dibaca. '
+                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul spesifik (type: "heading"). '
                 'WAJIB HANYA menuliskan fakta, nomor UU/pasal, nomor putusan pengadilan, tanggal, tahun sejarah, angka, dan nama tokoh '
                 'yang TERCANTUM secara eksplisit dalam BAHAN REFERENSI TERVERIFIKASI di bawah. Jangan menambahkan klaim faktual/angka/nomor '
                 'di luar bahan tersebut. Jika tidak ada dalam bahan, jangan ditulis. Biarkan "sources": [] karena sistem otomatis memasang '
@@ -876,18 +1031,28 @@ def build_prompt(
             evidence_section = f'\n\nBAHAN REFERENSI TERVERIFIKASI (sumber langsung HTTP 200):\n{grounded_evidence.strip()}\n'
         else:
             style_guide = (
-                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan mudah dibaca untuk publik Indonesia. '
-                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul (type: "heading"). '
+                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan enak dibaca. '
+                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul spesifik (type: "heading"). '
                 'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan pengadilan, tanggal, dan nama tokoh yang terverifikasi '
                 'melalui hasil pencarian Google Search. Jika suatu detail angka/tanggal tidak pasti, jangan menebak dan jangan ditulis. '
                 'Prioritaskan sumber resmi (.go.id, mkri.id, peraturan.bpk.go.id, .ac.id) dan media kredibel.'
             )
     else:
+        voice_rules = (
+            'GAYA ANTI-AI-SLOP FIKSI (WAJIB): Tulis cerpen sastra Indonesia yang kering, tertahan, dan hidup secara psikologis (gaya cerpen Koran Kompas, Ahmad Tohari, atau Budi Darma) '
+            'dengan latar Jawa atau Sunda yang wajar, bukan eksotis berlebihan. '
+            'DILARANG memakai klise tubuh dan emosi ala LLM seperti "menghela napas panjang", "rahangnya mengeras", "menelan ludah pelan", '
+            '"tersenyum tipis yang nyaris tak kelihatan", "hening menyelimuti", "kalimat itu jatuh lebih berat dari...", atau "berhadapan dengan luka lama" '
+            '(juga di versi Inggris: jaw tightened, swallowed hard, faint smile, hung heavy in the air). '
+            'DILARANG memakai pola "Bukan karena X, melainkan Y" atau "Bukan sekadar X, melainkan Y". '
+            'DILARANG menumpuk 4 daftar bau/indrawi sekaligus di paragraf pertama. '
+            'DILARANG menutup cerita dengan dialog yang menggurui, menyimpulkan tema, atau terdengar seperti konseling terapi. '
+            'Variasikan panjang paragraf secara alami: campurkan ketukan pendek 2-3 kalimat dengan paragraf 4-5 kalimat, hindari tembok teks yang seragam.'
+        )
         style_guide = (
-            'Tulis cerita pendek fiksi sastra Indonesia yang hidup, atmosferik, dan berlatar tradisi/budaya Jawa atau Sunda. '
-            'Gunakan 6 sampai 8 blok paragraf (tanpa subjudul atau boleh maksimal 1 subjudul bagian) dengan dialog alami, detail ruang/indrawi yang kuat, '
-            'dan konflik manusiawi yang membekas. Pastikan jelas sebagai karya fiksi imajinatif. '
-            'Kosongkan array "sources" menjadi [].'
+            'Tulis cerita pendek fiksi sastra Indonesia yang tajam, berkarakter, dan membumi. '
+            'Gunakan 6 sampai 9 blok paragraf (tanpa subjudul atau boleh maksimal 1 subjudul bagian) dengan dialog alami dan konflik manusiawi yang tidak dibuat-buat. '
+            'Pastikan jelas sebagai karya fiksi imajinatif. Kosongkan array "sources" menjadi [].'
         )
 
     cat_en_hint = category_en or 'terjemahan kategori bahasa Inggris yang alami'
@@ -903,8 +1068,8 @@ def build_prompt(
         f'{evidence_section}\n\n'
         f'Aturan editorial wajib:\n'
         f'1. {style_guide}\n'
-        f'2. DILARANG memakai tanda em-dash (karakter garis panjang) atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n'
-        f'3. Hindari klise AI seperti "di era digital saat ini", "tidak bisa dipungkiri", "menarik untuk dicermati", "sebagai kesimpulan", "hal ini menjadi sorotan".\n'
+        f'2. {voice_rules}\n'
+        f'3. DILARANG memakai tanda em-dash (karakter garis panjang) atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n'
         f'4. Jangan mengulangi judul atau sudut bahasan artikel yang sudah ada berikut ini:\n{existing_block}\n\n'
         f'Keluarkan HANYA 1 objek JSON valid tanpa teks pengantar dan tanpa markdown fence tambahan, dengan skema persis seperti ini:\n'
         '{\n'
@@ -930,6 +1095,7 @@ def build_factcheck_prompt(
     verified_sources: list[dict],
     current_date: str,
     grounded_evidence: str = '',
+    slop_flags: list[str] | None = None,
 ) -> str:
     sources_text = '\n'.join(f"- {s['label']} ({s['url']})" for s in verified_sources)
     draft_json = json.dumps(draft, indent=2, ensure_ascii=False)
@@ -945,11 +1111,30 @@ def build_factcheck_prompt(
         else '1. Periksa SETIAP nomor undang-undang, nomor pasal, nomor putusan pengadilan, tanggal, nama tokoh, nama lembaga, dan angka statistik '
         'menggunakan pencarian Google Search dan daftar sumber terverifikasi di atas.'
     )
+    flags = list(slop_flags or [])
+    if flags:
+        flag_lines = '\n'.join(f'  * {item}' for item in flags)
+        slop_section = (
+            '\n\nAUDIT GAYA ANTI-AI-SLOP (WAJIB DIPERBAIKI DI `revisedArticle`):\n'
+            f'{flag_lines}\n'
+            'Tulis ulang bagian yang terdeteksi di atas (termasuk judul, pembuka ala Wikipedia, subjudul generik, '
+            'transisi buku teks, paralelisme negatif, dan klise Bahasa Inggris) menjadi prosa manusiawi yang tajam dan ringkas '
+            'seperti kolumnis cetak Indonesia, tanpa mengubah satu pun fakta dari sumber terverifikasi.\n'
+        )
+    else:
+        slop_section = (
+            '\n\nAUDIT GAYA ANTI-AI-SLOP:\n'
+            'Pastikan `revisedArticle` bebas dari judul template "X: Dari Y hingga Z", pembuka ala Wikipedia, '
+            'transisi "Secara keseluruhan," / "Untuk memahami...", pola "Bukan sekadar X, melainkan Y", '
+            'dan klise Bahasa Inggris (delve, tapestry, testament, pivotal, underscores, more than just).\n'
+        )
+
     return (
-        f'Anda adalah editor pemeriksa fakta independen (fact-checker) untuk khoharrohman.my.id. Tanggal: {current_date}.\n\n'
+        f'Anda adalah editor pemeriksa fakta independen (fact-checker) dan editor bahasa anti-AI-slop untuk khoharrohman.my.id. Tanggal: {current_date}.\n\n'
         f'Daftar sumber terverifikasi (satu-satunya sumber resmi yang diakui):\n{sources_text}'
         f'{evidence_block}\n\n'
-        f'Draf artikel yang harus diaudit:\n{draft_json}\n\n'
+        f'Draf artikel yang harus diaudit:\n{draft_json}'
+        f'{slop_section}\n\n'
         'Tugas audit:\n'
         f'{verify_instruction}\n'
         '2. Jika ada klaim/nomor/tanggal yang salah atau tidak dapat diverifikasi dalam sumber, perbaiki atau hapus/lunakkan klaim itu di `revisedArticle`, '
@@ -997,13 +1182,16 @@ def audit_nonfiksi_draft(
     current_date: str,
     require_grounding: bool = True,
     grounded_evidence: str = '',
+    slop_flags: list[str] | None = None,
 ) -> tuple[dict, dict]:
+    detected_slop = list(slop_flags) if slop_flags is not None else detect_ai_slop(draft_payload)
     ordered_audit_chain = [model_used] + [m for m in model_chain if m != model_used]
     audit_prompt = build_factcheck_prompt(
         draft_payload,
         verified_sources,
         current_date,
         grounded_evidence=grounded_evidence,
+        slop_flags=detected_slop,
     )
     audit_resp, audit_model = call_gemini_with_fallback(
         api_key=api_key,
@@ -1032,8 +1220,53 @@ def audit_nonfiksi_draft(
         'confidence': confidence,
         'corrections': corrections,
         'warnings': warnings,
+        'slopFlagsDetected': detected_slop,
     }
     return (sanitize_value(revised), audit_info)
+
+
+def polish_fiction_slop(
+    api_key: str,
+    model_used: str,
+    model_chain: list[str],
+    draft_payload: dict,
+    slop_flags: list[str],
+    current_date: str,
+) -> tuple[dict, str | None]:
+    """Conditionally rewrite LLM clichés in fiction drafts. Falls back safely to the original
+    draft if optional polish hits a temporary quota error.
+    """
+    if not slop_flags:
+        return (draft_payload, None)
+    flag_lines = '\n'.join(f'- {item}' for item in slop_flags)
+    draft_json = json.dumps(draft_payload, indent=2, ensure_ascii=False)
+    prompt = (
+        f'Anda adalah editor sastra Indonesia (gaya cerpen Koran Kompas) untuk khoharrohman.my.id. Tanggal: {current_date}.\n\n'
+        f'Draf fiksi berikut mengandung pola AI slop yang harus dibersihkan:\n{flag_lines}\n\n'
+        f'Draf saat ini:\n{draft_json}\n\n'
+        'Tugas penyuntingan:\n'
+        '1. Hapus atau tulis ulang setiap frasa/judul/ringkasan yang ditandai di atas menjadi prosa fiksi yang kering, wajar, dan manusiawi.\n'
+        '2. Pertahankan alur, tokoh, latar budaya, dan keselarasan dwibahasa (Indonesia + Inggris).\n'
+        '3. Pastikan panjang paragraf bervariasi alami dan dialog tidak menggurui.\n'
+        '4. DILARANG memakai tanda em-dash atau en-dash, dan biarkan "sources": [].\n\n'
+        'Keluarkan HANYA 1 objek JSON valid dengan skema yang persis sama seperti draf di atas.'
+    )
+    ordered_chain = [model_used] + [m for m in model_chain if m != model_used]
+    try:
+        resp, polish_model = call_gemini_with_fallback(
+            api_key=api_key,
+            model_chain=ordered_chain,
+            prompt=prompt,
+            kind='fiksi',
+            temperature=0.55,
+            require_grounding=False,
+        )
+        polished = sanitize_value(extract_json_object(extract_model_text(resp)))
+        if isinstance(polished, dict) and polished.get('title') and polished.get('paragraphs'):
+            return (polished, polish_model)
+    except Exception as exc:
+        print(f'Optional fiction anti-slop polish skipped ({type(exc).__name__}); keeping original draft.', file=sys.stderr)
+    return (draft_payload, None)
 
 
 def build_revision_prompt(
@@ -1046,6 +1279,12 @@ def build_revision_prompt(
     kind = existing_article.get('kind', 'nonfiksi')
     evidence_section = ''
     if kind == 'nonfiksi':
+        anti_slop_rule = (
+            'Gaya anti-AI-slop: tulis seperti esais cetak Indonesia yang tajam, bukan ringkasan Wikipedia. '
+            'Hindari judul template "X: Dari Y hingga Z", pembuka "X, atau Y dalam bahasa Z, adalah...", '
+            'ringkasan "Menelusuri..."/"Artikel ini...", pola "Bukan sekadar X, melainkan Y", '
+            'transisi "Secara keseluruhan,"/"Untuk memahami...", dan klise Inggris (delve, tapestry, testament, pivotal, underscores).'
+        )
         if grounded_evidence.strip():
             grounding_rule = (
                 'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan, tanggal, dan nama tokoh yang tercantum dalam '
@@ -1058,6 +1297,11 @@ def build_revision_prompt(
                 'melalui pencarian Google Search dan sumber resmi. Jangan menambahkan URL palsu ke `sources`.'
             )
     else:
+        anti_slop_rule = (
+            'Gaya anti-AI-slop fiksi: pertahankan prosa kering, tertahan, dan manusiawi. '
+            'Hapus klise LLM seperti "menghela napas panjang", "rahangnya mengeras", "menelan ludah", '
+            '"tersenyum tipis yang nyaris...", "hening menyelimuti", "berhadapan dengan luka lama", dan "Bukan karena X, melainkan Y".'
+        )
         grounding_rule = 'Pertahankan sebagai karya fiksi sastra imajinatif berlatar Jawa/Sunda dan biarkan `sources` kosong ([]).'
 
     return (
@@ -1068,9 +1312,9 @@ def build_revision_prompt(
         f'Aturan revisi wajib:\n'
         f'1. Terapkan semua arahan revisi penulis secara menyeluruh sambil menjaga keselarasan dwibahasa (Bahasa Indonesia + Bahasa Inggris).\n'
         f'2. {grounding_rule}\n'
-        f'3. Pertahankan nilai `slug`, `kind`, dan `category` yang sama.\n'
-        f'4. DILARANG memakai tanda em-dash atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n'
-        f'5. Hindari klise AI seperti "di era digital saat ini", "tidak bisa dipungkiri", "menarik untuk dicermati", "sebagai kesimpulan".\n\n'
+        f'3. {anti_slop_rule}\n'
+        f'4. Pertahankan nilai `slug`, `kind`, dan `category` yang sama.\n'
+        f'5. DILARANG memakai tanda em-dash atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n\n'
         'Keluarkan HANYA 1 objek JSON valid tanpa teks pengantar dan tanpa markdown fence tambahan, dengan skema persis sama seperti draf di atas.'
     )
 
@@ -1178,13 +1422,23 @@ def revise_article_with_report(
             temperature=0.75,
             require_grounding=False,
         )
-        article_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+        raw_fic = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+        fic_slop = detect_ai_slop(raw_fic)
+        article_raw, polish_model = polish_fiction_slop(
+            api_key=api_key,
+            model_used=model_used,
+            model_chain=model_chain,
+            draft_payload=raw_fic,
+            slop_flags=fic_slop,
+            current_date=date_str,
+        )
         final_sources = []
         audit_info = {
-            'auditModelUsed': None,
+            'auditModelUsed': polish_model,
             'confidence': 'fiction',
             'corrections': [],
             'warnings': [],
+            'slopFlagsDetected': fic_slop,
         }
 
     pub_mod = load_module('publish_from_payload', root / 'scripts' / 'publish-from-payload.py')
@@ -1232,6 +1486,8 @@ def revise_article_with_report(
         'verifiedSources': final_sources,
         'corrections': audit_info['corrections'],
         'warnings': audit_info['warnings'],
+        'slopFlagsDetected': audit_info.get('slopFlagsDetected', []),
+        'slopFlagsRemaining': detect_ai_slop(clean_entry),
         'revisionNotesApplied': revision_notes.strip(),
     })
     return (clean_entry, report)
@@ -1351,13 +1607,23 @@ def generate_article_with_report(
             temperature=0.85,
             require_grounding=False,
         )
-        article_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+        raw_fic = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+        fic_slop = detect_ai_slop(raw_fic)
+        article_raw, polish_model = polish_fiction_slop(
+            api_key=api_key,
+            model_used=model_used,
+            model_chain=model_chain,
+            draft_payload=raw_fic,
+            slop_flags=fic_slop,
+            current_date=date_str,
+        )
         final_sources = []
         audit_info = {
-            'auditModelUsed': None,
+            'auditModelUsed': polish_model,
             'confidence': 'fiction',
             'corrections': [],
             'warnings': [],
+            'slopFlagsDetected': fic_slop,
         }
 
     pub_mod = load_module('publish_from_payload', root / 'scripts' / 'publish-from-payload.py')
@@ -1406,6 +1672,8 @@ def generate_article_with_report(
         'verifiedSources': final_sources,
         'corrections': audit_info['corrections'],
         'warnings': audit_info['warnings'],
+        'slopFlagsDetected': audit_info.get('slopFlagsDetected', []),
+        'slopFlagsRemaining': detect_ai_slop(clean_entry),
     })
     return (clean_entry, report)
 
