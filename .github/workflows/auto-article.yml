@@ -2,6 +2,7 @@ name: Auto Generate & Publish Article
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: publish-article
@@ -12,6 +13,16 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
+      model:
+        description: "Model utama (auto-fallback maksimal turun sampai gemini-4-hydrogen, tidak pernah pakai Flash)"
+        type: choice
+        options:
+          - gemini-4-neon
+          - gemini-4-carbon
+          - gemini-helium
+          - gemini-4-hydrogen
+        required: true
+        default: gemini-4-neon
       kind:
         description: "Kategori utama tulisan (auto = rotasi harian HTN, Sejarah Jawa, Fiksi)"
         type: choice
@@ -29,6 +40,14 @@ on:
         description: "Opsional: topik khusus yang ingin ditulis"
         type: string
         required: false
+      publish_mode:
+        description: "draft_pr = buat Pull Request draf untuk dicek dulu (disarankan); direct_main = langsung tayang ke main"
+        type: choice
+        options:
+          - draft_pr
+          - direct_main
+        required: true
+        default: draft_pr
 
 jobs:
   generate-and-publish:
@@ -55,22 +74,112 @@ jobs:
             exit 1
           fi
 
-      - name: Generate and build article
+      - name: Generate, ground-verify, and audit article
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || 'gemini-4-neon' }}
           INPUT_KIND: ${{ inputs.kind || 'auto' }}
           INPUT_CATEGORY: ${{ inputs.category || '' }}
           INPUT_TOPIC: ${{ inputs.topic || '' }}
-        run: python scripts/auto-generate-article.py
+        run: python scripts/auto-generate-article.py --report-file /tmp/article-report.json
 
-      - name: Commit and push daily article
+      - name: Prepare PR summary metadata
+        id: meta
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+
+          report = json.loads(pathlib.Path("/tmp/article-report.json").read_text(encoding="utf-8"))
+          slug = report["slug"]
+          title = report["title"].replace("\n", " ").strip()
+          kind = report["kind"]
+          category = report["category"]
+          model_used = report.get("modelUsed") or "-"
+          audit_model = report.get("auditModelUsed") or "tidak diperlukan (fiksi)"
+          confidence = report.get("confidence") or "-"
+          excerpt = report.get("excerpt") or ""
+          sources = report.get("verifiedSources") or []
+          corrections = report.get("corrections") or []
+          warnings = report.get("warnings") or []
+
+          lines = [
+              f"## Draf Artikel Baru: {title}",
+              "",
+              f"- **Kategori:** `{kind}` / {category}",
+              f"- **Slug:** `{slug}`",
+              f"- **Model Penulis:** `{model_used}`",
+              f"- **Model Audit Fakta:** `{audit_model}`",
+              f"- **Tingkat Keyakinan Audit:** `{confidence}`",
+              f"- **Calon URL Live:** `https://khoharrohman.my.id/artikel/{slug}.html`",
+              "",
+              "### Ringkasan",
+              excerpt,
+              "",
+          ]
+
+          if sources:
+              lines.append("### Sumber Terverifikasi (Live HTTP Check)")
+              for s in sources:
+                  lines.append(f"- [{s['label']}]({s['url']})")
+              lines.append("")
+
+          if corrections:
+              lines.append("### Koreksi dari Tahap Fact-Check")
+              for c in corrections:
+                  lines.append(f"- {c}")
+              lines.append("")
+
+          if warnings:
+              lines.append("### Catatan untuk Dicek Manual")
+              for w in warnings:
+                  lines.append(f"- {w}")
+              lines.append("")
+
+          lines.extend([
+              "### Checklist Sebelum Tayang",
+              "- [ ] Judul, isi, dan nada tulisan sudah sesuai gaya khoharrohman.my.id",
+              "- [ ] Nomor regulasi/putusan/tanggal dan link sumber di atas sudah benar (untuk Nonfiksi)",
+              "- [ ] Klik **Merge pull request** untuk menayangkan otomatis via Vercel",
+          ])
+
+          pathlib.Path("/tmp/pr-body.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as gh_out:
+              gh_out.write(f"slug={slug}\n")
+              gh_out.write(f"title={title}\n")
+          PY
+
+      - name: Publish draft Pull Request or direct commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'draft_pr' }}
+          ARTICLE_SLUG: ${{ steps.meta.outputs.slug }}
+          ARTICLE_TITLE: ${{ steps.meta.outputs.title }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain)" ]; then
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          if [ "$PUBLISH_MODE" = "direct_main" ]; then
             git add berita.json artikel/ index.html sitemap.xml
             git commit -m "content: auto-publish daily article"
             git push origin HEAD:main
-          else
-            echo "No changes to commit."
+            echo "Published directly to main."
+            exit 0
+          fi
+
+          BRANCH="draft/article-${ARTICLE_SLUG}"
+          git checkout -B "$BRANCH"
+          git add berita.json artikel/ index.html sitemap.xml
+          git commit -m "draft: ${ARTICLE_TITLE}"
+          git push --force-with-lease origin "$BRANCH"
+
+          if ! gh pr create --base main --head "$BRANCH" --title "Draf Artikel: ${ARTICLE_TITLE}" --body-file /tmp/pr-body.md; then
+            echo "Branch ${BRANCH} berhasil di-push, tetapi pembuatan PR otomatis gagal (aktifkan izin 'Allow GitHub Actions to create and approve pull requests' di Settings > Actions > General)."
+            echo "Buka link ini untuk membuat PR dengan 1 klik:"
+            echo "https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
           fi
