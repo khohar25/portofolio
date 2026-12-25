@@ -8,15 +8,18 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
+import html
 import importlib.util
 import json
 import os
 from pathlib import Path
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 WIB = timezone(timedelta(hours=7))
@@ -24,6 +27,7 @@ WIB = timezone(timedelta(hours=7))
 ALLOWED_MODELS = (
     'gemini-4-carbon',
     'gemini-4-neon',
+    'gemini-4-helium',
     'gemini-helium',
     'gemini-4-hydrogen',
 )
@@ -32,11 +36,155 @@ DEFAULT_MIN_SOURCES = 2
 DEFAULT_API_URL = 'https://khoharrohman.my.id/api/publish'
 
 MODEL_FALLBACK_CHAINS = {
-    'gemini-4-carbon': ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium', 'gemini-4-hydrogen'],
-    'gemini-4-neon': ['gemini-4-neon', 'gemini-helium', 'gemini-4-hydrogen'],
-    'gemini-helium': ['gemini-helium', 'gemini-4-hydrogen'],
+    'gemini-4-carbon': ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-helium', 'gemini-helium', 'gemini-4-hydrogen'],
+    'gemini-4-neon': ['gemini-4-neon', 'gemini-4-helium', 'gemini-helium', 'gemini-4-hydrogen'],
+    'gemini-4-helium': ['gemini-4-helium', 'gemini-helium', 'gemini-4-hydrogen'],
+    'gemini-helium': ['gemini-helium', 'gemini-4-helium', 'gemini-4-hydrogen'],
     'gemini-4-hydrogen': ['gemini-4-hydrogen'],
 }
+
+HTN_RSS_FEEDS = (
+    'https://www.antaranews.com/rss/hukum.xml',
+    'https://www.antaranews.com/rss/politik.xml',
+    'https://feeds.bbci.co.uk/indonesia/rss.xml',
+    'https://www.cnnindonesia.com/nasional/rss',
+)
+
+JAWA_RSS_FEEDS = (
+    'https://www.antaranews.com/rss/hiburan.xml',
+    'https://feeds.bbci.co.uk/indonesia/rss.xml',
+    'https://www.cnnindonesia.com/nasional/rss',
+)
+
+HTN_KEYWORDS = (
+    'hukum',
+    'konstitusi',
+    'mahkamah',
+    'dpr',
+    'undang-undang',
+    'uu ',
+    'pemilu',
+    'pilkada',
+    'kpk',
+    'kuhp',
+    'presiden',
+    'menteri',
+    'negara',
+    'otonomi',
+    'hakim',
+    'kejaksaan',
+    'kpu',
+    'bawaslu',
+    'peraturan',
+    'putusan',
+    'uji materi',
+    'parlemen',
+    'legislasi',
+    'pemerintah',
+)
+
+JAWA_KEYWORDS = (
+    'jawa',
+    'keraton',
+    'wayang',
+    'batik',
+    'keris',
+    'gamelan',
+    'sejarah',
+    'budaya',
+    'tradisi',
+    'adat',
+    'candi',
+    'sunda',
+    'majapahit',
+    'mataram',
+    'santet',
+    'primbon',
+    'mistis',
+    'borobudur',
+    'prambanan',
+    'jogja',
+    'yogyakarta',
+    'solo',
+    'surakarta',
+)
+
+HTN_WIKI_SEEDS = (
+    'Mahkamah Konstitusi Republik Indonesia',
+    'Undang-Undang Dasar Negara Republik Indonesia Tahun 1945',
+    'Dewan Perwakilan Rakyat Republik Indonesia',
+    'Otonomi daerah di Indonesia',
+    'Sistem presidensial',
+    'Pemilihan umum di Indonesia',
+    'Hak uji materiil',
+    'Komisi Yudisial Republik Indonesia',
+    'Majelis Permusyawaratan Rakyat Republik Indonesia',
+    'Dewan Perwakilan Daerah Republik Indonesia',
+    'Peraturan Pemerintah Pengganti Undang-Undang',
+    'Mahkamah Agung Republik Indonesia',
+    'Badan Pemeriksa Keuangan Republik Indonesia',
+    'Pemisahan kekuasaan',
+    'Negara hukum',
+    'Kedaulatan rakyat',
+    'Hierarki peraturan perundang-undangan di Indonesia',
+    'Komisi Pemilihan Umum',
+    'Badan Pengawas Pemilihan Umum',
+    'Komisi Pemberantasan Korupsi Republik Indonesia',
+    'Kementerian di Indonesia',
+    'Pemerintahan daerah di Indonesia',
+    'Asas-asas umum pemerintahan yang baik',
+    'Hak asasi manusia di Indonesia',
+    'Peradilan tata usaha negara',
+)
+
+JAWA_WIKI_SEEDS = (
+    'Majapahit',
+    'Kesultanan Mataram',
+    'Kerajaan Singhasari',
+    'Kerajaan Sunda',
+    'Kesultanan Demak',
+    'Kerajaan Medang',
+    'Kerajaan Kadiri',
+    'Primbon',
+    'Kejawen',
+    'Wayang kulit',
+    'Keris',
+    'Babad Tanah Jawi',
+    'Serat Centhini',
+    'Serat Wedhatama',
+    'Sumpah Palapa',
+    'Sekaten',
+    'Ruwatan',
+    'Gamelan Jawa',
+    'Aksara Jawa',
+    'Kalender Jawa',
+    'Macapat',
+    'Wali Sanga',
+    'Borobudur',
+    'Candi Prambanan',
+    'Perjanjian Giyanti',
+    'Perang Diponegoro',
+    'Sihir hitam',
+    'Nyi Roro Kidul',
+    'Gunung Lawu',
+    'Keraton Ngayogyakarta Hadiningrat',
+    'Keraton Surakarta Hadiningrat',
+    'Bedhaya',
+    'Batik',
+    'Reog',
+    'Ludruk',
+    'Ketoprak',
+    'Selametan',
+    'Merti desa',
+    'Kerajaan Pajang',
+    'Kerajaan Blambangan',
+)
+
+STOP_WORDS = frozenset({
+    'dan', 'yang', 'dari', 'atau', 'untuk', 'pada', 'dalam', 'dengan', 'adalah',
+    'tahun', 'indonesia', 'republik', 'bahasa', 'berita', 'sejarah', 'budaya',
+    'hukum', 'tentang', 'sistem', 'kerajaan', 'kesultanan', 'di', 'ke', 'se',
+})
 
 CATEGORY_TRANSLATIONS = {
     'Hukum Tata Negara': 'Constitutional Law',
@@ -67,6 +215,10 @@ CREDIBLE_DOMAINS = (
     'wikipedia.org',
 )
 
+BROWSER_USER_AGENT = (
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+    'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36'
+)
 VERIFY_USER_AGENT = 'Mozilla/5.0 (compatible; khoharrohman-factcheck/1.0; +https://khoharrohman.my.id)'
 
 
@@ -91,9 +243,16 @@ def build_model_chain(requested_model: str) -> list[str]:
 
 def build_gemini_endpoint(api_key: str, model: str = DEFAULT_MODEL) -> str:
     cleaned_model = model.strip() or DEFAULT_MODEL
-    if api_key.strip().startswith('AQ.'):
-        return f'https://aiplatform.googleapis.com/v1/publishers/google/models/{cleaned_model}:generateContent'
     return f'https://generativelanguage.googleapis.com/v1beta/models/{cleaned_model}:generateContent'
+
+
+def build_gemini_endpoints(api_key: str, model: str = DEFAULT_MODEL) -> list[str]:
+    cleaned_model = model.strip() or DEFAULT_MODEL
+    ai_studio = f'https://generativelanguage.googleapis.com/v1beta/models/{cleaned_model}:generateContent'
+    if api_key.strip().startswith('AQ.'):
+        vertex_express = f'https://aiplatform.googleapis.com/v1/publishers/google/models/{cleaned_model}:generateContent'
+        return [ai_studio, vertex_express]
+    return [ai_studio]
 
 
 def resolve_rubric(kind_arg: str, category_arg: str, current_date: date, slot_offset: int = 0) -> tuple[str, str, str]:
@@ -151,7 +310,7 @@ def extract_json_object(raw_text: str) -> dict:
     end = cleaned.rfind('}')
     if start == -1 or end == -1 or end <= start:
         raise ValueError('Gemini response did not contain a valid JSON object.')
-    return json.loads(cleaned[start:end + 1])
+    return json.loads(cleaned[start:end + 1], strict=False)
 
 
 def extract_raw_grounded_chunks(response_data: dict) -> list[dict]:
@@ -266,7 +425,320 @@ def collect_verified_grounded_sources(raw_chunks: list[dict], max_sources: int =
     return verified[:max_sources]
 
 
-def _post_json(url: str, body: dict, headers: dict, timeout: int = 150) -> dict:
+def _significant_tokens(text: str) -> set[str]:
+    words = re.findall(r'[a-z0-9]+', (text or '').lower())
+    return {w for w in words if len(w) >= 4 and w not in STOP_WORDS}
+
+
+def _host_label(url: str) -> str:
+    try:
+        host = (urllib.parse.urlparse(url).hostname or '').lower()
+    except ValueError:
+        return 'Sumber'
+    if 'antaranews.com' in host:
+        return 'ANTARA News'
+    if 'bbc.com' in host or 'bbci.co.uk' in host:
+        return 'BBC News Indonesia'
+    if 'cnnindonesia.com' in host:
+        return 'CNN Indonesia'
+    if 'wikipedia.org' in host:
+        return 'Wikipedia Bahasa Indonesia'
+    if 'tempo.co' in host:
+        return 'Tempo'
+    return host.removeprefix('www.') or 'Sumber'
+
+
+def fetch_html_article_text(url: str, max_chars: int = 2200, timeout: int = 12) -> str:
+    req = urllib.request.Request(url, headers={'User-Agent': BROWSER_USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = getattr(resp, 'status', None) or (resp.getcode() if hasattr(resp, 'getcode') else 200)
+            if not (200 <= int(status) < 400):
+                return ''
+            raw = resp.read().decode('utf-8', errors='replace')
+    except Exception:
+        return ''
+
+    cleaned = re.sub(r'<(script|style|noscript|header|nav|footer)\b[^>]*>.*?</\1>', ' ', raw, flags=re.S | re.I)
+    paras = re.findall(r'<p\b[^>]*>(.*?)</p>', cleaned, flags=re.S | re.I)
+    pieces: list[str] = []
+    total = 0
+    for p in paras:
+        txt = html.unescape(re.sub(r'<[^>]+>', ' ', p))
+        txt = re.sub(r'\s+', ' ', txt).strip()
+        if len(txt) <= 55:
+            continue
+        if any(skip in txt.lower() for skip in ('search history', 'copyright', 'hak cipta', 'baca juga:', 'advertisement', 'cookie')):
+            continue
+        pieces.append(sanitize_dashes(txt))
+        total += len(txt) + 1
+        if total >= max_chars:
+            break
+    return ' '.join(pieces)[:max_chars].strip()
+
+
+def fetch_wikipedia_id_sources(query: str, limit: int = 3, max_chars: int = 2400) -> list[dict]:
+    if not query or not query.strip():
+        return []
+    encoded_q = urllib.parse.quote(query.strip())
+    search_url = (
+        f'https://id.wikipedia.org/w/api.php?action=query&list=search'
+        f'&srsearch={encoded_q}&srlimit={max(limit, 4)}&format=json'
+    )
+    req = urllib.request.Request(search_url, headers={'User-Agent': VERIFY_USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+    except Exception:
+        return []
+
+    hits = (data.get('query') or {}).get('search') or []
+    results: list[dict] = []
+    seen: set[str] = set()
+    for hit in hits:
+        if len(results) >= limit:
+            break
+        title = str(hit.get('title') or '').strip()
+        if not title or title.lower() in seen:
+            continue
+        seen.add(title.lower())
+        encoded_t = urllib.parse.quote(title)
+        detail_url = (
+            f'https://id.wikipedia.org/w/api.php?action=query&prop=extracts|info'
+            f'&inprop=url&explaintext=1&exchars={max_chars}&titles={encoded_t}&format=json'
+        )
+        req2 = urllib.request.Request(detail_url, headers={'User-Agent': VERIFY_USER_AGENT})
+        try:
+            with urllib.request.urlopen(req2, timeout=12) as resp2:
+                d2 = json.loads(resp2.read().decode('utf-8'))
+            pages = (d2.get('query') or {}).get('pages') or {}
+            page = next(iter(pages.values()), {})
+        except Exception:
+            continue
+        fullurl = str(page.get('fullurl') or '').strip()
+        extract = sanitize_dashes(re.sub(r'\s+', ' ', str(page.get('extract') or '')).strip())
+        if not fullurl.startswith('https://') or len(extract) < 200:
+            continue
+        is_live, final_url = verify_source_url(fullurl)
+        if not is_live or not final_url:
+            continue
+        results.append({
+            'label': sanitize_dashes(f'Wikipedia Bahasa Indonesia: {title}'),
+            'url': final_url,
+            'snippet': extract[:max_chars],
+        })
+    return results
+
+
+def fetch_rss_sources(
+    feed_urls: tuple[str, ...],
+    keywords: tuple[str, ...],
+    existing_titles_lower: list[str],
+    topic: str = '',
+    limit: int = 2,
+) -> list[dict]:
+    topic_tokens = _significant_tokens(topic)
+    existing_token_sets = [_significant_tokens(t) for t in existing_titles_lower]
+    candidates: list[dict] = []
+
+    for feed_url in feed_urls:
+        req = urllib.request.Request(feed_url, headers={'User-Agent': BROWSER_USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw = resp.read()
+            root = ET.fromstring(raw)
+        except Exception:
+            continue
+
+        for item in root.findall('.//item')[:30]:
+            title = sanitize_dashes(re.sub(r'\s+', ' ', (item.findtext('title') or '').strip()))
+            link = (item.findtext('link') or '').strip().split('?')[0]
+            desc = sanitize_dashes(html.unescape(re.sub(r'<[^>]+>', ' ', (item.findtext('description') or '').strip())))
+            if not title or not link.startswith(('https://', 'http://')):
+                continue
+
+            item_tokens = _significant_tokens(title)
+            if item_tokens and any(
+                len(item_tokens & ex) >= max(2, min(len(item_tokens), len(ex)) * 0.6)
+                for ex in existing_token_sets
+                if ex
+            ):
+                continue
+
+            blob = f'{title} {desc}'.lower()
+            score = 0
+            if topic_tokens:
+                overlap = len(item_tokens & topic_tokens) + sum(1 for tok in topic_tokens if tok in blob)
+                if overlap == 0:
+                    continue
+                score += overlap * 10
+            kw_hits = sum(1 for kw in keywords if kw in blob)
+            if not topic_tokens and kw_hits == 0:
+                continue
+            score += kw_hits
+            candidates.append({'score': score, 'title': title, 'link': link})
+
+    candidates.sort(key=lambda c: c['score'], reverse=True)
+    verified: list[dict] = []
+    seen_urls: set[str] = set()
+    for cand in candidates:
+        if len(verified) >= limit:
+            break
+        norm = normalize_url_key(cand['link'])
+        if norm in seen_urls:
+            continue
+        is_live, final_url = verify_source_url(cand['link'])
+        if not is_live or not final_url:
+            continue
+        snippet = fetch_html_article_text(final_url, max_chars=2200)
+        if len(snippet) < 200:
+            continue
+        seen_urls.add(normalize_url_key(final_url))
+        verified.append({
+            'label': sanitize_dashes(f"{_host_label(final_url)}: {cand['title']}"),
+            'url': final_url,
+            'snippet': snippet,
+        })
+    return verified
+
+
+def _pick_unused_seed(seeds: tuple[str, ...], existing_items: list[dict], slot_offset: int) -> str:
+    used_blobs = [
+        f"{item.get('title', '')} {item.get('slug', '')}".lower()
+        for item in existing_items
+        if isinstance(item, dict)
+    ]
+    used_token_sets = [_significant_tokens(b) for b in used_blobs]
+    total = len(seeds)
+    start_idx = (slot_offset + len(existing_items)) % total
+    for step in range(total):
+        candidate = seeds[(start_idx + step) % total]
+        c_tokens = _significant_tokens(candidate)
+        if not c_tokens:
+            return candidate
+        already_used = any(
+            len(c_tokens & u) >= max(2, len(c_tokens))
+            or (len(c_tokens) == 1 and next(iter(c_tokens)) in blob)
+            for u, blob in zip(used_token_sets, used_blobs)
+        )
+        if not already_used:
+            return candidate
+    return seeds[start_idx]
+
+
+def gather_free_web_grounding(
+    category: str,
+    topic: str,
+    existing_items: list[dict],
+    slot_offset: int = 0,
+    min_sources: int = DEFAULT_MIN_SOURCES,
+) -> tuple[list[dict], str, str]:
+    """Fetch live verified sources from public Indonesian RSS feeds and Wikipedia ID API.
+    Used when Gemini built-in google_search grounding hits Free Tier quota (HTTP 429).
+    Returns (verified_sources_no_snippet, evidence_text, topic_hint).
+    """
+    existing_titles_lower = [
+        str(item.get('title') or '').lower()
+        for item in existing_items
+        if isinstance(item, dict) and item.get('title')
+    ]
+    is_jawa = any(k in (category or '').lower() for k in ('jawa', 'sunda', 'budaya', 'sejarah'))
+    topic_clean = (topic or '').strip()
+    collected: list[dict] = []
+    seen_urls: set[str] = set()
+
+    def add_items(items: list[dict]) -> None:
+        for it in items:
+            norm = normalize_url_key(it['url'])
+            if norm in seen_urls:
+                continue
+            seen_urls.add(norm)
+            collected.append(it)
+
+    if is_jawa:
+        chosen_seed = topic_clean or _pick_unused_seed(JAWA_WIKI_SEEDS, existing_items, slot_offset)
+        topic_hint = chosen_seed
+        add_items(fetch_wikipedia_id_sources(chosen_seed, limit=3, max_chars=2400))
+        if len(collected) < 3:
+            add_items(fetch_rss_sources(JAWA_RSS_FEEDS, JAWA_KEYWORDS, existing_titles_lower, topic=chosen_seed, limit=1))
+        if len(collected) < min_sources:
+            fallback_seed = _pick_unused_seed(JAWA_WIKI_SEEDS, existing_items, slot_offset + 7)
+            add_items(fetch_wikipedia_id_sources(fallback_seed, limit=2, max_chars=2200))
+    else:
+        chosen_seed = topic_clean or _pick_unused_seed(HTN_WIKI_SEEDS, existing_items, slot_offset)
+        rss_items = fetch_rss_sources(HTN_RSS_FEEDS, HTN_KEYWORDS, existing_titles_lower, topic=topic_clean, limit=2)
+        add_items(rss_items)
+        wiki_query = topic_clean or (rss_items[0]['label'].split(':', 1)[-1].strip() if rss_items else chosen_seed)
+        add_items(fetch_wikipedia_id_sources(wiki_query, limit=2, max_chars=2400))
+        if len(collected) < min_sources + 1:
+            add_items(fetch_wikipedia_id_sources(chosen_seed, limit=2, max_chars=2400))
+        topic_hint = topic_clean or (
+            f"Analisis berbasis isu hukum/kebijakan terkini dan rujukan konstitusi: {rss_items[0]['label'].split(':', 1)[-1].strip()}"
+            if rss_items
+            else chosen_seed
+        )
+
+    collected = collected[:5]
+    if len(collected) < min_sources:
+        raise RuntimeError(
+            f'Live web grounding fallback failed: only {len(collected)} verified live source(s) '
+            f'gathered (minimum required: {min_sources}).'
+        )
+
+    evidence_blocks = []
+    for idx, src in enumerate(collected, start=1):
+        evidence_blocks.append(
+            f"[Sumber {idx}] {src['label']}\nURL: {src['url']}\nKutipan terverifikasi:\n{src['snippet']}"
+        )
+    evidence_text = '\n\n'.join(evidence_blocks)
+    verified_sources = [{'label': s['label'], 'url': s['url']} for s in collected]
+    return (verified_sources, evidence_text, topic_hint)
+
+
+def gather_revision_web_evidence(existing_article: dict, min_sources: int = DEFAULT_MIN_SOURCES) -> tuple[list[dict], str]:
+    collected: list[dict] = []
+    seen_urls: set[str] = set()
+    for prev_src in (existing_article.get('sources') or []):
+        if not isinstance(prev_src, dict):
+            continue
+        label = str(prev_src.get('label') or '').strip()
+        raw_url = str(prev_src.get('url') or '').strip()
+        if not label or not raw_url:
+            continue
+        is_live, final_url = verify_source_url(raw_url)
+        if not is_live or not final_url:
+            continue
+        norm = normalize_url_key(final_url)
+        if norm in seen_urls:
+            continue
+        snippet = fetch_html_article_text(final_url, max_chars=2000)
+        if len(snippet) < 120:
+            snippet = f'Sumber resmi terverifikasi: {label} ({final_url}).'
+        seen_urls.add(norm)
+        collected.append({'label': sanitize_dashes(label), 'url': final_url, 'snippet': snippet})
+
+    if len(collected) < min_sources:
+        wiki_q = str(existing_article.get('title') or existing_article.get('category') or '').strip()
+        for src in fetch_wikipedia_id_sources(wiki_q, limit=3, max_chars=2200):
+            norm = normalize_url_key(src['url'])
+            if norm not in seen_urls:
+                seen_urls.add(norm)
+                collected.append(src)
+
+    collected = collected[:5]
+    if len(collected) < min_sources:
+        raise RuntimeError(
+            f'Strict grounding gate failed during revision: only {len(collected)} live verified source(s) '
+            f'found (minimum required: {min_sources}).'
+        )
+    evidence_text = '\n\n'.join(
+        f"[Sumber {idx}] {s['label']}\nURL: {s['url']}\nKutipan terverifikasi:\n{s['snippet']}"
+        for idx, s in enumerate(collected, start=1)
+    )
+    return ([{'label': s['label'], 'url': s['url']} for s in collected], evidence_text)
+
+
+def _post_json(url: str, body: dict, headers: dict, timeout: int = 90) -> dict:
     req = urllib.request.Request(
         url,
         data=json.dumps(body, ensure_ascii=False).encode('utf-8'),
@@ -294,33 +766,59 @@ def call_gemini_with_fallback(
         'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
         'generationConfig': {
             'temperature': temperature,
-            'maxOutputTokens': 8192,
+            'maxOutputTokens': 24576,
         },
     }
     if kind == 'nonfiksi' and require_grounding:
         body['tools'] = [{'google_search': {}}]
+    else:
+        body['generationConfig']['responseMimeType'] = 'application/json'
 
     failures: list[str] = []
     for model in model_chain:
-        endpoint = build_gemini_endpoint(api_key, model)
-        try:
-            resp = _post_json(endpoint, body, headers)
-            return (resp, model)
-        except urllib.error.HTTPError as exc:
-            status = exc.code
-            if status in (400, 403, 404, 429):
-                print(
-                    f"Model '{model}' unavailable (HTTP {status}); trying next model in allowed chain.",
-                    file=sys.stderr,
-                )
-                failures.append(f'{model}:HTTP {status}')
-                continue
-            err_body = exc.read().decode('utf-8', errors='replace')[:300]
-            raise RuntimeError(f"Gemini API failed on '{model}' with HTTP {status}: {err_body}") from exc
-        except Exception as exc:
-            print(f"Model '{model}' request failed ({type(exc).__name__}); trying next model.", file=sys.stderr)
-            failures.append(f'{model}:{type(exc).__name__}')
-            continue
+        endpoints = build_gemini_endpoints(api_key, model)
+        for ep_idx, endpoint in enumerate(endpoints):
+            retried_503 = False
+            while True:
+                try:
+                    resp = _post_json(endpoint, body, headers)
+                    return (resp, model)
+                except urllib.error.HTTPError as exc:
+                    status = exc.code
+                    if status == 503 and not retried_503:
+                        retried_503 = True
+                        print(
+                            f"Model '{model}' busy (HTTP 503); retrying once in 4s.",
+                            file=sys.stderr,
+                        )
+                        time.sleep(4)
+                        continue
+                    if status in (401, 403) and ep_idx + 1 < len(endpoints):
+                        print(
+                            f"Model '{model}' returned HTTP {status} on primary endpoint; trying fallback endpoint.",
+                            file=sys.stderr,
+                        )
+                        break
+                    if status in (400, 401, 403, 404, 429, 503):
+                        print(
+                            f"Model '{model}' unavailable (HTTP {status}); trying next model in allowed chain.",
+                            file=sys.stderr,
+                        )
+                        failures.append(f'{model}:HTTP {status}')
+                        ep_idx = len(endpoints)
+                        break
+                    err_body = exc.read().decode('utf-8', errors='replace')[:300]
+                    raise RuntimeError(f"Gemini API failed on '{model}' with HTTP {status}: {err_body}") from exc
+                except Exception as exc:
+                    print(
+                        f"Model '{model}' request failed ({type(exc).__name__}); trying next model.",
+                        file=sys.stderr,
+                    )
+                    failures.append(f'{model}:{type(exc).__name__}')
+                    ep_idx = len(endpoints)
+                    break
+            if ep_idx >= len(endpoints):
+                break
 
     raise RuntimeError(
         'All allowed Gemini models failed (refusing to fall back to Flash): ' + ', '.join(failures)
@@ -343,7 +841,15 @@ def extract_model_text(response_data: dict) -> str:
     return combined
 
 
-def build_prompt(kind: str, category: str, category_en: str, topic: str, existing_items: list[dict], current_date: str) -> str:
+def build_prompt(
+    kind: str,
+    category: str,
+    category_en: str,
+    topic: str,
+    existing_items: list[dict],
+    current_date: str,
+    grounded_evidence: str = '',
+) -> str:
     recent_titles = [
         f"- {item.get('title', '').strip()} (slug: {item.get('slug', '').strip()})"
         for item in existing_items[:80]
@@ -356,14 +862,26 @@ def build_prompt(kind: str, category: str, category_en: str, topic: str, existin
         else 'Pilih satu topik segar, tajam, relevan, dan belum pernah dibahas pada daftar artikel yang sudah terbit.'
     )
 
+    evidence_section = ''
     if kind == 'nonfiksi':
-        style_guide = (
-            'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan mudah dibaca untuk publik Indonesia. '
-            'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul (type: "heading"). '
-            'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan pengadilan, tanggal, dan nama tokoh yang terverifikasi '
-            'melalui hasil pencarian Google Search. Jika suatu detail angka/tanggal tidak pasti, jangan menebak dan jangan ditulis. '
-            'Prioritaskan sumber resmi (.go.id, mkri.id, peraturan.bpk.go.id, .ac.id) dan media kredibel.'
-        )
+        if grounded_evidence.strip():
+            style_guide = (
+                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan mudah dibaca untuk publik Indonesia. '
+                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul (type: "heading"). '
+                'WAJIB HANYA menuliskan fakta, nomor UU/pasal, nomor putusan pengadilan, tanggal, tahun sejarah, angka, dan nama tokoh '
+                'yang TERCANTUM secara eksplisit dalam BAHAN REFERENSI TERVERIFIKASI di bawah. Jangan menambahkan klaim faktual/angka/nomor '
+                'di luar bahan tersebut. Jika tidak ada dalam bahan, jangan ditulis. Biarkan "sources": [] karena sistem otomatis memasang '
+                'URL terverifikasi.'
+            )
+            evidence_section = f'\n\nBAHAN REFERENSI TERVERIFIKASI (sumber langsung HTTP 200):\n{grounded_evidence.strip()}\n'
+        else:
+            style_guide = (
+                'Tulis esai nonfiksi yang bernas, akurat, berimbang, dan mudah dibaca untuk publik Indonesia. '
+                'Gunakan 6 sampai 9 blok isi yang terdiri dari paragraf analitis serta 2 sampai 3 subjudul (type: "heading"). '
+                'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan pengadilan, tanggal, dan nama tokoh yang terverifikasi '
+                'melalui hasil pencarian Google Search. Jika suatu detail angka/tanggal tidak pasti, jangan menebak dan jangan ditulis. '
+                'Prioritaskan sumber resmi (.go.id, mkri.id, peraturan.bpk.go.id, .ac.id) dan media kredibel.'
+            )
     else:
         style_guide = (
             'Tulis cerita pendek fiksi sastra Indonesia yang hidup, atmosferik, dan berlatar tradisi/budaya Jawa atau Sunda. '
@@ -381,7 +899,8 @@ def build_prompt(kind: str, category: str, category_en: str, topic: str, existin
         f'- kind: "{kind}"\n'
         f'- category: "{category}"\n'
         f'- categoryEn: "{cat_en_hint}"\n'
-        f'- {topic_instruction}\n\n'
+        f'- {topic_instruction}'
+        f'{evidence_section}\n\n'
         f'Aturan editorial wajib:\n'
         f'1. {style_guide}\n'
         f'2. DILARANG memakai tanda em-dash (karakter garis panjang) atau en-dash di seluruh teks (gunakan koma, titik, titik dua, atau tanda hubung biasa "-").\n'
@@ -406,19 +925,36 @@ def build_prompt(kind: str, category: str, category_en: str, topic: str, existin
     )
 
 
-def build_factcheck_prompt(draft: dict, verified_sources: list[dict], current_date: str) -> str:
+def build_factcheck_prompt(
+    draft: dict,
+    verified_sources: list[dict],
+    current_date: str,
+    grounded_evidence: str = '',
+) -> str:
     sources_text = '\n'.join(f"- {s['label']} ({s['url']})" for s in verified_sources)
     draft_json = json.dumps(draft, indent=2, ensure_ascii=False)
+    evidence_block = (
+        f'\n\nBAHAN REFERENSI TERVERIFIKASI (sumber langsung HTTP 200):\n{grounded_evidence.strip()}\n'
+        if grounded_evidence.strip()
+        else ''
+    )
+    verify_instruction = (
+        '1. Periksa SETIAP nomor undang-undang, nomor pasal, nomor putusan pengadilan, tanggal, tahun sejarah, nama tokoh, nama lembaga, '
+        'dan angka statistik HANYA terhadap bahan referensi terverifikasi di atas.'
+        if grounded_evidence.strip()
+        else '1. Periksa SETIAP nomor undang-undang, nomor pasal, nomor putusan pengadilan, tanggal, nama tokoh, nama lembaga, dan angka statistik '
+        'menggunakan pencarian Google Search dan daftar sumber terverifikasi di atas.'
+    )
     return (
         f'Anda adalah editor pemeriksa fakta independen (fact-checker) untuk khoharrohman.my.id. Tanggal: {current_date}.\n\n'
-        f'Daftar sumber terverifikasi dari Google Search (satu-satunya sumber resmi yang diakui):\n{sources_text}\n\n'
+        f'Daftar sumber terverifikasi (satu-satunya sumber resmi yang diakui):\n{sources_text}'
+        f'{evidence_block}\n\n'
         f'Draf artikel yang harus diaudit:\n{draft_json}\n\n'
         'Tugas audit:\n'
-        '1. Periksa SETIAP nomor undang-undang, nomor pasal, nomor putusan pengadilan, tanggal, nama tokoh, nama lembaga, dan angka statistik '
-        'menggunakan pencarian Google Search dan daftar sumber terverifikasi di atas.\n'
-        '2. Jika ada klaim/nomor/tanggal yang salah atau tidak dapat diverifikasi, perbaiki atau hapus/lunakkan klaim itu di `revisedArticle`, '
+        f'{verify_instruction}\n'
+        '2. Jika ada klaim/nomor/tanggal yang salah atau tidak dapat diverifikasi dalam sumber, perbaiki atau hapus/lunakkan klaim itu di `revisedArticle`, '
         'lalu catat ringkas di `corrections`.\n'
-        '3. Jika draf memuat fabrikasi berat atau tidak didukung sumber terverifikasi, set `approved: false` dan `confidence: "low"`.\n'
+        '3. Jika draf memuat fabrikasi berat atau bertentangan dengan sumber terverifikasi, set `approved: false` dan `confidence: "low"`.\n'
         '4. DILARANG menggunakan tanda em-dash atau en-dash.\n'
         '5. Jangan menambahkan URL baru buatan sendiri ke `sources` (biarkan sistem memakai daftar sumber terverifikasi).\n\n'
         'Keluarkan HANYA 1 objek JSON valid dengan skema persis:\n'
@@ -459,16 +995,23 @@ def audit_nonfiksi_draft(
     draft_payload: dict,
     verified_sources: list[dict],
     current_date: str,
+    require_grounding: bool = True,
+    grounded_evidence: str = '',
 ) -> tuple[dict, dict]:
     ordered_audit_chain = [model_used] + [m for m in model_chain if m != model_used]
-    audit_prompt = build_factcheck_prompt(draft_payload, verified_sources, current_date)
+    audit_prompt = build_factcheck_prompt(
+        draft_payload,
+        verified_sources,
+        current_date,
+        grounded_evidence=grounded_evidence,
+    )
     audit_resp, audit_model = call_gemini_with_fallback(
         api_key=api_key,
         model_chain=ordered_audit_chain,
         prompt=audit_prompt,
         kind='nonfiksi',
         temperature=0.2,
-        require_grounding=True,
+        require_grounding=require_grounding,
     )
     audit_json = sanitize_value(extract_json_object(extract_model_text(audit_resp)))
     approved = bool(audit_json.get('approved', False))
@@ -493,20 +1036,34 @@ def audit_nonfiksi_draft(
     return (sanitize_value(revised), audit_info)
 
 
-def build_revision_prompt(existing_article: dict, revision_notes: str, current_date: str) -> str:
+def build_revision_prompt(
+    existing_article: dict,
+    revision_notes: str,
+    current_date: str,
+    grounded_evidence: str = '',
+) -> str:
     article_json = json.dumps(existing_article, indent=2, ensure_ascii=False)
     kind = existing_article.get('kind', 'nonfiksi')
+    evidence_section = ''
     if kind == 'nonfiksi':
-        grounding_rule = (
-            'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan, tanggal, dan nama tokoh yang terverifikasi '
-            'melalui pencarian Google Search dan sumber resmi. Jangan menambahkan URL palsu ke `sources`.'
-        )
+        if grounded_evidence.strip():
+            grounding_rule = (
+                'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan, tanggal, dan nama tokoh yang tercantum dalam '
+                'BAHAN REFERENSI TERVERIFIKASI di bawah. Jangan menambahkan URL palsu ke `sources`.'
+            )
+            evidence_section = f'\n\nBAHAN REFERENSI TERVERIFIKASI:\n{grounded_evidence.strip()}\n'
+        else:
+            grounding_rule = (
+                'WAJIB hanya menuliskan fakta, nomor UU/pasal, nomor putusan, tanggal, dan nama tokoh yang terverifikasi '
+                'melalui pencarian Google Search dan sumber resmi. Jangan menambahkan URL palsu ke `sources`.'
+            )
     else:
         grounding_rule = 'Pertahankan sebagai karya fiksi sastra imajinatif berlatar Jawa/Sunda dan biarkan `sources` kosong ([]).'
 
     return (
         f'Anda adalah editor dan penulis utama untuk laman resmi khoharrohman.my.id. Tanggal: {current_date}.\n\n'
-        f'Berikut draf artikel saat ini yang diminta untuk direvisi oleh penulis:\n{article_json}\n\n'
+        f'Berikut draf artikel saat ini yang diminta untuk direvisi oleh penulis:\n{article_json}'
+        f'{evidence_section}\n\n'
         f'CATATAN REVISI DARI PENULIS (WAJIB diikuti dengan tepat):\n"{revision_notes.strip()}"\n\n'
         f'Aturan revisi wajib:\n'
         f'1. Terapkan semua arahan revisi penulis secara menyeluruh sambil menjaga keselarasan dwibahasa (Bahasa Indonesia + Bahasa Inggris).\n'
@@ -544,42 +1101,84 @@ def revise_article_with_report(
     slug = str(existing_article.get('slug') or '').strip()
     published_at = str(existing_article.get('publishedAt') or date_str).strip()
 
-    prompt = build_revision_prompt(existing_article, revision_notes, date_str)
-    stage1_resp, model_used = call_gemini_with_fallback(
-        api_key=api_key,
-        model_chain=model_chain,
-        prompt=prompt,
-        kind=kind,
-        temperature=0.35 if kind == 'nonfiksi' else 0.75,
-        require_grounding=(kind == 'nonfiksi'),
-    )
-    draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
-
+    grounding_mode = 'none_fiction'
     if kind == 'nonfiksi':
-        # Combine newly grounded chunks with existing verified sources, then re-verify live HTTP status
-        combined_chunks = extract_raw_grounded_chunks(stage1_resp)
-        for prev_src in (existing_article.get('sources') or []):
-            if isinstance(prev_src, dict) and prev_src.get('label') and prev_src.get('url'):
-                combined_chunks.append({'label': str(prev_src['label']), 'url': str(prev_src['url'])})
-        verified_sources = collect_verified_grounded_sources(combined_chunks, max_sources=6)
-        if len(verified_sources) < min_sources:
-            raise RuntimeError(
-                f'Strict grounding gate failed during revision: only {len(verified_sources)} live verified source(s) '
-                f'found (minimum required: {min_sources}).'
+        prompt = build_revision_prompt(existing_article, revision_notes, date_str)
+        try:
+            stage1_resp, model_used = call_gemini_with_fallback(
+                api_key=api_key,
+                model_chain=model_chain,
+                prompt=prompt,
+                kind=kind,
+                temperature=0.35,
+                require_grounding=True,
             )
-
-        revised_article, audit_info = audit_nonfiksi_draft(
-            api_key=api_key,
-            model_used=model_used,
-            model_chain=model_chain,
-            draft_payload=draft_raw,
-            verified_sources=verified_sources,
-            current_date=date_str,
-        )
+            grounding_mode = 'google_search'
+            draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+            combined_chunks = extract_raw_grounded_chunks(stage1_resp)
+            for prev_src in (existing_article.get('sources') or []):
+                if isinstance(prev_src, dict) and prev_src.get('label') and prev_src.get('url'):
+                    combined_chunks.append({'label': str(prev_src['label']), 'url': str(prev_src['url'])})
+            verified_sources = collect_verified_grounded_sources(combined_chunks, max_sources=6)
+            if len(verified_sources) < min_sources:
+                raise RuntimeError(
+                    f'Strict grounding gate failed during revision: only {len(verified_sources)} live verified source(s) '
+                    f'found (minimum required: {min_sources}).'
+                )
+            revised_article, audit_info = audit_nonfiksi_draft(
+                api_key=api_key,
+                model_used=model_used,
+                model_chain=model_chain,
+                draft_payload=draft_raw,
+                verified_sources=verified_sources,
+                current_date=date_str,
+                require_grounding=True,
+            )
+        except RuntimeError:
+            print(
+                'Native Google Search grounding unavailable during revision; using live web source evidence fallback.',
+                file=sys.stderr,
+            )
+            grounding_mode = 'live_web_sources'
+            verified_sources, evidence_text = gather_revision_web_evidence(existing_article, min_sources=min_sources)
+            fallback_prompt = build_revision_prompt(
+                existing_article,
+                revision_notes,
+                date_str,
+                grounded_evidence=evidence_text,
+            )
+            stage1_resp, model_used = call_gemini_with_fallback(
+                api_key=api_key,
+                model_chain=model_chain,
+                prompt=fallback_prompt,
+                kind=kind,
+                temperature=0.35,
+                require_grounding=False,
+            )
+            draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+            revised_article, audit_info = audit_nonfiksi_draft(
+                api_key=api_key,
+                model_used=model_used,
+                model_chain=model_chain,
+                draft_payload=draft_raw,
+                verified_sources=verified_sources,
+                current_date=date_str,
+                require_grounding=False,
+                grounded_evidence=evidence_text,
+            )
         article_raw = revised_article
         final_sources = verified_sources
     else:
-        article_raw = draft_raw
+        prompt = build_revision_prompt(existing_article, revision_notes, date_str)
+        stage1_resp, model_used = call_gemini_with_fallback(
+            api_key=api_key,
+            model_chain=model_chain,
+            prompt=prompt,
+            kind=kind,
+            temperature=0.75,
+            require_grounding=False,
+        )
+        article_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
         final_sources = []
         audit_info = {
             'auditModelUsed': None,
@@ -628,6 +1227,7 @@ def revise_article_with_report(
         'excerpt': clean_entry['excerpt'],
         'modelUsed': model_used,
         'auditModelUsed': audit_info['auditModelUsed'],
+        'groundingMode': grounding_mode,
         'confidence': audit_info['confidence'],
         'verifiedSources': final_sources,
         'corrections': audit_info['corrections'],
@@ -668,41 +1268,90 @@ def generate_article_with_report(
                 existing_items.insert(0, art)
     existing_slugs = {str(item.get('slug') or '') for item in existing_items}
 
-    prompt = build_prompt(kind, category, category_en, topic, existing_items, date_str)
-    stage1_resp, model_used = call_gemini_with_fallback(
-        api_key=api_key,
-        model_chain=model_chain,
-        prompt=prompt,
-        kind=kind,
-        temperature=0.45 if kind == 'nonfiksi' else 0.85,
-        require_grounding=(kind == 'nonfiksi'),
-    )
-
-    draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
-
+    grounding_mode = 'none_fiction'
     if kind == 'nonfiksi':
-        raw_chunks = extract_raw_grounded_chunks(stage1_resp)
-        verified_sources = collect_verified_grounded_sources(raw_chunks, max_sources=6)
-        if len(verified_sources) < min_sources:
-            raise RuntimeError(
-                f'Strict grounding gate failed: only {len(verified_sources)} live verified source(s) '
-                f'found (minimum required: {min_sources}). Refusing to generate unverified nonfiction article.'
+        prompt = build_prompt(kind, category, category_en, topic, existing_items, date_str)
+        try:
+            stage1_resp, model_used = call_gemini_with_fallback(
+                api_key=api_key,
+                model_chain=model_chain,
+                prompt=prompt,
+                kind=kind,
+                temperature=0.45,
+                require_grounding=True,
             )
-
-        # Stage 2 fact-check audit pass; always keep verified live sources untouched
-        revised_article, audit_info = audit_nonfiksi_draft(
-            api_key=api_key,
-            model_used=model_used,
-            model_chain=model_chain,
-            draft_payload=draft_raw,
-            verified_sources=verified_sources,
-            current_date=date_str,
-        )
+            grounding_mode = 'google_search'
+            draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+            raw_chunks = extract_raw_grounded_chunks(stage1_resp)
+            verified_sources = collect_verified_grounded_sources(raw_chunks, max_sources=6)
+            if len(verified_sources) < min_sources:
+                raise RuntimeError(
+                    f'Strict grounding gate failed: only {len(verified_sources)} live verified source(s) '
+                    f'found (minimum required: {min_sources}). Refusing to generate unverified nonfiction article.'
+                )
+            revised_article, audit_info = audit_nonfiksi_draft(
+                api_key=api_key,
+                model_used=model_used,
+                model_chain=model_chain,
+                draft_payload=draft_raw,
+                verified_sources=verified_sources,
+                current_date=date_str,
+                require_grounding=True,
+            )
+        except RuntimeError:
+            print(
+                'Native Google Search grounding unavailable (quota/API); switching to live RSS/Wikipedia grounding fallback.',
+                file=sys.stderr,
+            )
+            grounding_mode = 'live_web_sources'
+            verified_sources, evidence_text, topic_hint = gather_free_web_grounding(
+                category=category,
+                topic=topic,
+                existing_items=existing_items,
+                slot_offset=slot_offset,
+                min_sources=min_sources,
+            )
+            fallback_prompt = build_prompt(
+                kind,
+                category,
+                category_en,
+                topic_hint,
+                existing_items,
+                date_str,
+                grounded_evidence=evidence_text,
+            )
+            stage1_resp, model_used = call_gemini_with_fallback(
+                api_key=api_key,
+                model_chain=model_chain,
+                prompt=fallback_prompt,
+                kind=kind,
+                temperature=0.4,
+                require_grounding=False,
+            )
+            draft_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
+            revised_article, audit_info = audit_nonfiksi_draft(
+                api_key=api_key,
+                model_used=model_used,
+                model_chain=model_chain,
+                draft_payload=draft_raw,
+                verified_sources=verified_sources,
+                current_date=date_str,
+                require_grounding=False,
+                grounded_evidence=evidence_text,
+            )
         article_raw = revised_article
         final_sources = verified_sources
     else:
-        article_raw = draft_raw
-        verified_sources = []
+        prompt = build_prompt(kind, category, category_en, topic, existing_items, date_str)
+        stage1_resp, model_used = call_gemini_with_fallback(
+            api_key=api_key,
+            model_chain=model_chain,
+            prompt=prompt,
+            kind=kind,
+            temperature=0.85,
+            require_grounding=False,
+        )
+        article_raw = sanitize_value(extract_json_object(extract_model_text(stage1_resp)))
         final_sources = []
         audit_info = {
             'auditModelUsed': None,
@@ -752,6 +1401,7 @@ def generate_article_with_report(
         'excerpt': clean_entry['excerpt'],
         'modelUsed': model_used,
         'auditModelUsed': audit_info['auditModelUsed'],
+        'groundingMode': grounding_mode,
         'confidence': audit_info['confidence'],
         'verifiedSources': final_sources,
         'corrections': audit_info['corrections'],

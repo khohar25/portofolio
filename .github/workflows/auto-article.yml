@@ -36,6 +36,7 @@ on:
         options:
           - gemini-4-neon
           - gemini-4-carbon
+          - gemini-4-helium
           - gemini-helium
           - gemini-4-hydrogen
         required: true
@@ -151,13 +152,15 @@ jobs:
           CREATED=0
           CONSECUTIVE_FAILS=0
           MAX_CONSECUTIVE_FAILS=4
+          RPM_RETRIED=0
           if [ "$UNTIL_LIMIT" = "true" ]; then
             echo "### Hasil Produksi Stok Sampai Limit (maks. ${BATCH_COUNT})" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Hasil Pembuatan Stok Draf (${BATCH_COUNT} diminta)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          for i in $(seq 0 $((BATCH_COUNT - 1))); do
+          i=0
+          while [ "$i" -lt "$BATCH_COUNT" ]; do
             ITEM_TOPIC=""
             if [ "$BATCH_COUNT" -eq 1 ]; then
               ITEM_TOPIC="$INPUT_TOPIC"
@@ -169,6 +172,12 @@ jobs:
               --output-json /tmp/new-draft.json 2>/tmp/gen.err; then
               cat /tmp/gen.err >&2
               if grep -q "All allowed Gemini models failed" /tmp/gen.err; then
+                if [ "$CREATED" -gt 0 ] && [ "$RPM_RETRIED" -eq 0 ]; then
+                  RPM_RETRIED=1
+                  echo "Limit per menit tercapai sementara setelah ${CREATED} artikel. Cooldown 65 detik lalu coba ulang item $((i + 1))..."
+                  sleep 65
+                  continue
+                fi
                 echo "Batas kuota/limit API Gemini tercapai setelah ${CREATED} artikel. Menghentikan produksi dengan rapi."
                 echo "- Dihentikan otomatis karena limit kuota API Gemini tercapai (${CREATED} artikel berhasil dibuat)." >> "$GITHUB_STEP_SUMMARY"
                 break
@@ -181,11 +190,13 @@ jobs:
                 echo "- Dihentikan otomatis setelah ${MAX_CONSECUTIVE_FAILS} kegagalan beruntun." >> "$GITHUB_STEP_SUMMARY"
                 break
               fi
+              i=$((i + 1))
               sleep 5
               continue
             fi
 
             CONSECUTIVE_FAILS=0
+            RPM_RETRIED=0
             (
               cd /tmp/dq
               git pull --rebase origin draft-queue >/dev/null 2>&1 || true
@@ -204,8 +215,9 @@ jobs:
               git push origin draft-queue || (git pull --rebase origin draft-queue && git push origin draft-queue)
             )
             echo "- Draf \`${DRAFT_ID}\` masuk antrean jadwal 07.00 WIB." >> "$GITHUB_STEP_SUMMARY"
-            if [ "$((i + 1))" -lt "$BATCH_COUNT" ]; then
-              sleep 4
+            i=$((i + 1))
+            if [ "$i" -lt "$BATCH_COUNT" ]; then
+              sleep 12
             fi
           done
 

@@ -10,6 +10,7 @@ const QUEUE_PATH = 'drafts/queue.json';
 const ALLOWED_MODELS = new Set([
   'gemini-4-neon',
   'gemini-4-carbon',
+  'gemini-4-helium',
   'gemini-helium',
   'gemini-4-hydrogen',
 ]);
