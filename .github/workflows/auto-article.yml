@@ -1,0 +1,76 @@
+name: Auto Generate & Publish Article
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-article
+  cancel-in-progress: false
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Kategori utama tulisan (auto = rotasi harian HTN, Sejarah Jawa, Fiksi)"
+        type: choice
+        options:
+          - auto
+          - nonfiksi
+          - fiksi
+        required: true
+        default: auto
+      category:
+        description: "Opsional: Hukum Tata Negara, Sejarah & Budaya Jawa, atau Cerita Fiksi"
+        type: string
+        required: false
+      topic:
+        description: "Opsional: topik khusus yang ingin ditulis"
+        type: string
+        required: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "ERROR: Secret GEMINI_API_KEY belum diisi."
+            echo "Tambahkan di GitHub > Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+
+      - name: Generate and build article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_KIND: ${{ inputs.kind || 'auto' }}
+          INPUT_CATEGORY: ${{ inputs.category || '' }}
+          INPUT_TOPIC: ${{ inputs.topic || '' }}
+        run: python scripts/auto-generate-article.py
+
+      - name: Commit and push daily article
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add berita.json artikel/ index.html sitemap.xml
+            git commit -m "content: auto-publish daily article"
+            git push origin HEAD:main
+          else
+            echo "No changes to commit."
+          fi
