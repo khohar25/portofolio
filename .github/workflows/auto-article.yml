@@ -41,13 +41,13 @@ on:
         type: string
         required: false
       publish_mode:
-        description: "draft_pr = buat Pull Request draf untuk dicek dulu (disarankan); direct_main = langsung tayang ke main"
+        description: "direct_main = langsung tayang otomatis ke main (default); draft_pr = buat Pull Request draf dulu"
         type: choice
         options:
-          - draft_pr
           - direct_main
+          - draft_pr
         required: true
-        default: draft_pr
+        default: direct_main
 
 jobs:
   generate-and-publish:
@@ -152,7 +152,7 @@ jobs:
       - name: Publish draft Pull Request or direct commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PUBLISH_MODE: ${{ inputs.publish_mode || 'draft_pr' }}
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'direct_main' }}
           ARTICLE_SLUG: ${{ steps.meta.outputs.slug }}
           ARTICLE_TITLE: ${{ steps.meta.outputs.title }}
         run: |
@@ -168,6 +168,7 @@ jobs:
             git add berita.json artikel/ index.html sitemap.xml
             git commit -m "content: auto-publish daily article"
             git push origin HEAD:main
+            cat /tmp/pr-body.md >> "$GITHUB_STEP_SUMMARY"
             echo "Published directly to main."
             exit 0
           fi
