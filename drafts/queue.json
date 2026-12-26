@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:41:51+07:00",
+  "updatedAt": "2026-12-26T16:27:08+07:00",
   "drafts": [
     {
       "id": "buntelan-kayu-di-pintu-dam-ngawi",
@@ -2780,6 +2780,468 @@
         "groundingMode": "none_fiction",
         "confidence": "fiction",
         "verifiedSources": [],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "ketika-swasta-tak-lagi-boleh-membebaskan-tanah-proyek-strategis-nasional",
+      "status": "pending_review",
+      "createdAt": "2026-12-26T16:27:08+07:00",
+      "updatedAt": "2026-12-26T16:27:08+07:00",
+      "scheduledAt": "2027-01-05T17:00:00+07:00",
+      "autoPublishAt": "2027-01-05T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "ketika-swasta-tak-lagi-boleh-membebaskan-tanah-proyek-strategis-nasional",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ketika Swasta Tak Lagi Boleh Membebaskan Tanah Proyek Strategis Nasional",
+        "publishedAt": "2026-12-26",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 112/PUU-XXIII/2025 menutup pintu pengadaan tanah Proyek Strategis Nasional oleh korporasi swasta dan memulihkan kendali tata ruang, pangan, serta pengawasan parlemen.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "When Private Corporations Can No Longer Directly Acquire Land for National Strategic Projects",
+        "excerptEn": "Constitutional Court Decision No. 112/PUU-XXIII/2025 bars private corporations from directly acquiring land for National Strategic Projects while restoring spatial planning, food-land safeguards, and legislative oversight.",
+        "sources": [
+          {
+            "label": "Risalah Sidang Pengucapan Putusan Mahkamah Konstitusi Nomor 112/PUU-XXIII/2025 (22 Desember 2026)",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/15466_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf",
+            "labelEn": "Official Hearing Transcript of Constitutional Court Decision No. 112/PUU-XXIII/2025 (December 22, 2026)"
+          },
+          {
+            "label": "Risalah Sidang Pemeriksaan Perkara Nomor 112/PUU-XXIII/2025 Mahkamah Konstitusi RI",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/12926_Risalah-pdf_PERKARA%20NOMOR%20112.PUU-XXIII.2025%20tgl.%2022%20Juli%202025.pdf",
+            "labelEn": "Preliminary Hearing Transcript of Case No. 112/PUU-XXIII/2025, Constitutional Court of Indonesia"
+          },
+          {
+            "label": "Undang-Undang Nomor 6 Tahun 2023 tentang Penetapan Perppu Nomor 2 Tahun 2022 tentang Cipta Kerja menjadi Undang-Undang (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/246523/uu-no-6-tahun-2023",
+            "labelEn": "Law No. 6 of 2023 on the Enactment of Government Regulation in Lieu of Law No. 2 of 2022 on Job Creation (JDIH BPK)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Ketukan palu Ketua Mahkamah Konstitusi Suhartoyo pada Selasa pagi, 22 Desember 2026, mengakhiri salah satu keistimewaan paling kontroversial dalam rezim Undang-Undang Nomor 6 Tahun 2023 tentang Cipta Kerja. Lewat Putusan Nomor 112/PUU-XXIII/2025 yang diajukan koalisi masyarakat sipil, mulai dari YLBHI, WALHI, JATAM, KIARA, FIAN Indonesia, hingga Muhammad Busyro Muqoddas dan warga terdampak, Mahkamah menarik garis pemisah yang selama ini kabur di lapangan: label Proyek Strategis Nasional (PSN) tidak otomatis menyulap proyek komersial menjadi kepentingan umum yang bebas menerabas hak atas tanah warga.",
+            "textEn": "Chief Justice Suhartoyo's gavel on Tuesday morning, December 22, 2026, ended one of the most contentious privileges under Law No. 6 of 2023 on Job Creation. Through Decision No. 112/PUU-XXIII/2025, petitioned by a civil society coalition including YLBHI, WALHI, JATAM, KIARA, FIAN Indonesia, Muhammad Busyro Muqoddas, and affected residents, the Constitutional Court drew a firm line that had long been blurred on the ground: a National Strategic Project (PSN) label does not automatically turn a commercial venture into a public-interest project licensed to override citizens' land rights."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pangkal soalnya terletak pada perluasan rezim pengadaan tanah pasca-Cipta Kerja. Selama beberapa tahun terakhir, penyamaan status PSN dengan pengadaan tanah bagi kepentingan umum membuka celah bagi proyek kawasan industri, pariwisata, hingga kawasan ekonomi khusus berorientasi laba untuk menikmati fasilitas pembebasan lahan negara. Di sejumlah daerah, warga berhadapan langsung dengan korporasi swasta yang mengantongi status strategis nasional, sementara daya tawar pemilik tanah dan masyarakat hukum adat menyempit drastis.",
+            "textEn": "The core problem lay in how the post-Job Creation legal framework expanded land acquisition rules. Over recent years, equating PSN status with public-interest land procurement created an opening for profit-driven industrial estates, tourism zones, and special economic zones to enjoy state-backed land-clearing privileges. In many regions, residents found themselves facing private corporations armed with a national strategic designation, while the bargaining position of landholders and customary communities shrank."
+          },
+          {
+            "type": "heading",
+            "text": "Mengunci Pintu Pembebasan Tanah oleh Korporasi Swasta",
+            "textEn": "Locking Private Corporations Out of Direct Land Procurement"
+          },
+          {
+            "type": "paragraph",
+            "text": "Koreksi paling tajam Mahkamah menyasar Pasal 173 ayat (2) dan ayat (4) beserta Penjelasan Pasal 173 ayat (2) Lampiran Undang-Undang Nomor 6 Tahun 2023. Sebelumnya, penggunaan kata \"antara lain\" dalam penjelasan pasal tersebut membuka katup bagi badan usaha swasta di luar BUMN dan BUMD untuk ikut melakukan pengadaan tanah PSN. Mahkamah menutup rapat celah itu dengan memaknai frasa \"badan usaha\" secara eksklusif sebagai BUMN dan/atau BUMD, sekaligus mengganti frasa \"antara lain\" menjadi \"yaitu\".",
+            "textEn": "The Court's sharpest correction targeted Article 173 paragraphs (2) and (4) along with the Elucidation of Article 173 paragraph (2) in the Annex to Law No. 6 of 2023. Previously, the words \"among others\" in the elucidation opened a valve for private companies outside state-owned and regional-owned enterprises (BUMN and BUMD) to conduct land acquisition for strategic projects. The Court sealed that loophole by restricting \"business entities\" exclusively to BUMN and/or BUMD, and replacing \"among others\" with \"namely\"."
+          },
+          {
+            "type": "paragraph",
+            "text": "Penalaran konstitusional yang dibangun Hakim Konstitusi Saldi Isra dan Enny Nurbaningsih bertumpu pada pembedaan ketat antara tahap pengadaan tanah dalam Pasal 11 dan tahap pembangunan dalam Pasal 12 ayat (1) Undang-Undang Nomor 2 Tahun 2012. Swasta boleh saja dilibatkan lewat skema kerja sama pada tahap konstruksi atau pembangunan fisik, tetapi pengadaan tanahnya wajib tetap berada di tangan pemerintah, BUMN, atau BUMD. Sejalan dengan itu, pada Pasal 10 huruf s sampai dengan huruf x dalam Pasal 123 angka 2 Lampiran Undang-Undang Nomor 6 Tahun 2023, Mahkamah mengubah frasa \"diprakarsai dan/atau dikuasai\" menjadi \"diprakarsai dan dikuasai\" agar proyek kawasan industri atau pariwisata yang semula diinisiasi negara tidak kemudian beralih penguasaannya ke tangan swasta.",
+            "textEn": "The constitutional reasoning delivered by Justices Saldi Isra and Enny Nurbaningsih rests on a strict separation between land procurement under Article 11 and project construction under Article 12 paragraph (1) of Law No. 2 of 2012. Private firms may participate as partners during physical construction, yet land procurement itself must remain strictly with the government, BUMN, or BUMD. Consistently, in Article 10 letters s through x within Article 123 point 2 of the Annex to Law No. 6 of 2023, the Court changed \"initiated and/or controlled\" into \"initiated and controlled\" so that state-initiated industrial or tourism zones cannot later slip under private control."
+          },
+          {
+            "type": "heading",
+            "text": "Lahan Pangan, Tata Ruang, dan Kembalinya Pertimbangan DPR",
+            "textEn": "Food Farmland, Spatial Plans, and the Return of Legislative Consideration"
+          },
+          {
+            "type": "paragraph",
+            "text": "Mahkamah juga membongkar tiga jalur pintas eksekutif lainnya yang selama ini melemahkan prinsip penguasaan negara untuk sebesar-besarnya kemakmuran rakyat dalam Pasal 33 ayat (3) dan ayat (4) UUD 1945. Pertama, pada Pasal 19 ayat (2) dalam Pasal 31 angka 1 dan Pasal 44 ayat (2) dalam Pasal 124 angka 1 Lampiran Undang-Undang Nomor 6 Tahun 2023, status PSN ditegaskan tidak menghapus kewajiban melindungi Lahan Pertanian Pangan Berkelanjutan (LP2B): lahan pengganti wajib setara baik luas maupun kualitas produktivitas dan jaringan irigasinya. Kedua, Mahkamah membatalkan Pasal 34A ayat (2) dalam Pasal 17 angka 18 serta mengunci kebijakan strategis agar tetap tunduk pada daya dukung dan daya tampung lingkungan dalam Rencana Tata Ruang, Rencana Zonasi, serta Kajian Lingkungan Hidup Strategis (KLHS).",
+            "textEn": "The Court also dismantled three executive shortcuts that had weakened state stewardship for the greatest prosperity of the people under Article 33 paragraphs (3) and (4) of the 1945 Constitution. First, regarding Article 19 paragraph (2) in Article 31 point 1 and Article 44 paragraph (2) in Article 124 point 1 of the Annex to Law No. 6 of 2023, PSN status does not waive the duty to protect Sustainable Food Agricultural Land (LP2B): replacement land must match both acreage and irrigation-backed productivity. Second, the Court annulled Article 34A paragraph (2) in Article 17 point 18 and bound strategic policies to environmental carrying capacity within Spatial Plans, Zoning Plans, and Strategic Environmental Assessments."
+          },
+          {
+            "type": "paragraph",
+            "text": "Jalur pintas ketiga yang dikoreksi menyangkut pelepasan kawasan hutan. Sebelumnya, Pasal 19 ayat (2) dalam Pasal 36 angka 3 Lampiran Undang-Undang Nomor 6 Tahun 2023 memangkas keterlibatan DPR dalam perubahan peruntukan kawasan hutan berdampak penting dan bercakupan luas, lalu menggantinya cukup dengan penelitian terpadu di lingkup eksekutif. Mahkamah menilai kajian teknokratis tidak dapat menggantikan fungsi pengawasan demokratis parlemen, sehingga perubahan peruntukan kawasan hutan yang berkonsekuensi strategis bagi kepentingan nasional kembali wajib memperhatikan pertimbangan DPR.",
+            "textEn": "The third corrected shortcut concerns forest-zone conversion. Previously, Article 19 paragraph (2) in Article 36 point 3 of the Annex to Law No. 6 of 2023 stripped the House of Representatives (DPR) of its role in approving major, wide-ranging forest conversions, replacing it solely with an executive-led integrated study. The Court held that technocratic studies cannot substitute for democratic parliamentary oversight, ruling that forest conversions carrying strategic national consequences once again require the consideration of the DPR."
+          },
+          {
+            "type": "paragraph",
+            "text": "Putusan Nomor 112/PUU-XXIII/2025 menempatkan kembali pembangunan infrastruktur pada rel negara hukum yang berimbang. Pemerintah tetap leluasa mempercepat proyek publik yang benar-benar mendesak, namun percepatan itu tak lagi bisa dipinjamkan sebagai karpet merah pembebasan tanah bagi modal swasta atau alasan memotong partisipasi bermakna warga atas ruang hidupnya.",
+            "textEn": "Decision No. 112/PUU-XXIII/2025 places infrastructure development back on balanced constitutional tracks. The government retains room to accelerate genuinely urgent public works, yet acceleration can no longer be lent out as a private land-clearing privilege or used to bypass citizens' meaningful participation over their living space."
+          }
+        ]
+      },
+      "report": {
+        "slug": "ketika-swasta-tak-lagi-boleh-membebaskan-tanah-proyek-strategis-nasional",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Ketika Swasta Tak Lagi Boleh Membebaskan Tanah Proyek Strategis Nasional",
+        "titleEn": "When Private Corporations Can No Longer Directly Acquire Land for National Strategic Projects",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 112/PUU-XXIII/2025 menutup pintu pengadaan tanah Proyek Strategis Nasional oleh korporasi swasta dan memulihkan kendali tata ruang, pangan, serta pengawasan parlemen.",
+        "modelUsed": "gemini-4-carbon",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Risalah Sidang Pengucapan Putusan Mahkamah Konstitusi Nomor 112/PUU-XXIII/2025 (22 Desember 2026)",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/15466_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf",
+            "labelEn": "Official Hearing Transcript of Constitutional Court Decision No. 112/PUU-XXIII/2025 (December 22, 2026)"
+          },
+          {
+            "label": "Risalah Sidang Pemeriksaan Perkara Nomor 112/PUU-XXIII/2025 Mahkamah Konstitusi RI",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/12926_Risalah-pdf_PERKARA%20NOMOR%20112.PUU-XXIII.2025%20tgl.%2022%20Juli%202025.pdf",
+            "labelEn": "Preliminary Hearing Transcript of Case No. 112/PUU-XXIII/2025, Constitutional Court of Indonesia"
+          },
+          {
+            "label": "Undang-Undang Nomor 6 Tahun 2023 tentang Penetapan Perppu Nomor 2 Tahun 2022 tentang Cipta Kerja menjadi Undang-Undang (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/246523/uu-no-6-tahun-2023",
+            "labelEn": "Law No. 6 of 2023 on the Enactment of Government Regulation in Lieu of Law No. 2 of 2022 on Job Creation (JDIH BPK)"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "batas-jabatan-sipil-dan-perbantuan-militer-setelah-koreksi-mk-atas-uu-tni",
+      "status": "pending_review",
+      "createdAt": "2026-12-26T16:27:08+07:00",
+      "updatedAt": "2026-12-26T16:27:08+07:00",
+      "scheduledAt": "2027-01-06T07:00:00+07:00",
+      "autoPublishAt": "2027-01-06T07:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "batas-jabatan-sipil-dan-perbantuan-militer-setelah-koreksi-mk-atas-uu-tni",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Batas Jabatan Sipil dan Perbantuan Militer setelah Koreksi MK atas UU TNI",
+        "publishedAt": "2026-12-26",
+        "excerpt": "Dua putusan Mahkamah Konstitusi pada 22 Desember 2026 menarik garis batas baru atas pelaksanaan Operasi Militer Selain Perang serta penempatan prajurit aktif di lingkungan Mahkamah Agung dalam UU Nomor 3 Tahun 2025.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Limits on Civilian Posts and Military Assistance After the Court's Ruling on the Armed Forces Law",
+        "excerptEn": "Two Constitutional Court rulings on December 22, 2026 draw firm constitutional boundaries on Military Operations Other Than War and active-duty placements at the Supreme Court under Law No. 3 of 2025.",
+        "sources": [
+          {
+            "label": "Undang-Undang Nomor 3 Tahun 2025 tentang Perubahan atas Undang-Undang Nomor 34 Tahun 2004 tentang Tentara Nasional Indonesia (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/319166/uu-no-3-tahun-2025",
+            "labelEn": "Law No. 3 of 2025 Amending Law No. 34 of 2004 on the Indonesian National Armed Forces (JDIH BPK)"
+          },
+          {
+            "label": "Risalah Sidang Pengucapan Putusan Mahkamah Konstitusi Nomor 197/PUU-XXIII/2025 dan Nomor 238/PUU-XXIII/2025 (22 Desember 2026)",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/15466_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf",
+            "labelEn": "Official Hearing Transcript of Constitutional Court Decisions No. 197/PUU-XXIII/2025 and No. 238/PUU-XXIII/2025 (December 22, 2026)"
+          },
+          {
+            "label": "Undang-Undang Nomor 34 Tahun 2004 tentang Tentara Nasional Indonesia (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/40774/uu-no-34-tahun-2004",
+            "labelEn": "Law No. 34 of 2004 on the Indonesian National Armed Forces (JDIH BPK)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Sejak diundangkan pada 26 Maret 2025, Undang-Undang Nomor 3 Tahun 2025 tentang Perubahan atas Undang-Undang Nomor 34 Tahun 2004 tentang Tentara Nasional Indonesia memantik perdebatan keras mengenai batas supremasi sipil. Sembilan bulan berselang, tepat pada Selasa siang, 22 Desember 2026, Mahkamah Konstitusi membacakan dua putusan beruntun, yakni Putusan Nomor 197/PUU-XXIII/2025 dan Putusan Nomor 238/PUU-XXIII/2025, yang memagari kembali ruang gerak militer di ranah nonpertahanan tanpa membatalkan keseluruhan revisi undang-undang tersebut.",
+            "textEn": "Since its enactment on March 26, 2025, Law No. 3 of 2025 amending Law No. 34 of 2004 on the Indonesian National Armed Forces has sparked intense debate over the boundaries of civilian supremacy. Nine months later, on Tuesday afternoon, December 22, 2026, the Constitutional Court delivered two consecutive rulings, Decisions No. 197/PUU-XXIII/2025 and No. 238/PUU-XXIII/2025, re-fencing military involvement in non-defense spheres without striking down the entire statutory revision."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kegelisahan publik yang dibawa koalisi IMPARSIAL, YLBHI, KontraS, AJI Indonesia, LBH APIK Jakarta, serta sejumlah pemohon perorangan berakar pada tiga perubahan besar dalam UU Nomor 3 Tahun 2025. Undang-undang baru itu menambah cakupan Operasi Militer Selain Perang (OMSP) dari 14 menjadi 16 tugas dalam Pasal 7 ayat (2) huruf b, menyerahkan pengaturan pelaksanaan OMSP cukup lewat Peraturan Pemerintah atau Peraturan Presiden pada Pasal 7 ayat (4), serta memperluas daftar kementerian dan lembaga yang dapat diisi prajurit aktif tanpa pensiun dalam Pasal 47 ayat (1).",
+            "textEn": "The public concern brought before the Court by IMPARSIAL, YLBHI, KontraS, AJI Indonesia, LBH APIK Jakarta, and individual petitioners stemmed from three major shifts in Law No. 3 of 2025. The amended statute expanded Military Operations Other Than War (OMSP) from 14 to 16 tasks under Article 7 paragraph (2) letter b, delegated OMSP operational rules merely to Government or Presidential Regulations under Article 7 paragraph (4), and widened the list of ministries and agencies open to active-duty soldiers without retirement under Article 47 paragraph (1)."
+          },
+          {
+            "type": "heading",
+            "text": "Perintah Membentuk Undang-Undang Khusus Tugas Perbantuan",
+            "textEn": "Mandating a Dedicated Statute on Military Assistance Tasks"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dalam Putusan Nomor 197/PUU-XXIII/2025, Mahkamah menyoroti hilangnya peran DPR ketika Pasal 7 ayat (4) UU Nomor 3 Tahun 2025 menurunkan dasar pengaturan OMSP ke tingkat peraturan eksekutif. Menurut Mahkamah, pengerahan kekuatan TNI di luar perang tetap membutuhkan keputusan politik negara bersama DPR sebagai wujud pengawasan antarcabang kekuasaan sebagaimana amanat Pasal 30 UUD 1945. Karena itu, Mahkamah menyatakan Pasal 7 ayat (2) huruf b dan Pasal 7 ayat (4) hanya mengikat secara bersyarat sepanjang dimaknai berlaku sementara hingga dibentuknya undang-undang khusus tentang tugas perbantuan bagi prajurit TNI.",
+            "textEn": "In Decision No. 197/PUU-XXIII/2025, the Court scrutinized the removal of parliamentary oversight when Article 7 paragraph (4) of Law No. 3 of 2025 downgraded OMSP rules to executive regulations. The Court held that deploying armed forces outside wartime still requires state political decisions formulated jointly with the DPR as an inter-branch check under Article 30 of the 1945 Constitution. Accordingly, the Court declared Article 7 paragraph (2) letter b and Article 7 paragraph (4) conditionally binding only as interim provisions until lawmakers enact a dedicated statute governing military assistance tasks."
+          },
+          {
+            "type": "paragraph",
+            "text": "Lebih jauh, pertimbangan hukum yang dibacakan Hakim Konstitusi Arsul Sani mematok rambu ketat bagi undang-undang perbantuan tersebut. Pelibatan militer wajib ditempatkan sebagai jalan terakhir atas permintaan otoritas sipil, berbatas waktu, tidak menempatkan militer sebagai pemegang kendali utama, dan dilarang memasuki fungsi penegakan hukum pidana sipil. Bahkan untuk tugas baru membantu penanggulangan ancaman siber pada Pasal 7 ayat (2) huruf b angka 15, Mahkamah membatasinya ketat pada sektor pertahanan siber agar tidak tumpang tindih dengan penyidikan tindak pidana siber oleh Polri.",
+            "textEn": "Furthermore, the legal reasoning read by Justice Arsul Sani set strict guardrails for that forthcoming assistance law. Military deployment must serve strictly as a last resort upon a civilian authority's request, carry clear time limits, keep the military out of the leading role, and never cross into civilian criminal law enforcement. Even on the new task of assisting against cyber threats under Article 7 paragraph (2) letter b point 15, the Court confined military action strictly to cyber defense so it cannot overlap with cybercrime investigation under the National Police."
+          },
+          {
+            "type": "heading",
+            "text": "Peradilan Satu Atap dan Batas Ketat Kursi Sipil",
+            "textEn": "A Single Judicial Roof and Strict Limits on Civilian Seats"
+          },
+          {
+            "type": "paragraph",
+            "text": "Bagaimana dengan daftar jabatan sipil dalam Pasal 47 ayat (1) UU Nomor 3 Tahun 2025? Mahkamah memang tidak membatalkan penambahan lembaga seperti pengelola perbatasan, penanggulangan bencana, keamanan laut, Badan Narkotika Nasional, atau Kejaksaan RI, namun menguncinya dengan tafsir fungsional yang sempit. Di BNN, prajurit aktif hanya boleh menangani pencegahan dan rehabilitasi tanpa menyentuh penyelidikan maupun penyidikan; di BNPB terbatas pada Kedeputian Bidang Penanganan Darurat; sedangkan di Kejaksaan RI dikunci semata-mata pada urusan pidana militer.",
+            "textEn": "What about the expanded list of civilian posts in Article 47 paragraph (1) of Law No. 3 of 2025? While the Court did not annul agencies such as border management, disaster mitigation, maritime security, the National Narcotics Agency (BNN), or the Attorney General's Office, it locked them behind narrow functional boundaries. At BNN, active soldiers are restricted to prevention and rehabilitation without touching investigation; at the disaster agency, strictly to the Emergency Response Deputy; and at the Attorney General's Office, exclusively to military criminal prosecution."
+          },
+          {
+            "type": "paragraph",
+            "text": "Koreksi kelembagaan justru jatuh pada kekuasaan kehakiman lewat Putusan Nomor 238/PUU-XXIII/2025. Mahkamah menyatakan frasa \"Mahkamah Agung\" dalam Pasal 47 ayat (1) UU Nomor 3 Tahun 2025 inkonstitusional bersyarat apabila tidak tunduk pada Putusan Nomor 260/PUU-XXIII/2025, yang memerintahkan penyatuan penuh peradilan militer di bawah satu atap Mahkamah Agung, termasuk administrasi karier personel hakim militer, serta revisi UU Peradilan Militer Nomor 31 Tahun 1997 dalam tenggat dua tahun. Di sisi lain, pengujian batas usia pensiun dan perpanjangan perwira tinggi bintang empat pada Pasal 53 ditolak tipis 5 banding 4, dengan empat hakim konstitusi, Suhartoyo, Saldi Isra, Enny Nurbaningsih, dan Ridwan Mansyur, mencatat pendapat berbeda.",
+            "textEn": "An institutional correction landed directly on the judiciary in Decision No. 238/PUU-XXIII/2025. The Court ruled the phrase \"Supreme Court\" in Article 47 paragraph (1) of Law No. 3 of 2025 conditionally unconstitutional unless bound to Decision No. 260/PUU-XXIII/2025, which mandated full integration of military courts under the Supreme Court's single-roof system, including personnel career administration, alongside a two-year deadline to revise Military Court Law No. 31 of 1997. Meanwhile, the challenge to retirement ages and four-star general extensions under Article 53 failed by a narrow 5-to-4 vote, with Chief Justice Suhartoyo and Justices Saldi Isra, Enny Nurbaningsih, and Ridwan Mansyur filing dissenting opinions."
+          },
+          {
+            "type": "paragraph",
+            "text": "Kedua putusan akhir tahun ini menggeser bola panas kembali ke meja DPR dan Presiden. Tanpa keseriusan menyusun undang-undang tugas perbantuan TNI dan merevisi Undang-Undang Peradilan Militer dalam dua tahun ke depan, rambu-rambu supremasi sipil yang baru ditegaskan Mahkamah akan terus diuji dalam praktik ketatanegaraan sehari-hari.",
+            "textEn": "Together, these year-end decisions send the constitutional burden straight back to the DPR and the President. Without genuine legislative commitment to draft the military assistance statute and overhaul the Military Court Law within the next two years, the civilian-supremacy guardrails reaffirmed by the Court will face constant strain in day-to-day state practice."
+          }
+        ]
+      },
+      "report": {
+        "slug": "batas-jabatan-sipil-dan-perbantuan-militer-setelah-koreksi-mk-atas-uu-tni",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Batas Jabatan Sipil dan Perbantuan Militer setelah Koreksi MK atas UU TNI",
+        "titleEn": "Limits on Civilian Posts and Military Assistance After the Court's Ruling on the Armed Forces Law",
+        "excerpt": "Dua putusan Mahkamah Konstitusi pada 22 Desember 2026 menarik garis batas baru atas pelaksanaan Operasi Militer Selain Perang serta penempatan prajurit aktif di lingkungan Mahkamah Agung dalam UU Nomor 3 Tahun 2025.",
+        "modelUsed": "gemini-4-carbon",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Undang-Undang Nomor 3 Tahun 2025 tentang Perubahan atas Undang-Undang Nomor 34 Tahun 2004 tentang Tentara Nasional Indonesia (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/319166/uu-no-3-tahun-2025",
+            "labelEn": "Law No. 3 of 2025 Amending Law No. 34 of 2004 on the Indonesian National Armed Forces (JDIH BPK)"
+          },
+          {
+            "label": "Risalah Sidang Pengucapan Putusan Mahkamah Konstitusi Nomor 197/PUU-XXIII/2025 dan Nomor 238/PUU-XXIII/2025 (22 Desember 2026)",
+            "url": "https://s.mkri.id/public/content/persidangan/risalah/15466_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf",
+            "labelEn": "Official Hearing Transcript of Constitutional Court Decisions No. 197/PUU-XXIII/2025 and No. 238/PUU-XXIII/2025 (December 22, 2026)"
+          },
+          {
+            "label": "Undang-Undang Nomor 34 Tahun 2004 tentang Tentara Nasional Indonesia (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/40774/uu-no-34-tahun-2004",
+            "labelEn": "Law No. 34 of 2004 on the Indonesian National Armed Forces (JDIH BPK)"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "tenggat-empat-belas-hari-pejabat-negara-mematuhi-putusan-ptun",
+      "status": "pending_review",
+      "createdAt": "2026-12-26T16:27:08+07:00",
+      "updatedAt": "2026-12-26T16:27:08+07:00",
+      "scheduledAt": "2027-01-06T12:00:00+07:00",
+      "autoPublishAt": "2027-01-06T12:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "tenggat-empat-belas-hari-pejabat-negara-mematuhi-putusan-ptun",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Tenggat Empat Belas Hari Pejabat Negara Mematuhi Putusan PTUN",
+        "publishedAt": "2026-12-26",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 280/PUU-XXIV/2026 memangkas batas waktu pencabutan keputusan tata usaha negara yang kalah di pengadilan dari 60 menjadi 14 hari kerja dengan bertumpu pada realitas pemerintahan elektronik.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "A Fourteen-Day Deadline for State Officials to Obey Administrative Court Rulings",
+        "excerptEn": "Constitutional Court Decision No. 280/PUU-XXIV/2026 cuts the compliance window for revoking invalidated administrative decrees from 60 to 14 working days, citing the operational reality of electronic governance.",
+        "sources": [
+          {
+            "label": "Undang-Undang Nomor 51 Tahun 2009 tentang Perubahan Kedua atas Undang-Undang Nomor 5 Tahun 1986 tentang Peradilan Tata Usaha Negara (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/38851/uu-no-51-tahun-2009",
+            "labelEn": "Law No. 51 of 2009 on the Second Amendment to Law No. 5 of 1986 on the State Administrative Court (JDIH BPK)"
+          },
+          {
+            "label": "CNN Indonesia: MK Pangkas Batas Waktu Keputusan Tata Usaha Negara Jadi 14 Hari Kerja (Putusan Nomor 280/PUU-XXIV/2026)",
+            "url": "https://www.cnnindonesia.com/nasional/20261029122947-12-1420955/mk-pangkas-batas-waktu-keputusan-tata-usaha-negara-jadi-14-hari-kerja",
+            "labelEn": "CNN Indonesia: Constitutional Court Cuts Administrative Decree Compliance Period to 14 Working Days (Decision No. 280/PUU-XXIV/2026)"
+          },
+          {
+            "label": "Hukumonline: Ketika Putusan MK Soal Tenggat Eksekusi PTUN Hanya Mengobati Gejala Bukan Penyakitnya",
+            "url": "https://www.hukumonline.com/berita/a/ketika-putusan-mk-soal-tenggat-eksekusi-ptun-hanya-mengobati-gejala-bukan-penyakitnya-lt6af6bd53e5c05/",
+            "labelEn": "Hukumonline: Analysis of the Constitutional Court's Ruling on State Administrative Court Execution Deadlines"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Menang di Pengadilan Tata Usaha Negara (PTUN) hingga tingkat Peninjauan Kembali di Mahkamah Agung kerap belum berarti menang di dunia nyata. Pengalaman pahit itulah yang dialami Nahason Asso dan Wenius Hesegem dalam sengketa melawan Bupati Yahukimo: meski pengadilan telah membatalkan Keputusan Tata Usaha Negara (KTUN) yang merugikan mereka dan memerintahkan rehabilitasi kedudukan, dari PTUN Jayapura, PTTUN Makassar, hingga Mahkamah Agung, pelaksanaan putusan yang sudah berkekuatan hukum tetap itu tetap tersendat di meja birokrasi.",
+            "textEn": "Winning at the State Administrative Court (PTUN) all the way through judicial review at the Supreme Court has often failed to guarantee relief in practice. Nahason Asso and Wenius Hesegem lived through that frustration in their dispute against the Regent of Yahukimo: even after the courts annulled the contested administrative decree and ordered full restoration of their positions across PTUN Jayapura, PTTUN Makassar, and the Supreme Court, execution of the final binding judgment stalled behind bureaucratic doors."
+          },
+          {
+            "type": "paragraph",
+            "text": "Salah satu penyumbang lambannya eksekusi itu bersembunyi di balik angka yang terlampau longgar dalam Pasal 116 ayat (2) dan ayat (3) Undang-Undang Nomor 51 Tahun 2009 tentang Perubahan Kedua atas Undang-Undang Nomor 5 Tahun 1986 tentang PTUN. Selama tujuh belas tahun, pejabat tata usaha negara yang kalah perkara diberi jeda 60 hari kerja, hampir tiga bulan kalender, sebelum KTUN yang telah dinyatakan batal oleh hakim otomatis kehilangan kekuatan hukumnya. Bila putusan memuat kewajiban menerbitkan keputusan baru atau merehabilitasi hak penggugat, warga bahkan harus menunggu 90 hari kerja sebelum boleh memohon perintah eksekusi kepada ketua pengadilan.",
+            "textEn": "One major culprit behind such delays hid inside the generous timelines of Article 116 paragraphs (2) and (3) of Law No. 51 of 2009 on the State Administrative Court. For seventeen years, losing officials enjoyed a 60-working-day cushion, nearly three calendar months, before an annulled administrative decree automatically lost legal force. Where a judgment ordered the issuance of a new decree or restoration of rights, victorious citizens had to wait 90 working days before they could even petition the court president for an execution order."
+          },
+          {
+            "type": "heading",
+            "text": "Dari Enam Puluh Hari Menjadi Empat Belas Hari Kerja",
+            "textEn": "From Sixty Working Days Down to Fourteen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Lewat Putusan Nomor 280/PUU-XXIV/2026 yang diucapkan pada Kamis, 29 Oktober 2026, Mahkamah Konstitusi memangkas drastis kedua tenggat tersebut. Mahkamah menyatakan frasa \"60 (enam puluh) hari kerja\" dalam Pasal 116 ayat (2) UU Nomor 51 Tahun 2009 bertentangan dengan UUD 1945 secara bersyarat dan mengubahnya menjadi \"14 (empat belas) hari kerja\". Sejalan dengan itu, batas tunggu \"90 (sembilan puluh) hari kerja\" pada Pasal 116 ayat (3) bagi penggugat untuk memohon eksekusi kewajiban Pasal 97 ayat (9) huruf b dan huruf c dipangkas menjadi \"21 (dua puluh satu) hari kerja\".",
+            "textEn": "Through Decision No. 280/PUU-XXIV/2026, delivered on Thursday, October 29, 2026, the Constitutional Court slashed both windows. The Court declared the phrase \"60 (sixty) working days\" in Article 116 paragraph (2) of Law No. 51 of 2009 conditionally unconstitutional and shortened it to \"14 (fourteen) working days\". In parallel, the \"90 (ninety) working days\" waiting period under Article 116 paragraph (3) for plaintiffs seeking enforcement of obligations under Article 97 paragraph (9) letters b and c was cut to \"21 (twenty-one) working days\"."
+          },
+          {
+            "type": "paragraph",
+            "text": "Argumen yang dipakai Mahkamah menarik karena mengawinkan prinsip kepastian hukum yang adil dengan perubahan arsitektur teknologi informasi pemerintahan. Tenggat dua hingga tiga bulan kerja pada undang-undang lama dirancang ketika pengiriman salinan putusan dan penerbitan surat keputusan masih mengandalkan ekspedisi pos serta disposisi map kertas berlapis. Ketika Mahkamah Agung telah mengoperasikan sistem peradilan elektronik (e-court) dan instansi eksekutif menerapkan tata naskah dinas elektronik (e-government), dalih kelambanan administratif kehilangan pijakan rasionalnya.",
+            "textEn": "The Court's reasoning stands out because it links the constitutional right to timely legal certainty with shifts in government information systems. Two-to-three-month timelines in the older statute were drafted when delivering court copies and issuing revocation decrees relied on postal dispatch and layered paper folders. Now that the Supreme Court operates electronic court administration (e-court) and executive agencies run electronic document workflows (e-government), excuses built on clerical lag lose their rational footing."
+          },
+          {
+            "type": "heading",
+            "text": "Mengapa Pemangkasan Tenggat Saja Belum Cukup",
+            "textEn": "Why Shorter Deadlines Alone Cannot Cure Non-Compliance"
+          },
+          {
+            "type": "paragraph",
+            "text": "Meski progresif, pemangkasan angka hari kerja hanya menyelesaikan separuh persoalan eksekusi PTUN. Untuk putusan yang bersifat deklaratoir-pembatalan semata (Pasal 97 ayat (9) huruf a), tenggat 14 hari kerja memang langsung menggigit karena pada hari kelima belas KTUN yang kalah otomatis gugur demi hukum. Sebaliknya, pada putusan yang mewajibkan pejabat menerbitkan KTUN baru atau memulihkan jabatan aparatur sipil negara, batu sandungannya jarang terletak pada ketiadaan jaringan internet, melainkan pada keengganan politik-birokratis pejabat pembina kepegawaian atau kepala daerah.",
+            "textEn": "Progressive as it is, trimming calendar counts solves only half of the administrative enforcement puzzle. For purely invalidating rulings under Article 97 paragraph (9) letter a, the 14-working-day limit has immediate bite because on the fifteenth working day the contested decree automatically lapses by operation of law. By contrast, when a ruling requires an official to issue a replacement decree or reinstate a civil servant, the bottleneck rarely stems from slow networks; it stems from political or bureaucratic defiance by regional heads or personnel authorities."
+          },
+          {
+            "type": "paragraph",
+            "text": "Di titik inilah rekayasa hukum tata negara dan sistem informasi pemerintahan sebenarnya bisa dipertemukan lebih jauh. Selama instrumen uang paksa (dwangsom) dan sanksi administratif pada Pasal 116 ayat (4) belum memiliki mekanisme pemotongan otomatis maupun penguncian administratif pada sistem kepegawaian dan perizinan nasional, pejabat yang membangkang tetap punya ruang mengulur waktu lewat alasan teknis. Integrasi langsung antara basis data putusan inkracht Mahkamah Agung dengan sistem administrasi kepegawaian negara serta sistem perizinan berusaha akan membuat gugurnya suatu KTUN setelah 14 hari kerja langsung tercermin secara sistemik tanpa menunggu iktikad baik pejabat yang dikalahkan.",
+            "textEn": "Here constitutional law design and public information architecture can reinforce each other much further. As long as coercive fines (dwangsom) and administrative sanctions under Article 116 paragraph (4) lack automated enforcement or administrative locks inside national civil-service and licensing databases, defiant officials retain room to stall on technical pretexts. Direct system integration between the Supreme Court's final-judgment registry and national personnel or licensing platforms would ensure that once 14 working days expire, a voided decree ceases to function automatically without waiting on a losing official's goodwill."
+          },
+          {
+            "type": "paragraph",
+            "text": "Putusan Nomor 280/PUU-XXIV/2026 meruntuhkan tameng waktu yang selama hampir dua dekade melindungi kelambanan pejabat tata usaha negara. Tantangan berikutnya berada di tangan Mahkamah Agung, pemerintah pusat, dan pembentuk undang-undang untuk memastikan wibawa putusan PTUN tegak lewat mekanisme eksekusi yang benar-benar mengikat birokrasi.",
+            "textEn": "Decision No. 280/PUU-XXIV/2026 strips away the time cushion that shielded administrative foot-dragging for nearly two decades. The next task falls to the Supreme Court, the central government, and lawmakers to back shorter deadlines with enforcement tools that genuinely bind the bureaucracy."
+          }
+        ]
+      },
+      "report": {
+        "slug": "tenggat-empat-belas-hari-pejabat-negara-mematuhi-putusan-ptun",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Tenggat Empat Belas Hari Pejabat Negara Mematuhi Putusan PTUN",
+        "titleEn": "A Fourteen-Day Deadline for State Officials to Obey Administrative Court Rulings",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 280/PUU-XXIV/2026 memangkas batas waktu pencabutan keputusan tata usaha negara yang kalah di pengadilan dari 60 menjadi 14 hari kerja dengan bertumpu pada realitas pemerintahan elektronik.",
+        "modelUsed": "gemini-4-carbon",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Undang-Undang Nomor 51 Tahun 2009 tentang Perubahan Kedua atas Undang-Undang Nomor 5 Tahun 1986 tentang Peradilan Tata Usaha Negara (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/38851/uu-no-51-tahun-2009",
+            "labelEn": "Law No. 51 of 2009 on the Second Amendment to Law No. 5 of 1986 on the State Administrative Court (JDIH BPK)"
+          },
+          {
+            "label": "CNN Indonesia: MK Pangkas Batas Waktu Keputusan Tata Usaha Negara Jadi 14 Hari Kerja (Putusan Nomor 280/PUU-XXIV/2026)",
+            "url": "https://www.cnnindonesia.com/nasional/20261029122947-12-1420955/mk-pangkas-batas-waktu-keputusan-tata-usaha-negara-jadi-14-hari-kerja",
+            "labelEn": "CNN Indonesia: Constitutional Court Cuts Administrative Decree Compliance Period to 14 Working Days (Decision No. 280/PUU-XXIV/2026)"
+          },
+          {
+            "label": "Hukumonline: Ketika Putusan MK Soal Tenggat Eksekusi PTUN Hanya Mengobati Gejala Bukan Penyakitnya",
+            "url": "https://www.hukumonline.com/berita/a/ketika-putusan-mk-soal-tenggat-eksekusi-ptun-hanya-mengobati-gejala-bukan-penyakitnya-lt6af6bd53e5c05/",
+            "labelEn": "Hukumonline: Analysis of the Constitutional Court's Ruling on State Administrative Court Execution Deadlines"
+          }
+        ],
+        "corrections": [],
+        "warnings": [],
+        "slopFlagsDetected": [],
+        "slopFlagsRemaining": []
+      }
+    },
+    {
+      "id": "tertutupnya-celah-rangkap-jabatan-wakil-menteri-di-kursi-komisaris-bumn",
+      "status": "pending_review",
+      "createdAt": "2026-12-26T16:27:08+07:00",
+      "updatedAt": "2026-12-26T16:27:08+07:00",
+      "scheduledAt": "2027-01-06T17:00:00+07:00",
+      "autoPublishAt": "2027-01-06T17:00:00+07:00",
+      "revisionCount": 0,
+      "revisionHistory": [],
+      "article": {
+        "slug": "tertutupnya-celah-rangkap-jabatan-wakil-menteri-di-kursi-komisaris-bumn",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Tertutupnya Celah Rangkap Jabatan Wakil Menteri di Kursi Komisaris BUMN",
+        "publishedAt": "2026-12-26",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 128/PUU-XXIII/2025 mengangkat larangan rangkap jabatan wakil menteri ke dalam amar Pasal 23 UU Kementerian Negara dengan batas penyesuaian paling lama dua tahun.",
+        "categoryEn": "Constitutional Law",
+        "titleEn": "Closing the Deputy Minister Dual-Office Loophole on State Enterprise Boards",
+        "excerptEn": "Constitutional Court Decision No. 128/PUU-XXIII/2025 elevates the ban on deputy ministers holding concurrent corporate board seats directly into the operative text of Article 23 of the State Ministries Law, with a two-year transition limit.",
+        "sources": [
+          {
+            "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 128/PUU-XXIII/2025 tentang Larangan Rangkap Jabatan bagi Wakil Menteri",
+            "url": "https://s.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4679_2711_Ikhtisar%20128_2025.final_Fenny%20(ACC%20PM%20III).pdf",
+            "labelEn": "Official Case Summary of Constitutional Court Decision No. 128/PUU-XXIII/2025 on the Prohibition of Concurrent Offices for Deputy Ministers"
+          },
+          {
+            "label": "Undang-Undang Nomor 39 Tahun 2008 tentang Kementerian Negara (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/39719/uu-no-39-tahun-2008",
+            "labelEn": "Law No. 39 of 2008 on State Ministries (JDIH BPK)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "type": "paragraph",
+            "text": "Selama bertahun-tahun, sebuah anomali tumbuh subur di lingkar kabinet presidensial: menteri dilarang keras menduduki kursi komisaris Badan Usaha Milik Negara (BUMN), tetapi wakil menteri yang berkantor di gedung yang sama justru leluasa merangkap komisaris utama maupun komisaris di berbagai perusahaan pelat merah. Celah yang bersumber dari ketiadaan kata \"wakil menteri\" dalam teks Pasal 23 Undang-Undang Nomor 39 Tahun 2008 tentang Kementerian Negara itu akhirnya dikunci rapat oleh Mahkamah Konstitusi melalui Putusan Nomor 128/PUU-XXIII/2025.",
+            "textEn": "For years, a striking anomaly flourished inside Indonesia's presidential cabinet: ministers were strictly barred from sitting on the boards of State-Owned Enterprises (BUMN), yet deputy ministers working in the very same ministries routinely held concurrent posts as chief commissioners or board members across state firms. That loophole, rooted in the absence of the words \"deputy minister\" from the text of Article 23 of Law No. 39 of 2008 on State Ministries, has now been sealed by the Constitutional Court in Decision No. 128/PUU-XXIII/2025."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sesungguhnya Mahkamah sudah pernah mengingatkan larangan serupa lima tahun sebelumnya dalam pertimbangan hukum Putusan Nomor 80/PUU-XVII/2019. Namun, karena amar putusan perkara tahun 2019 itu menyatakan permohonan pemohon tidak dapat diterima, eksekutif memperlakukan pesan Mahkamah sebatas anjuran moral yang bisa dilewati. Ketika advokat Viktor Santoso Tandiasa mengajukan pengujian kembali atas Pasal 23 UU Nomor 39 Tahun 2008, Mahkamah memutuskan tak perlu lagi membuka sidang pemeriksaan pihak pemerintah maupun DPR berdasarkan Pasal 54 UU MK karena duduk persoalannya sudah terang.",
+            "textEn": "In truth, the Court had already articulated the same prohibition five years earlier in the legal reasoning of Decision No. 80/PUU-XVII/2019. Because the operative holding of that 2019 case declared the petition inadmissible, however, the executive branch treated the Court's message as non-binding advice that could be bypassed. When advocate Viktor Santoso Tandiasa challenged Article 23 of Law No. 39 of 2008 anew, the Court saw no urgency under Article 54 of the Constitutional Court Law to summon the government or Parliament for prolonged hearings because the constitutional issue was already unmistakable."
+          },
+          {
+            "type": "heading",
+            "text": "Kekuatan Mengikat Pertimbangan Hukum dan Konflik Kepentingan",
+            "textEn": "The Binding Force of Ratio Decidendi and Conflicts of Interest"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pelajaran ketatanegaraan pertama dari Putusan Nomor 128/PUU-XXIII/2025 terletak pada penegasan Mahkamah mengenai sifat mengikat pertimbangan hukum (ratio decidendi). Mahkamah menegur cara baca formalistik yang memisahkan amar dari pertimbangan hukum, sebab identitas perkara, duduk perkara, pertimbangan hukum, dan amar merupakan satu kesatuan putusan yang bersifat final. Untuk menutup ruang pengabaian berulang, Mahkamah memindahkan larangan itu langsung ke dalam amar: Pasal 23 UU Nomor 39 Tahun 2008 dinyatakan bertentangan dengan UUD 1945 secara bersyarat sepanjang tidak dimaknai bahwa Menteri dan Wakil Menteri sama-sama dilarang merangkap pejabat negara lain, komisaris atau direksi pada perusahaan negara maupun perusahaan swasta, serta pimpinan organisasi yang dibiayai APBN dan/atau APBD.",
+            "textEn": "The first constitutional lesson of Decision No. 128/PUU-XXIII/2025 lies in the Court's firm reminder regarding the binding force of legal reasoning (ratio decidendi). The Court rebuked formalistic readings that sever operative clauses from their underlying reasoning, stressing that a decision's identity, facts, legal considerations, and operative holding form one indivisible, final judgment. To prevent further evasion, the Court wrote the prohibition straight into the operative text: Article 23 of Law No. 39 of 2008 is conditionally unconstitutional unless read to bar both Ministers and Deputy Ministers from concurrently serving as other state officials, commissioners or directors in state or private companies, or leaders of organizations funded by the state or regional budgets."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dari sisi tata kelola pemerintahan, argumen Mahkamah memukul tepat pada paradoks pengangkatan wakil menteri. Presiden mengangkat wakil menteri justru karena beban kerja tertentu di sebuah kementerian menuntut penanganan khusus yang tak cukup ditangani menteri seorang diri. Membiarkan pejabat yang diangkat atas alasan beban kerja khusus itu membagi waktunya sebagai pengawas perseroan negara bertabrakan langsung dengan Pasal 27B huruf b Undang-Undang Nomor 1 Tahun 2025 tentang BUMN serta syarat pencurahan waktu komisaris, sekaligus melahirkan konflik kepentingan ketika regulator sektoral duduk mengawasi korporasi yang diatur kementeriannya sendiri.",
+            "textEn": "From a governance standpoint, the Court struck directly at the paradox behind appointing deputy ministers. The President appoints a deputy minister precisely because heavy workloads in a particular ministry demand focused handling beyond a single minister's capacity. Allowing an official appointed for specialized ministerial workloads to split their attention on corporate boards collides directly with Article 27B letter b of Law No. 1 of 2025 on State-Owned Enterprises and board time-commitment rules, while creating glaring conflicts of interest whenever a sectoral regulator sits on the board of a company overseen by their own ministry."
+          },
+          {
+            "type": "heading",
+            "text": "Tenggat Transisi Dua Tahun dan Perdebatan Hak Prerogatif",
+            "textEn": "A Two-Year Transition Window and the Prerogative Debate"
+          },
+          {
+            "type": "paragraph",
+            "text": "Meski tegas pada substansi, Mahkamah mengambil langkah kompromistis pada tahap pelaksanaan dengan memberikan masa penyesuaian (grace period) paling lama dua tahun sejak putusan diucapkan pada 28 Agustus 2025. Artinya, pemerintah memiliki batas waktu paling lambat hingga Agustus 2027 untuk merombak jajaran dewan komisaris BUMN dan menggantikan seluruh wakil menteri dengan kalangan profesional. Putusan ini juga tidak bulat: dua hakim konstitusi, Daniel Yusmic P. Foekh dan Arsul Sani, mengajukan pendapat berbeda (dissenting opinion).",
+            "textEn": "Firm on substance, the Court nonetheless adopted a transitional cushion on implementation, granting a grace period of up to two years from the ruling's pronouncement on August 28, 2025. That gives the administration until August 2027 at the latest to reshuffle state-enterprise boards and replace sitting deputy ministers with independent professionals. The bench was also divided: two justices, Daniel Yusmic P. Foekh and Arsul Sani, filed dissenting opinions."
+          },
+          {
+            "type": "paragraph",
+            "text": "Perbedaan pendapat kedua hakim tersebut mencerminkan perdebatan klasik hukum tata negara. Daniel Yusmic menilai wakil menteri berada pada derajat pertanggungjawaban yang berbeda dari menteri dalam lingkup hak prerogatif Presiden sehingga rambu larangan cukup diletakkan di pertimbangan hukum, sementara Arsul Sani berpendapat Mahkamah semestinya memberi perintah legislasi (judicial order) kepada DPR dan Presiden untuk merevisi Pasal 23 UU Kementerian Negara ketimbang merumuskan norma baru tanpa mendengar pembentuk undang-undang.",
+            "textEn": "Their dissents reflect a classic constitutional debate. Justice Daniel Yusmic argued that deputy ministers hold a different tier of accountability from ministers within presidential prerogative, meaning guidance in legal reasoning alone sufficed, whereas Justice Arsul Sani maintained that the Court should have issued a time-bound judicial order instructing Parliament and the President to amend Article 23 rather than rewriting the norm without hearing the legislature."
+          },
+          {
+            "type": "paragraph",
+            "text": "Terlepas dari perdebatan metodologis di meja hakim, tenggat dua tahun yang diberikan Mahkamah justru menjadi ujian integritas kabinet menjelang batas akhir Agustus 2027. Menunggu hingga hari terakhir masa transisi hanya akan memperpanjang praktik konflik kepentingan yang secara konstitusional telah dinyatakan cacat oleh Mahkamah.",
+            "textEn": "Methodological debates on the bench aside, the Court's two-year transition window stands as a direct test of cabinet integrity ahead of the August 2027 deadline. Waiting until the final day of the grace period would only prolong a conflict-of-interest practice that the Court has already declared constitutionally defective."
+          }
+        ]
+      },
+      "report": {
+        "slug": "tertutupnya-celah-rangkap-jabatan-wakil-menteri-di-kursi-komisaris-bumn",
+        "kind": "nonfiksi",
+        "category": "Hukum Tata Negara",
+        "title": "Tertutupnya Celah Rangkap Jabatan Wakil Menteri di Kursi Komisaris BUMN",
+        "titleEn": "Closing the Deputy Minister Dual-Office Loophole on State Enterprise Boards",
+        "excerpt": "Putusan Mahkamah Konstitusi Nomor 128/PUU-XXIII/2025 mengangkat larangan rangkap jabatan wakil menteri ke dalam amar Pasal 23 UU Kementerian Negara dengan batas penyesuaian paling lama dua tahun.",
+        "modelUsed": "gemini-4-carbon",
+        "auditModelUsed": null,
+        "groundingMode": "web_search",
+        "confidence": "high",
+        "verifiedSources": [
+          {
+            "label": "Ikhtisar Resmi Putusan Mahkamah Konstitusi Nomor 128/PUU-XXIII/2025 tentang Larangan Rangkap Jabatan bagi Wakil Menteri",
+            "url": "https://s.mkri.id/public/content/persidangan/sinopsis/ikhtisar_4679_2711_Ikhtisar%20128_2025.final_Fenny%20(ACC%20PM%20III).pdf",
+            "labelEn": "Official Case Summary of Constitutional Court Decision No. 128/PUU-XXIII/2025 on the Prohibition of Concurrent Offices for Deputy Ministers"
+          },
+          {
+            "label": "Undang-Undang Nomor 39 Tahun 2008 tentang Kementerian Negara (JDIH BPK)",
+            "url": "https://peraturan.bpk.go.id/Details/39719/uu-no-39-tahun-2008",
+            "labelEn": "Law No. 39 of 2008 on State Ministries (JDIH BPK)"
+          }
+        ],
         "corrections": [],
         "warnings": [],
         "slopFlagsDetected": [],
