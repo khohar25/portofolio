@@ -2,6 +2,54 @@
   "updatedAt": "2027-01-01",
   "items": [
     {
+      "slug": "celana-dinas-pak-karto",
+      "kind": "fiksi",
+      "category": "Cerita Fiksi",
+      "title": "Celana Dinas Pak Karto",
+      "publishedAt": "2027-01-01",
+      "excerpt": "Setiap menjelang Lebaran, Pak Karto minta celananya dipendekkan. Tahun itu istrinya datang sendiri membawa gunting.",
+      "categoryEn": "Fiction",
+      "titleEn": "Mr Karto’s Uniform Trousers",
+      "excerptEn": "Every year before Eid, Mr Karto had his trousers shortened. That year his wife came alone, carrying scissors.",
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Sudah tiga Lebaran aku memendekkan celana dinas Pak Karto. Tahun pertama dua senti, tahun kedua satu setengah. Tahun ketiga aku menyuruhnya melepas terompah. Kukira kayu terompahnya yang susut dimakan jalan berbatu di kampung kami di sebelah timur Klaten.",
+          "textEn": "For three Eids running I had shortened Mr Karto’s uniform trousers. Two centimetres the first year, one and a half the second. The third year I made him take off his wooden sandals. I thought the stones on our village roads east of Klaten might have worn down the soles."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Wong aku yang memendek,” katanya. Ia senang sekali dengan penemuannya itu. Di warung soto ia menyuruh orang menebak berapa tahun lagi sebelum celananya bisa dipakai pergi main bola.",
+          "textEn": "“It’s me getting shorter,” he said. He was delighted with the discovery. At the soup stall he made people guess how many years it would be before he could wear his trousers to play football."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sesudah pensiun ia masih mengenakannya tiap Senin untuk mengambil uang sewa tiga petak kios di pasar. Kemejanya sudah ganti batik. Uang sewa masuk saku kanan, karcis parkir masuk saku kiri. Pernah ia kembali dari pasar hanya untuk minta saku di sebelah kiri diberi kancing. Karcisnya terbang waktu ia membonceng ojek.",
+          "textEn": "After retiring he still wore them on Mondays to collect rent on three market stalls. He had switched to batik shirts. Rent went in the right pocket, parking stubs in the left. Once he came straight from the market to have me put a button on the left pocket. A stub had flown out on the motorcycle taxi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lebaran keempat Bu Karto datang membawa celana itu dan gunting seng. Katanya gunting di rumah tinggal itu. Ia mau aku membelah kedua pipa celana sampai ke pinggang. “Kalau bisa nanti ditutup lagi pakai cetetan.”",
+          "textEn": "The fourth Eid Mrs Karto brought the trousers and a pair of tin snips. The only scissors left in the house, she said. She wanted me to slit both legs up to the waist. “Put in snaps so I can close them up again, if you can.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aku bertanya sejak kapan Pak Karto sakit. Bu Karto malah menanyakan ongkos satu lusin cetetan. Kami menghitung perlu tiga lusin, lalu sepakat dua lusin cukup kalau di bawah lutut dipasang agak jarang.",
+          "textEn": "I asked how long he had been ill. She asked what a dozen snaps would cost. We worked out that we needed three dozen, then agreed two would do if I spaced them farther apart below the knee."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sore itu aku mengantar celana. Pak Karto berbaring di dipan dekat jendela. Sambil aku memasang cetetan satu demi satu, ia mengawasi ujung celananya. Sampai di mata kaki aku ditegurnya. Masih kepanjangan, katanya.",
+          "textEn": "That afternoon I took the trousers over. Mr Karto lay on a wooden bed by the window. As I did up the snaps one by one he kept his eye on the hems. When I reached his ankles he stopped me. Still too long, he said."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu Karto mengambilkan jarum. Di atas telapak kakiku yang telanjang ia menaruh gulungan benang supaya tak menggelinding ke kolong dipan.",
+          "textEn": "Mrs Karto fetched a needle. She set the spool of thread on my bare foot to keep it from rolling under the bed."
+        }
+      ]
+    },
+    {
       "slug": "gunungan-keluar-lewat-barat-pagelaran",
       "kind": "nonfiksi",
       "category": "Sejarah & Budaya Jawa",
