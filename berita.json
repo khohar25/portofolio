@@ -1,6 +1,69 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "items": [
+    {
+      "slug": "siapa-mengusulkan-pengganti-wakil-presiden",
+      "kind": "nonfiksi",
+      "category": "Hukum Tata Negara",
+      "title": "Siapa Mengusulkan Pengganti Wakil Presiden?",
+      "publishedAt": "2027-01-02",
+      "excerpt": "Jumlah kursi yang kosong menentukan siapa yang boleh mengajukan calon ke MPR dan berapa lama waktu yang tersedia.",
+      "categoryEn": "Constitutional Law",
+      "titleEn": "Who Nominates a New Vice President?",
+      "excerptEn": "The number of vacancies determines who can nominate candidates to the Assembly and how much time it has.",
+      "sources": [
+        {
+          "label": "JDIH DPRD Jawa Tengah, UUD 1945 beserta perubahan",
+          "url": "https://www.jdih.dprd.jatengprov.go.id/content/UNDANG_UNDANG_2022/UUD1945.pdf"
+        },
+        {
+          "label": "ANTARA Bali, Pendapat Jimly tentang pengisian jabatan wakil presiden",
+          "url": "https://bali.antaranews.com/amp/berita/418927/pakar-uud-tidak-wajibkan-calon-wapres-dari-partai-pengusung"
+        }
+      ],
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Andaikan wakil presiden berhenti besok dan presiden tetap bekerja, bolehkah partai pengusung menagih kembali kursi itu dengan menyodorkan dua nama kepada MPR? Partai tentu bisa mengirim surat. Ketua MPR yang menerimanya masih harus menunggu usul dari alamat lain.",
+          "textEn": "Suppose the vice president leaves office tomorrow and the president stays. Can the party that backed the ticket reclaim the seat by sending two names to the People’s Consultative Assembly? It can certainly send a letter. The Assembly chair would still have to wait for a nomination from elsewhere."
+        },
+        {
+          "type": "heading",
+          "text": "Dua nama dari presiden",
+          "textEn": "Two names from the president"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pasal 8 ayat (2) UUD 1945 menempatkan presiden sebagai pengusul kedua calon. MPR bersidang untuk memilih seorang di antaranya dalam waktu paling lambat enam puluh hari sejak kekosongan terjadi. Hari yang dipakai berunding di antara pimpinan partai ikut memakan jatah itu.",
+          "textEn": "Under Article 8(2) of the Constitution the president proposes both candidates. The Assembly, or MPR, must convene to choose one within sixty days of the vacancy. Days spent bargaining among party leaders count against that allowance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Menurut Jimly Asshiddiqie, sebagaimana dilaporkan ANTARA Bali, penjelasan UU MD3 menyebut asal calon dari partai pengusung. Jimly mempersoalkan pembatasan itu karena Pasal 8 ayat (2) tidak memuatnya. Perdebatan tentang dari mana presiden mengambil nama patut dibedakan dari soal siapa yang mengirim nama ke MPR.",
+          "textEn": "As ANTARA Bali reported, constitutional scholar Jimly Asshiddiqie said the explanatory notes to the law governing legislative bodies, known as MD3, specify candidates from the parties that backed the ticket. He questioned that restriction because Article 8(2) contains no such condition. Where the president finds candidates is a separate question from who submits their names to the MPR."
+        },
+        {
+          "type": "heading",
+          "text": "Bila kedua kursi kosong",
+          "textEn": "When both offices fall vacant"
+        },
+        {
+          "type": "paragraph",
+          "text": "Baru pada ayat (3) partai mendapat tugas mengusulkan pasangan. Syaratnya berat. Presiden dan wakil presiden sekaligus tak dapat menjalankan jabatan dalam keadaan yang disebut ayat itu. Menteri luar negeri, menteri dalam negeri dan menteri pertahanan bersama-sama menjalankan tugas kepresidenan.",
+          "textEn": "Parties acquire a formal role in proposing tickets under paragraph (3). The circumstances are exceptional. Both the president and vice president must be unable to serve at the same time under the conditions specified there. The ministers of foreign affairs, home affairs and defence jointly perform presidential duties."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dalam tempo paling lama tiga puluh hari, MPR bersidang memilih satu dari dua pasangan untuk sisa masa jabatan. Hak mengajukan pasangan ada pada partai atau gabungan partai yang pasangan calonnya menempati urutan pertama dan kedua pada pemilu sebelumnya.",
+          "textEn": "Within thirty days the MPR convenes to choose between two tickets for the rest of the term. Nominations come from the parties or coalitions whose tickets finished first and second in the previous election."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasil pemilu lama dengan demikian punya kegunaan yang sangat terbatas dalam soal penggantian ini. Ia menentukan siapa yang berhak mengetuk pintu MPR ketika kedua jabatan kosong. Selama presiden masih di tempat, surat berisi dua nama tadi harus datang dari presiden.",
+          "textEn": "The previous election result thus serves a narrow purpose in these succession rules. It identifies who may approach the Assembly when both offices are vacant. As long as the president remains in office, the letter bearing two names must come from the president."
+        }
+      ]
+    },
     {
       "slug": "celana-dinas-pak-karto",
       "kind": "fiksi",
