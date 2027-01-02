@@ -2,6 +2,117 @@
   "updatedAt": "2027-01-02",
   "items": [
     {
+      "slug": "giliran-menjadi-pengantin",
+      "kind": "fiksi",
+      "category": "Cerita Fiksi",
+      "title": "Giliran Menjadi Pengantin",
+      "publishedAt": "2027-01-02",
+      "excerpt": "Di studio foto kecil di Garut, Nining dibayar untuk mencoba kebaya pengantin. Satu foto percobaan sampai ke rumah ibunya.",
+      "categoryEn": "Fiction",
+      "titleEn": "A Turn as the Bride",
+      "excerptEn": "At a small photography studio in Garut, Nining was paid to try on bridal blouses. One test print found its way to her mother.",
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Ibu datang ke tempat kerjaku di Garut dengan menumpang mobil sayur. Masih ada sehelai daun kol di lipatan payungnya. Dari balik kutang ia mengeluarkan foto pengantinku yang sudah digunting bundar.",
+          "textEn": "Mother came to my workplace in Garut on a vegetable truck. A cabbage leaf was caught in the folds of her umbrella. From inside her bra she took out my bridal portrait, trimmed into a circle."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mana suamimu, Ning?”",
+          "textEn": "“Where’s your husband, Ning?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kusuruh Ibu duduk di kursi pelaminan. Di studio kami cuma itu kursi yang ada sandarannya. Aku sendiri duduk di kaleng biskuit tempat menyimpan kabel. Kukatakan kalau sedang sepi, Ceu Euis suka meminjam aku untuk mencoba kebaya yang hendak disewakan. Sekali ganti baju aku dapat lima ribu di luar gaji menyapu dan mengepel.",
+          "textEn": "I sat her in the bridal chair. It was the only seat in the studio with a back. I sat on the biscuit tin we kept the cables in. I explained that on slow days Ceu Euis borrowed me to try on blouses she meant to rent out. Five thousand rupiah a change on top of my pay for sweeping and mopping."
+        },
+        {
+          "type": "paragraph",
+          "text": "Foto itu rupanya digunting dari kalender tukang rias di Cibatu. Ibu sudah dua bulan menyimpannya. Selama itu pula ia berhenti berbelanja di warung Bi Enok lantaran pernah mengaku kepadanya bahwa kalau aku kawin nanti, Bi Enok yang bakal diserahi urusan nasi.",
+          "textEn": "She had cut the picture out of a beautician’s calendar in Cibatu. She’d had it for two months. All that time she’d kept away from Auntie Enok’s shop because she’d promised her the job of cooking the rice when I married."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ceu Euis datang membawa dua gelas teh. Tanpa diminta ia membuka album. Ada aku berkebaya hijau, ada aku berkebaya ungu. Di halaman belakang ada aku berpakaian pengantin pria sebab Ujang yang biasa jadi pasangan sedang pulang kampung.",
+          "textEn": "Ceu Euis brought two glasses of tea. Without being asked she opened an album. There I was in green, there I was in purple. On the last page I was dressed as the groom because Ujang, my usual partner, had gone home to his village."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibu lama memandangi yang terakhir itu. Lalu ia minta dicetakkan ukuran kartu pos, dua lembar. Ceu Euis menyuruhku mengambil uang kembalian di laci. Ibu melarang. “Biar dipotong dari gaji Nining.”",
+          "textEn": "Mother spent a long time on that last one. She ordered two postcard prints. Ceu Euis told me to get her change from the drawer. Mother waved me back. “Take it out of Nining’s wages.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Seminggu kemudian Bi Enok mengirim rengginang dalam kaleng bekas susu. Pada tutupnya, di bawah karet gelang, terselip foto diriku berkumis. Sebelah kumis itu sudah ditambahi dengan bolpoin biru sampai ujungnya melenting ke atas.",
+          "textEn": "A week later Auntie Enok sent rice crackers in an old milk tin. Tucked under the rubber band on the lid was my picture with the moustache. Someone had extended one side in blue ballpoint and given the tip a little upward curl."
+        }
+      ]
+    },
+    {
+      "slug": "kamis-petang-ketika-gamelan-sekaten-beristirahat",
+      "kind": "nonfiksi",
+      "category": "Sejarah & Budaya Jawa",
+      "title": "Kamis Petang Ketika Gamelan Sekaten Beristirahat",
+      "publishedAt": "2027-01-02",
+      "excerpt": "Di halaman Masjid Gedhe Yogyakarta, sepasang bangunan yang saling berhadapan memberi petunjuk di mana mesti mendengar. Untuk tahu kapan, orang perlu melihat hari.",
+      "categoryEn": "Javanese History and Culture",
+      "titleEn": "The Thursday Evening Pause in Sekaten",
+      "excerptEn": "Two facing pavilions in the courtyard of Yogyakarta’s Great Mosque tell visitors where to listen. For the timing, they need a calendar.",
+      "sources": [
+        {
+          "label": "Keraton Yogyakarta, Syiar Islam Melalui Sekaten",
+          "url": "https://kratonjogja.id/hajad-dalem/12-syiar-islam-melalui-sekaten/"
+        },
+        {
+          "label": "Keraton Yogyakarta, Miyos Gangsa Tandai Sekaten Tahun Dal 1951 J",
+          "url": "https://kratonjogja.id/peristiwa/37-miyos-gangsa-tandai-sekaten-tahun-dal-1951-j/"
+        }
+      ],
+      "paragraphs": [
+        {
+          "type": "paragraph",
+          "text": "Datanglah ke halaman Masjid Gedhe pada Kamis malam di tengah pekan Sekaten. Dua perangkat gamelan keraton bisa sudah berada di sana, lengkap di tempat masing-masing. Orang yang sengaja datang pukul delapan untuk mendengarnya mesti kembali esok hari selepas salat Jumat.",
+          "textEn": "Visit the Great Mosque courtyard on a Thursday evening during Sekaten week. Both palace gamelan ensembles may already be there, each in its appointed place. Anyone arriving expressly for the eight o’clock music will have to come back after Friday prayers the next day."
+        },
+        {
+          "type": "heading",
+          "text": "Dua bangunan berhadapan",
+          "textEn": "Two pavilions face each other"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kiai Gunturmadu menempati Pagongan Kidul di selatan. Di seberangnya, di Pagongan Lor, ada Kiai Nagawilaga. Nama kedua bangunan di halaman masjid itu sekaligus menjadi petunjuk arah bagi pendengar yang ingin mengetahui perangkat mana yang sedang ditabuh.",
+          "textEn": "Kiai Gunturmadu occupies Pagongan Kidul to the south. Opposite it, in Pagongan Lor, stands Kiai Nagawilaga. The names of the two pavilions double as compass directions for a listener trying to identify the instruments being played."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ketika memberitakan Miyos Gangsa pada 2017, Keraton Yogyakarta perlu menjernihkan urutan acara bagi pengunjung. Pasar malam di lapangan utara diadakan untuk menyambut Sekaten. Keluarnya kedua gamelan dari keraton itulah yang menandai permulaan upacara.",
+          "textEn": "In its 2017 account of Miyos Gangsa, the Yogyakarta palace took care to explain the order of events. The fair on the northern square welcomed Sekaten. The ceremony began when the two sets of instruments left the palace."
+        },
+        {
+          "type": "heading",
+          "text": "Sembilan jam yang terbagi tiga",
+          "textEn": "Nine hours in three sittings"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jadwal yang dicatat keraton untuk tanggal 6 sampai 11 Mulud menyediakan tiga kesempatan sehari. Pagi pukul delapan sampai sebelas, siang pukul dua sampai lima, malam pukul delapan sampai sebelas. Tiap kali orang mendapat waktu tiga jam untuk mendengar.",
+          "textEn": "The palace schedule for the sixth through the eleventh of Mulud lists three daily sessions. They run from eight to eleven in the morning, two to five in the afternoon and eight to eleven at night. Each offers three hours of listening."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jeda sejak Kamis petang memotong keteraturan itu. Sesi Kamis malam dan sesi Jumat pagi lepas dari hitungan. Di halaman yang sama, waktu salat berjemaah ikut mengatur jam kerja para penabuh.",
+          "textEn": "The pause beginning on Thursday evening interrupts that regularity. Thursday night and Friday morning drop out of the count. In this shared courtyard, congregational prayer helps set the musicians’ working hours."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pengunjung yang hanya berbekal tanggal pembukaan dan penutupan Sekaten bisa datang pada hari yang betul dan pulang tanpa mendengar satu tabuhan pun. Ada baiknya pengumuman acara menyisakan satu baris untuk waktu istirahat.",
+          "textEn": "Visitors armed only with the opening and closing dates can come on the right day and leave without hearing a single stroke. An announcement would do well to spare a line for the interval."
+        }
+      ]
+    },
+    {
       "slug": "siapa-mengusulkan-pengganti-wakil-presiden",
       "kind": "nonfiksi",
       "category": "Hukum Tata Negara",
